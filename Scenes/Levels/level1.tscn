@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" uid="uid://bx5c6ay1j3tlf" path="res://Assets/Fonts/PixelOperator8.ttf" id="4_ir7pk"]
 [ext_resource type="Script" uid="uid://pcprfb6r4uem" path="res://Scripts/label.gd" id="5_ilsv2"]
 [ext_resource type="PackedScene" uid="uid://dkpwmvfy0bx6n" path="res://Scenes/dash_tile.tscn" id="6_4f2fw"]
-[ext_resource type="PackedScene" uid="uid://cxgmxpl15gpd1" path="res://Scenes/trigger.tscn" id="7_8r8ce"]
+[ext_resource type="PackedScene" uid="uid://oeheg12nvq4b" path="res://Scenes/trigger_tile.tscn" id="7_20uw2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qxrlw"]
 texture = ExtResource("1_20uw2")
@@ -194,8 +194,7 @@ position = Vector2(24, 40)
 
 [node name="Trigger Tiles" type="Node2D" parent="." unique_id=2129027680]
 
-[node name="Trigger" parent="Trigger Tiles" unique_id=851981679 instance=ExtResource("7_8r8ce")]
+[node name="Trigger" parent="Trigger Tiles" unique_id=851981679 instance=ExtResource("7_20uw2")]
 position = Vector2(88, -56)
 
 [connection signal="level_complete" from="Goal" to="Label" method="_on_goal_level_complete"]
-[connection signal="pressed" from="Trigger Tiles/Trigger" to="Goal" method="_on_trigger_pressed"]

@@ -86,7 +86,3 @@ func _reset_movement():
 	animated_sprite.play("power_down")
 	await animated_sprite.animation_finished
 	animated_sprite.play("default")
-
-
-func _on_goal_level_complete() -> void:
-	pass # Replace with function body.

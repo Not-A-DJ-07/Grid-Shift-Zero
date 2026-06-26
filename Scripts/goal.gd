@@ -11,6 +11,6 @@ func _process(_delta: float) -> void:
 		level_complete.emit()
 
 
-func _on_trigger_pressed() -> void:
+func _on_trigger_complete() -> void:
 	animated_sprite.play("activated")
 	can_interact = true
