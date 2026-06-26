@@ -1,7 +1,26 @@
 [gd_scene format=3 uid="uid://cl2qpmpidoyq1"]
 
-[ext_resource type="PackedScene" uid="uid://co5gv5338qkjj" path="res://Scenes/level0.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://bwhcc6u35tlyj" path="res://Scripts/main.gd" id="1_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://co5gv5338qkjj" path="res://Scenes/Levels/level0.tscn" id="1_jjgbg"]
 
 [node name="Main" type="Node2D" unique_id=1239379319]
+script = ExtResource("1_bo1nx")
 
 [node name="LevelRoot" parent="." unique_id=257012692 instance=ExtResource("1_jjgbg")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=499169166]
+follow_viewport_enabled = true
+
+[node name="Fade" type="ColorRect" parent="HUD" unique_id=1414381486]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -864.0
+offset_top = -456.0
+offset_right = -864.0
+offset_bottom = -456.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true

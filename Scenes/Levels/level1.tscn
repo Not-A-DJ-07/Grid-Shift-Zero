@@ -1,16 +1,15 @@
-[gd_scene format=4 uid="uid://bv4mkk2dn4lve"]
+[gd_scene format=4 uid="uid://dmubn3wng31eu"]
 
-[ext_resource type="Texture2D" uid="uid://c1wsmeguq3tuk" path="res://Assets/Tilesheets/Grid Tilesheet.png" id="1_qxrlw"]
-[ext_resource type="PackedScene" uid="uid://bpgu2c005k26a" path="res://Scenes/player.tscn" id="2_qxrlw"]
-[ext_resource type="PackedScene" uid="uid://cxgmxpl15gpd1" path="res://Scenes/trigger.tscn" id="3_3dryh"]
-[ext_resource type="PackedScene" uid="uid://p1kh5ptuvj22" path="res://Scenes/goal.tscn" id="3_wrm1d"]
-[ext_resource type="PackedScene" uid="uid://emr56i5a27yr" path="res://Scenes/power_up.tscn" id="5_wowpa"]
-[ext_resource type="FontFile" uid="uid://bx5c6ay1j3tlf" path="res://Assets/Fonts/PixelOperator8.ttf" id="6_1l0tm"]
-[ext_resource type="Script" uid="uid://pcprfb6r4uem" path="res://Scripts/label.gd" id="6_i6g32"]
-[ext_resource type="Script" uid="uid://tus3ugcfarst" path="res://Scripts/game_manager.gd" id="8_v158k"]
+[ext_resource type="Texture2D" uid="uid://c1wsmeguq3tuk" path="res://Assets/Tilesheets/Grid Tilesheet.png" id="1_20uw2"]
+[ext_resource type="PackedScene" uid="uid://p1kh5ptuvj22" path="res://Scenes/goal.tscn" id="2_i36j2"]
+[ext_resource type="PackedScene" uid="uid://bpgu2c005k26a" path="res://Scenes/player.tscn" id="3_hkfpk"]
+[ext_resource type="FontFile" uid="uid://bx5c6ay1j3tlf" path="res://Assets/Fonts/PixelOperator8.ttf" id="4_ir7pk"]
+[ext_resource type="Script" uid="uid://pcprfb6r4uem" path="res://Scripts/label.gd" id="5_ilsv2"]
+[ext_resource type="PackedScene" uid="uid://dkpwmvfy0bx6n" path="res://Scenes/dash_tile.tscn" id="6_4f2fw"]
+[ext_resource type="PackedScene" uid="uid://cxgmxpl15gpd1" path="res://Scenes/trigger.tscn" id="7_8r8ce"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qxrlw"]
-texture = ExtResource("1_qxrlw")
+texture = ExtResource("1_20uw2")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -166,10 +165,10 @@ tile_set = SubResource("TileSet_g4v7s")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1312144556]
 zoom = Vector2(5.5, 5.5)
 
-[node name="Goal" parent="." unique_id=662721093 instance=ExtResource("3_wrm1d")]
+[node name="Goal" parent="." unique_id=662721093 instance=ExtResource("2_i36j2")]
 position = Vector2(120, 40)
 
-[node name="Player" parent="." unique_id=989477948 instance=ExtResource("2_qxrlw")]
+[node name="Player" parent="." unique_id=989477948 instance=ExtResource("3_hkfpk")]
 z_index = 5
 position = Vector2(-104, 24)
 
@@ -180,29 +179,20 @@ offset_left = 64.0
 offset_top = 16.0
 offset_right = 160.0
 offset_bottom = 24.0
-theme_override_fonts/font = ExtResource("6_1l0tm")
+theme_override_fonts/font = ExtResource("4_ir7pk")
 theme_override_font_sizes/font_size = 8
 text = "Level Complete"
-script = ExtResource("6_i6g32")
-
-[node name="GameManager" type="Node" parent="." unique_id=409096317]
-script = ExtResource("8_v158k")
+script = ExtResource("5_ilsv2")
 
 [node name="Dash Tiles" type="Node2D" parent="." unique_id=2057851306]
 
-[node name="PowerUp" parent="Dash Tiles" unique_id=1072027950 instance=ExtResource("5_wowpa")]
-position = Vector2(24, 40)
-
-[node name="PowerUp2" parent="Dash Tiles" unique_id=1131130963 instance=ExtResource("5_wowpa")]
+[node name="DashTile" parent="Dash Tiles" unique_id=1072027950 instance=ExtResource("6_4f2fw")]
 position = Vector2(-104, 8)
 
 [node name="Trigger Tiles" type="Node2D" parent="." unique_id=2129027680]
 
-[node name="Trigger" parent="Trigger Tiles" unique_id=851981679 instance=ExtResource("3_3dryh")]
+[node name="Trigger" parent="Trigger Tiles" unique_id=851981679 instance=ExtResource("7_8r8ce")]
 position = Vector2(88, -56)
 
 [connection signal="level_complete" from="Goal" to="Label" method="_on_goal_level_complete"]
-[connection signal="can_dash" from="Player" to="Dash Tiles/PowerUp" method="_on_player_can_dash"]
-[connection signal="get_dash" from="Dash Tiles/PowerUp" to="Player" method="_on_power_up_get_dash"]
-[connection signal="use_dash" from="Dash Tiles/PowerUp" to="Player" method="_on_power_up_use_dash"]
 [connection signal="pressed" from="Trigger Tiles/Trigger" to="Goal" method="_on_trigger_pressed"]
