@@ -84,7 +84,7 @@ func _on_level_complete() -> void:
 		await _load_level(level, false)
 
 func _on_get_dash() -> void:
-	player.animated_sprite.play("power_up")
+	player._on_powerup_get_dash()
 
 func _on_use_dash() -> void:
 	player._on_powerup_use_dash()

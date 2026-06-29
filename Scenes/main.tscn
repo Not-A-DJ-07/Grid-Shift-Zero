@@ -4,9 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://co5gv5338qkjj" path="res://Scenes/Levels/level0.tscn" id="1_jjgbg"]
 
 [node name="Main" type="Node2D" unique_id=1239379319]
+texture_filter = 1
 script = ExtResource("1_bo1nx")
 
 [node name="LevelRoot" parent="." unique_id=257012692 instance=ExtResource("1_jjgbg")]
+texture_filter = 1
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=499169166]
 follow_viewport_enabled = true

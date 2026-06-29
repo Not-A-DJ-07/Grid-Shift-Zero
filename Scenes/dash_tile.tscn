@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bscsk8pukjqyy" path="res://Scripts/dash.gd" id="1_ewo04"]
 [ext_resource type="Texture2D" uid="uid://bso75g5c6osmk" path="res://Assets/Tile Animations/GBM Power Anim.png" id="2_2v0pg"]
 [ext_resource type="Texture2D" uid="uid://cxfstk3gl1bbb" path="res://Assets/Tile Animations/GBM Power Anim 2.png" id="3_8rypv"]
+[ext_resource type="Texture2D" uid="uid://cf11pgsm86bpb" path="res://Assets/Tile Animations/GBM 1-Directional Dash Anim.png" id="4_2v0pg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6otjv"]
 atlas = ExtResource("2_2v0pg")
@@ -72,6 +73,46 @@ region = Rect2(144, 0, 16, 16)
 atlas = ExtResource("2_2v0pg")
 region = Rect2(0, 0, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rypv"]
+atlas = ExtResource("4_2v0pg")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6t7ca"]
+atlas = ExtResource("4_2v0pg")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_skfio"]
+atlas = ExtResource("4_2v0pg")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jvi1u"]
+atlas = ExtResource("4_2v0pg")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xq61e"]
+atlas = ExtResource("4_2v0pg")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4h6ay"]
+atlas = ExtResource("4_2v0pg")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4kw0s"]
+atlas = ExtResource("4_2v0pg")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g0egn"]
+atlas = ExtResource("4_2v0pg")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odsxm"]
+atlas = ExtResource("4_2v0pg")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oyuv5"]
+atlas = ExtResource("4_2v0pg")
+region = Rect2(144, 0, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
 "frames": [{
@@ -139,6 +180,41 @@ animations = [{
 "loop": 0,
 "name": &"on",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rypv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6t7ca")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_skfio")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jvi1u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xq61e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4h6ay")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4kw0s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g0egn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odsxm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oyuv5")
+}],
+"loop": 0,
+"name": &"one_dir_deactivate",
+"speed": 10.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
@@ -149,7 +225,7 @@ script = ExtResource("1_ewo04")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=999155545]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"deactivate"
+animation = &"activate"
 autoplay = "on"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1242312031]

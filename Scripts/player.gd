@@ -59,6 +59,7 @@ func _move(dir: Vector2):
 
 func _on_powerup_get_dash() -> void:
 	animated_sprite.play("power_up")
+	await animated_sprite.animation_finished
 
 
 func _on_powerup_use_dash() -> void:
