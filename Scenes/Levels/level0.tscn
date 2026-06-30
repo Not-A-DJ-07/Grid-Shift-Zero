@@ -233,9 +233,9 @@ position = Vector2(-88, 24)
 visible = false
 texture_filter = 1
 offset_left = 64.0
-offset_top = 16.0
-offset_right = 160.0
-offset_bottom = 24.0
+offset_top = 72.0
+offset_right = 156.0
+offset_bottom = 80.0
 theme_override_fonts/font = ExtResource("4_uralf")
 theme_override_font_sizes/font_size = 8
 text = "Level Complete"
@@ -243,11 +243,19 @@ script = ExtResource("5_svu7w")
 
 [node name="Dash Tiles" type="Node2D" parent="." unique_id=2057851306]
 
-[node name="DashTile" parent="Dash Tiles" unique_id=1072027950 instance=ExtResource("7_pca0e")]
-position = Vector2(-72, 8)
-
-[node name="DashTile2" parent="Dash Tiles" unique_id=33197230 instance=ExtResource("7_pca0e")]
+[node name="NodeDashTile" parent="Dash Tiles" unique_id=33197230 instance=ExtResource("7_pca0e")]
 position = Vector2(24, 40)
+node_dash = true
+omni_dash = false
+node_direction = 1
+
+[node name="AxisDashTile" parent="Dash Tiles" unique_id=1072027950 instance=ExtResource("7_pca0e")]
+position = Vector2(-72, 8)
+axis_dash = true
+omni_dash = false
+
+[node name="OmniDashTile" parent="Dash Tiles" unique_id=2038077642 instance=ExtResource("7_pca0e")]
+position = Vector2(-24, -8)
 
 [node name="Trigger Tiles" type="Node2D" parent="." unique_id=2129027680]
 

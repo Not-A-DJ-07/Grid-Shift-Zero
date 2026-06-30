@@ -8,20 +8,21 @@ texture_filter = 1
 script = ExtResource("1_bo1nx")
 
 [node name="LevelRoot" parent="." unique_id=257012692 instance=ExtResource("1_jjgbg")]
-texture_filter = 1
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=499169166]
 follow_viewport_enabled = true
 
 [node name="Fade" type="ColorRect" parent="HUD" unique_id=1414381486]
 modulate = Color(1, 1, 1, 0)
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -864.0
-offset_top = -456.0
-offset_right = -864.0
-offset_bottom = -456.0
+anchors_preset = -1
+anchor_left = -0.56200004
+anchor_top = -0.6
+anchor_right = 0.52500004
+anchor_bottom = 0.55600005
+offset_left = 31.680023
+offset_top = 32.000015
+offset_right = -24.00003
+offset_bottom = -24.160019
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)

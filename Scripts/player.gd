@@ -1,6 +1,7 @@
 extends CharacterBody2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
+const NODE_LEFT = preload("res://Assets/Animations/Player/Player Node Dash.tres")
 
 var TILE_SIZE: Vector2 = Vector2(16, 16)
 var sprite_node_pos_tween: Tween
@@ -11,7 +12,7 @@ signal can_dash
 
 
 
-func _physics_process(_delta: float) -> void:
+func _process(_delta: float) -> void:
 	if !sprite_node_pos_tween or !sprite_node_pos_tween.is_running():
 		if Input.is_action_pressed("up") and can_move:
 			if $DashRay/UpDash.enabled and !$DashRay/UpDash.is_colliding():
@@ -58,21 +59,27 @@ func _move(dir: Vector2):
 
 
 func _on_powerup_get_dash() -> void:
+	# animated_sprite.rotation_degrees = 90 - use for node dash (?)
+	animated_sprite.sprite_frames = NODE_LEFT
 	animated_sprite.play("power_up")
 	await animated_sprite.animation_finished
 
 
-func _on_powerup_use_dash() -> void:
+func _on_powerup_activate_dash() -> void:
 	tile_move = 2
 	can_dash.emit()
+	
 	
 	$DashRay/UpDash.enabled = true
 	$DashRay/DownDash.enabled = true
 	$DashRay/LeftDash.enabled = true
 	$DashRay/RightDash.enabled = true
 	
-	animated_sprite.play("activate")
+	
+	animated_sprite.play("activate_start")
 	await animated_sprite.animation_finished
+	animated_sprite.play("activate_loop")
+	
 	
 
 func _reset_movement():

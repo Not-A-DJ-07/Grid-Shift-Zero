@@ -15,7 +15,7 @@ run/main_scene="uid://cl2qpmpidoyq1"
 config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/show_image=false
 boot_splash/use_filter=false
-config/icon="res://icon.svg"
+config/icon="uid://t0xtewuk68ui"
 
 [display]
 

@@ -87,7 +87,7 @@ func _on_get_dash() -> void:
 	player._on_powerup_get_dash()
 
 func _on_use_dash() -> void:
-	player._on_powerup_use_dash()
+	player._on_powerup_activate_dash()
 
 func _on_trigger_pressed() -> void:
 	trig_num += 1
@@ -102,5 +102,5 @@ func _on_trigger_pressed() -> void:
 
 func _fade(to_alpha: float) -> void:
 	var tween := create_tween()
-	tween.tween_property(fade, "modulate:a", to_alpha, 0.25)
+	tween.tween_property(fade, "modulate:a", to_alpha, 0.5)
 	await tween.finished

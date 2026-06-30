@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dyl7xc1s00gj5"
-path="res://.godot/imported/GBM Player Dash_Down.png-1371086bc5c0c33c17cd80b69618c377.ctex"
+uid="uid://t0xtewuk68ui"
+path="res://.godot/imported/GBM Icon.png-6c2d8371a6569a89e75589e88dcd07ea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Player/1 Directional Dash/GBM Player Dash_Down.png"
-dest_files=["res://.godot/imported/GBM Player Dash_Down.png-1371086bc5c0c33c17cd80b69618c377.ctex"]
+source_file="res://GBM Icon.png"
+dest_files=["res://.godot/imported/GBM Icon.png-6c2d8371a6569a89e75589e88dcd07ea.ctex"]
 
 [params]
 
