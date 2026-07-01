@@ -241,10 +241,13 @@ script = ExtResource("5_ilsv2")
 
 [node name="Dash Tiles" type="Node2D" parent="." unique_id=2057851306]
 
-[node name="DashTile" parent="Dash Tiles" unique_id=1072027950 instance=ExtResource("6_4f2fw")]
+[node name="NodeDashTile" parent="Dash Tiles" unique_id=1072027950 instance=ExtResource("6_4f2fw")]
 position = Vector2(-104, 8)
+node_dash = true
+omni_dash = false
+node_direction = 0
 
-[node name="DashTile2" parent="Dash Tiles" unique_id=894854249 instance=ExtResource("6_4f2fw")]
+[node name="OmniDashTile" parent="Dash Tiles" unique_id=894854249 instance=ExtResource("6_4f2fw")]
 position = Vector2(24, 40)
 
 [node name="Trigger Tiles" type="Node2D" parent="." unique_id=2129027680]

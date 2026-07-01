@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vsr4oqatv0xv"
-path="res://.godot/imported/GBM Player Omni Dash Spritesheet.png-2a79ad7fcdef7615e727fa3531ff4e1c.ctex"
+path="res://.godot/imported/GBM Player Omni Dash Spritesheet.png-11b7e5664ab56197a7ec623c767e55fd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Player/GBM Player Omni Dash Spritesheet.png"
-dest_files=["res://.godot/imported/GBM Player Omni Dash Spritesheet.png-2a79ad7fcdef7615e727fa3531ff4e1c.ctex"]
+source_file="res://Assets/Player/Dash Spritesheets/GBM Player Omni Dash Spritesheet.png"
+dest_files=["res://.godot/imported/GBM Player Omni Dash Spritesheet.png-11b7e5664ab56197a7ec623c767e55fd.ctex"]
 
 [params]
 

@@ -20,52 +20,58 @@ enum NodeDirections {UP, DOWN, LEFT, RIGHT}
 enum AxisDirections {HORIZONTAL, VERTICAL}
 @export var axis_direction: AxisDirections = AxisDirections.HORIZONTAL
 
-
-signal get_dash
-signal use_dash
+# Variables --------------------------
+## 0 for Omni Dash, 1 for Node Dash, 2 for Axis Dash
+var dash_type = 0
+var rotate_sprite = 0
 var can_interact = true
 
-var uses := 0
+# Signals ----------------------------
+signal get_dash(dash_type: int, rotate_sprite: int)
+signal use_dash(dash_type: int)
+
+
 
 func _ready() -> void:
 	# Determine dash type and sprite roation
-	if omni_dash: # probably redundant
-		pass
-	elif node_dash:
+	if node_dash:
+		dash_type = 1 
 		animated_sprite.sprite_frames = NODE_ANIM
 		match node_direction:
 			NodeDirections.UP:
-				animated_sprite.rotation_degrees = -90 # Arrow points up
+				rotate_sprite = -90 # Arrow points up
+				animated_sprite.rotation_degrees = rotate_sprite 
 			NodeDirections.DOWN:
-				animated_sprite.rotation_degrees = 90 # Arrow points down
+				rotate_sprite = 90 # Arrow points down
+				animated_sprite.rotation_degrees = rotate_sprite
 			NodeDirections.LEFT:
-				animated_sprite.rotation_degrees = 180 # Arrow points left
+				rotate_sprite = 180 # Arrow points left
+				animated_sprite.rotation_degrees = rotate_sprite
 			NodeDirections.RIGHT:
 				pass
 	elif axis_dash:
+		dash_type = 2
 		animated_sprite.sprite_frames = AXIS_ANIM
 		match axis_direction:
 			AxisDirections.HORIZONTAL:
-				print ("AD Horizontal")
+				pass
 			AxisDirections.VERTICAL:
-				print ("AD Vertical")
-				animated_sprite.rotation_degrees = 90
+				rotate_sprite = 90 # Arrows point vertically
+				animated_sprite.rotation_degrees = rotate_sprite
+	else:
+		omni_dash = true
 
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("interact") and has_overlapping_bodies() and can_interact:
-		get_dash.emit()
+		get_dash.emit(dash_type, rotate_sprite)
 		collision_shape.disabled = true
-		print ("Dash Added")
 		animated_sprite.play("tile_disable")
 		await animated_sprite.animation_finished
 		
-	
-	
-	
+		
 	if Input.is_action_just_pressed("ability") and collision_shape.disabled:
-		print ("Dash Used")
-		use_dash.emit()
+		use_dash.emit(dash_type)
 		if animated_sprite.is_playing():
 			await animated_sprite.animation_finished
 			animated_sprite.play("tile_enable")

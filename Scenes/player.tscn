@@ -6,42 +6,6 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_cvnsp"]
 radius = 6.0
 
-[sub_resource type="Animation" id="Animation_6t5aa"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"default"]
-}
-
-[sub_resource type="Animation" id="Animation_vgqql"]
-resource_name = "new_animation"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("AnimatedSprite2D:animation")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [&"default"]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_fkybt"]
-_data = {
-&"RESET": SubResource("Animation_6t5aa"),
-&"new_animation": SubResource("Animation_vgqql")
-}
-
 [node name="Player" type="CharacterBody2D" unique_id=989477948]
 texture_filter = 1
 motion_mode = 1
@@ -112,6 +76,3 @@ enabled = false
 target_position = Vector2(8, 0)
 collision_mask = 3
 hit_from_inside = true
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=935933471]
-libraries/ = SubResource("AnimationLibrary_fkybt")

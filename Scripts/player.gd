@@ -1,7 +1,17 @@
 extends CharacterBody2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var dr_up: RayCast2D = $DashRay/UpDash
+@onready var dr_down: RayCast2D = $DashRay/DownDash
+@onready var dr_left: RayCast2D = $DashRay/LeftDash
+@onready var dr_right: RayCast2D = $DashRay/RightDash
 
-const NODE_LEFT = preload("res://Assets/Animations/Player/Player Node Dash.tres")
+
+# Sprite Frames for Dashes
+const OMNI = preload("res://Assets/Animations/Player/Player Omni Dash.tres")
+const NODE = preload("res://Assets/Animations/Player/Player Node Dash.tres")
+const AXIS = preload("res://Assets/Animations/Player/Player Axis Dash.tres")
+
+var dash_frames = [OMNI, NODE, AXIS]
 
 var TILE_SIZE: Vector2 = Vector2(16, 16)
 var sprite_node_pos_tween: Tween
@@ -58,22 +68,40 @@ func _move(dir: Vector2):
 	sprite_node_pos_tween.tween_property($AnimatedSprite2D, "global_position", global_position, 0.185).set_trans(Tween.TRANS_SINE)
 
 
-func _on_powerup_get_dash() -> void:
-	# animated_sprite.rotation_degrees = 90 - use for node dash (?)
-	animated_sprite.sprite_frames = NODE_LEFT
+func _on_powerup_get_dash(dash_type: int, rotate_sprite: int) -> void:
+	animated_sprite.rotation_degrees = rotate_sprite
+	animated_sprite.sprite_frames = dash_frames[dash_type]
 	animated_sprite.play("power_up")
 	await animated_sprite.animation_finished
 
 
-func _on_powerup_activate_dash() -> void:
+func _on_powerup_activate_dash(dash_type: int) -> void:
 	tile_move = 2
 	can_dash.emit()
 	
+	if dash_type == 0: # Omni Dash
+		dr_up.enabled = true
+		dr_down.enabled = true
+		dr_left.enabled = true
+		dr_right.enabled = true
+	elif dash_type == 1: # Node Dash
+		if animated_sprite.rotation_degrees == -90: # UP
+			dr_up.enabled = true
+		elif animated_sprite.rotation_degrees == 90: # DOWN
+			dr_down.enabled = true
+		elif animated_sprite.rotation_degrees == 180: # LEFT
+			dr_left.enabled = true
+		else: # RIGHT
+			dr_right.enabled = true
 	
-	$DashRay/UpDash.enabled = true
-	$DashRay/DownDash.enabled = true
-	$DashRay/LeftDash.enabled = true
-	$DashRay/RightDash.enabled = true
+	
+	elif dash_type == 2: # Axis Dash
+		if animated_sprite.rotation_degrees == 90: # VERT
+			dr_up.enabled = true
+			dr_down.enabled = true
+		else: # HORZ
+			dr_left.enabled = true
+			dr_right.enabled = true
 	
 	
 	animated_sprite.play("activate_start")
@@ -86,11 +114,12 @@ func _reset_movement():
 	can_dash.emit()
 	tile_move = 1
 	
-	$DashRay/UpDash.enabled = false
-	$DashRay/DownDash.enabled = false
-	$DashRay/LeftDash.enabled = false
-	$DashRay/RightDash.enabled = false
+	dr_up.enabled = false
+	dr_down.enabled = false
+	dr_left.enabled = false
+	dr_right.enabled = false
 	
 	animated_sprite.play("power_down")
 	await animated_sprite.animation_finished
+	animated_sprite.rotation_degrees = 0
 	animated_sprite.play("default")
