@@ -83,11 +83,11 @@ func _on_level_complete() -> void:
 	if level < MAX_LEVEL:
 		await _load_level(level, false)
 
-func _on_get_dash(dash_type: int, rotate_sprite: int) -> void:
-	player._on_powerup_get_dash(dash_type, rotate_sprite)
+func _on_get_dash(dash_index: int) -> void:
+	player._on_powerup_get_dash(dash_index)
 
-func _on_use_dash(dash_type: int) -> void:
-	player._on_powerup_activate_dash(dash_type)
+func _on_use_dash(dash_type: int, dash_index: int) -> void:
+	player._on_powerup_activate_dash(dash_type, dash_index)
 
 func _on_trigger_pressed() -> void:
 	trig_num += 1

@@ -1,4 +1,6 @@
 extends CharacterBody2D
+
+# Child Nodes
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var dr_up: RayCast2D = $DashRay/UpDash
 @onready var dr_down: RayCast2D = $DashRay/DownDash
@@ -8,10 +10,15 @@ extends CharacterBody2D
 
 # Sprite Frames for Dashes
 const OMNI = preload("res://Assets/Animations/Player/Player Omni Dash.tres")
-const NODE = preload("res://Assets/Animations/Player/Player Node Dash.tres")
-const AXIS = preload("res://Assets/Animations/Player/Player Axis Dash.tres")
+const NODE_U = preload("res://Assets/Animations/Player/Player Node Dash-U.tres")
+const NODE_D = preload("res://Assets/Animations/Player/Player Node Dash-D.tres")
+const NODE_L = preload("res://Assets/Animations/Player/Player Node Dash-L.tres")
+const NODE_R = preload("res://Assets/Animations/Player/Player Node Dash-R.tres")
+const AXIS_H = preload("res://Assets/Animations/Player/Player Axis Dash-H.tres")
+const AXIS_V = preload("res://Assets/Animations/Player/Player Axis Dash-V.tres")
 
-var dash_frames = [OMNI, NODE, AXIS]
+var dash_frames = [OMNI, NODE_U, NODE_D, NODE_L, NODE_R, AXIS_H, AXIS_V]
+
 
 var TILE_SIZE: Vector2 = Vector2(16, 16)
 var sprite_node_pos_tween: Tween
@@ -54,7 +61,6 @@ func _process(_delta: float) -> void:
 				_reset_movement()
 			elif !$BaseRay/Right.is_colliding():
 				_move(Vector2(1, 0))
-		
 
 
 func _move(dir: Vector2):
@@ -67,48 +73,48 @@ func _move(dir: Vector2):
 	sprite_node_pos_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	sprite_node_pos_tween.tween_property($AnimatedSprite2D, "global_position", global_position, 0.185).set_trans(Tween.TRANS_SINE)
 
-
-func _on_powerup_get_dash(dash_type: int, rotate_sprite: int) -> void:
-	animated_sprite.rotation_degrees = rotate_sprite
-	animated_sprite.sprite_frames = dash_frames[dash_type]
+func _on_powerup_get_dash(dash_index: int) -> void:
+	animated_sprite.sprite_frames = dash_frames[dash_index]
 	animated_sprite.play("power_up")
 	await animated_sprite.animation_finished
 
 
-func _on_powerup_activate_dash(dash_type: int) -> void:
+func _on_powerup_activate_dash(dash_type: int, dash_index: int) -> void:
 	tile_move = 2
 	can_dash.emit()
 	
 	if dash_type == 0: # Omni Dash
+		print ("Omni")
 		dr_up.enabled = true
 		dr_down.enabled = true
 		dr_left.enabled = true
 		dr_right.enabled = true
-	elif dash_type == 1: # Node Dash
-		if animated_sprite.rotation_degrees == -90: # UP
-			dr_up.enabled = true
-		elif animated_sprite.rotation_degrees == 90: # DOWN
-			dr_down.enabled = true
-		elif animated_sprite.rotation_degrees == 180: # LEFT
-			dr_left.enabled = true
-		else: # RIGHT
-			dr_right.enabled = true
 	
+	elif dash_type == 1: # Node Dash
+		print ("Node")
+		if dash_index == 1: # UP
+			dr_up.enabled = true
+		elif dash_index == 2: # DOWN
+			dr_down.enabled = true
+		elif dash_index == 3: # LEFT
+			dr_left.enabled = true
+		elif dash_index == 4: # RIGHT
+			dr_right.enabled = true
 	
 	elif dash_type == 2: # Axis Dash
-		if animated_sprite.rotation_degrees == 90: # VERT
-			dr_up.enabled = true
-			dr_down.enabled = true
-		else: # HORZ
+		print ("Axis")
+		if dash_index == 5: # HORZ
 			dr_left.enabled = true
 			dr_right.enabled = true
+		elif dash_index == 6: # VERT
+			dr_up.enabled = true
+			dr_down.enabled = true
 	
 	
 	animated_sprite.play("activate_start")
 	await animated_sprite.animation_finished
 	animated_sprite.play("activate_loop")
-	
-	
+
 
 func _reset_movement():
 	can_dash.emit()

@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://d1kle8uydeouo"]
 
-[ext_resource type="Texture2D" uid="uid://vsr4oqatv0xv" path="res://Assets/Player/Dash Spritesheets/GBM Player Omni Dash Spritesheet.png" id="1_fymvp"]
+[ext_resource type="Texture2D" uid="uid://c71cpws8ri7uk" path="res://Assets/Player/Dash Spritesheets/Player Omni Dash.png" id="1_fymvp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3wt6w"]
 atlas = ExtResource("1_fymvp")

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bwhcc6u35tlyj" path="res://Scripts/main.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://co5gv5338qkjj" path="res://Scenes/Levels/level0.tscn" id="1_jjgbg"]
+[ext_resource type="Texture2D" uid="uid://chgreruaiaqoi" path="res://Power Up HUD-1.png" id="3_8gbba"]
 
 [node name="Main" type="Node2D" unique_id=1239379319]
 texture_filter = 1
@@ -10,20 +11,27 @@ script = ExtResource("1_bo1nx")
 [node name="LevelRoot" parent="." unique_id=257012692 instance=ExtResource("1_jjgbg")]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=499169166]
-follow_viewport_enabled = true
 
 [node name="Fade" type="ColorRect" parent="HUD" unique_id=1414381486]
 modulate = Color(1, 1, 1, 0)
-anchors_preset = -1
-anchor_left = -0.56200004
-anchor_top = -0.6
-anchor_right = 0.52500004
-anchor_bottom = 0.55600005
-offset_left = 31.680023
-offset_top = 32.000015
-offset_right = -24.00003
-offset_bottom = -24.160019
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
+
+[node name="PowerUpHud1" type="Sprite2D" parent="HUD" unique_id=1643767741]
+visible = false
+position = Vector2(67.99999, 28)
+scale = Vector2(1.2499999, 1.25)
+texture = ExtResource("3_8gbba")

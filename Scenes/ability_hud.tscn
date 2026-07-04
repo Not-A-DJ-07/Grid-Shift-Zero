@@ -1,0 +1,203 @@
+[gd_scene format=4 uid="uid://54vpanoxt2qd"]
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_5kygx"]
+_data = PackedByteArray("AAADAAUAAAABAAAAGgEAAEgAAABEAgAAUklGRjwCAABXRUJQVlA4TC8CAAAvGcEREC+gpm0DNhYIHVevqmnbgI0FQsfVq2raNmBjgdBx9er8B2Db/ySxrS3IjgA2iivDLP84NMBIKSBIWwF2CUn/vSyykHwk75yJ6D8Et40cSfYi3zU4sfsN4U9z4cvX4Zj7mV1dRmMGkHmSCCYVwelzOOYaRQ8SI+GmIpjz0jtT5U1yp4kyIQAQsopgTo9BmGuMhZNdPbtnKoetdH6IxHi8ssVYIES2bGJKns1qZDqUvGV7EPgqkIrgtzxbmUAmq5XpUGrMWFQ7giSHKxBlgpWJNquVaVfat8rccZhrmcn8ZGf6nkxM19NvXVyndu/Mb+bJfNH7braLhem42VqZvpvtYolzGrLEOQ1ZUn0a8k2h4zF33+Kid6ZlcSHBB4mRcFMRzHkehBnWQhkgX32SGAmTiuD0Hnpn3nc/s6fzcEzwNfTO/L+q8OVrdWb77Gd2danO7OBF5kkimFQEp8/qzPZZo+hBYiTcVARzXqozW278JPexKBMCACGrCOb0qM5seCCKzWJXz0d1ZtuTYnrlY4vxSozHK3eI/DAwJc9iFcwewkBXEPjVG8Rbng3Zb3gKomA2SiwqDjiyKF1REDImpoXHyEVCDzFWpjqz3efigLuf7pnmp9/tuK+EasxRnwYYyHezXe6Y/pvt0kGc09BdRpiGnDNubWYH2Z1rEQuz86VLFD1IjISbimDOc31mw8ckAJCvPkmMhElFcHqvz2ze/cyeztWZ7QO+1mf+U9AAAA==")
+size_override = Vector2(282, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gy1yh"]
+atlas = SubResource("PortableCompressedTexture2D_5kygx")
+region = Rect2(0, 0, 94, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fnu7h"]
+atlas = SubResource("PortableCompressedTexture2D_5kygx")
+region = Rect2(94, 0, 94, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nwhas"]
+atlas = SubResource("PortableCompressedTexture2D_5kygx")
+region = Rect2(188, 0, 94, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_km1ob"]
+atlas = SubResource("PortableCompressedTexture2D_5kygx")
+region = Rect2(0, 36, 94, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6larb"]
+atlas = SubResource("PortableCompressedTexture2D_5kygx")
+region = Rect2(94, 36, 94, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_86xey"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy1yh")
+}],
+"loop": 0,
+"name": &"Belt Idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy1yh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fnu7h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nwhas")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_km1ob")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6larb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gy1yh")
+}],
+"loop": 0,
+"name": &"Belt Shift",
+"speed": 15.0
+}]
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_gy1yh"]
+_data = PackedByteArray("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")
+size_override = Vector2(282, 108)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86xey"]
+atlas = SubResource("PortableCompressedTexture2D_gy1yh")
+region = Rect2(0, 0, 94, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s25dq"]
+atlas = SubResource("PortableCompressedTexture2D_gy1yh")
+region = Rect2(188, 0, 94, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m2cro"]
+atlas = SubResource("PortableCompressedTexture2D_gy1yh")
+region = Rect2(94, 0, 94, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivylx"]
+atlas = SubResource("PortableCompressedTexture2D_gy1yh")
+region = Rect2(0, 36, 94, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6mdu"]
+atlas = SubResource("PortableCompressedTexture2D_gy1yh")
+region = Rect2(94, 36, 94, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x45se"]
+atlas = SubResource("PortableCompressedTexture2D_gy1yh")
+region = Rect2(188, 36, 94, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7p1o"]
+atlas = SubResource("PortableCompressedTexture2D_gy1yh")
+region = Rect2(0, 72, 94, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ahfn1"]
+atlas = SubResource("PortableCompressedTexture2D_gy1yh")
+region = Rect2(94, 72, 94, 36)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w70pf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86xey")
+}],
+"loop": 0,
+"name": &"Off",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s25dq")
+}],
+"loop": 0,
+"name": &"On",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86xey")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m2cro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s25dq")
+}],
+"loop": 0,
+"name": &"Turn On",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivylx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w6mdu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x45se")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7p1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x45se")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ahfn1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivylx")
+}],
+"loop": 0,
+"name": &"Use Ability",
+"speed": 10.0
+}]
+
+[node name="Ability Overlay" type="Node2D" unique_id=480161033]
+
+[node name="Belt" type="AnimatedSprite2D" parent="." unique_id=1055967742]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_86xey")
+animation = &"Belt Idle"
+metadata/_aseprite_wizard_interface_config_ = {
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "C:/Users/jacks/Documents/Aseprite/GBM/HUD Belt.aseprite",
+"source_uid": -1
+}
+metadata/_aseprite_wizard_source_file_hash_ = "d00c819e21c148167de2b9fc9c5139b7"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=785204307]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_w70pf")
+animation = &"Turn On"
+metadata/_aseprite_wizard_interface_config_ = {
+"animation_section": false,
+"layer_section": false,
+"output_section": false,
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "C:/Users/jacks/Documents/Aseprite/GBM/HUD Ring.aseprite",
+"source_uid": -1
+}
+metadata/_aseprite_wizard_source_file_hash_ = "cd88419289b5659af98c6470f789d6e0"
