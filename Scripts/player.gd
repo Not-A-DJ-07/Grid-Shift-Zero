@@ -25,8 +25,7 @@ var sprite_node_pos_tween: Tween
 var tile_move = 1
 var can_move = false
 
-signal can_dash
-
+#signal can_dash
 
 
 func _process(_delta: float) -> void:
@@ -73,42 +72,55 @@ func _move(dir: Vector2):
 	sprite_node_pos_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	sprite_node_pos_tween.tween_property($AnimatedSprite2D, "global_position", global_position, 0.185).set_trans(Tween.TRANS_SINE)
 
+# REMOVE THIS FUNCTION - ITS OBSELETE
 func _on_powerup_get_dash(dash_index: int) -> void:
 	animated_sprite.sprite_frames = dash_frames[dash_index]
-	animated_sprite.play("power_up")
-	await animated_sprite.animation_finished
+	#animated_sprite.play("power_up")
+	#await animated_sprite.animation_finished
 
 
-func _on_powerup_activate_dash(dash_type: int, dash_index: int) -> void:
-	tile_move = 2
-	can_dash.emit()
+func _on_get_ability() -> void:
+	if GameData.abilities[0] in range(0,7) and GameData.ability_count == 1:
+		animated_sprite.sprite_frames = dash_frames[GameData.abilities[0]]
+		animated_sprite.play("power_up")
+	# Fill in animation-related code once new anims are finished
+
+
+func _on_activate_ability() -> void:
+	if GameData.abilities[0] in range(0,7):
+		_on_dash(GameData.abilities[0])
 	
-	if dash_type == 0: # Omni Dash
+	# Leaving room for any future abilities
+	
+	
+
+
+func _on_dash(dash_index: int) -> void:
+	tile_move = 2
+	#can_dash.emit()
+	
+	if dash_index == 0: # Omni Dash
 		print ("Omni")
 		dr_up.enabled = true
 		dr_down.enabled = true
 		dr_left.enabled = true
 		dr_right.enabled = true
 	
-	elif dash_type == 1: # Node Dash
-		print ("Node")
-		if dash_index == 1: # UP
-			dr_up.enabled = true
-		elif dash_index == 2: # DOWN
-			dr_down.enabled = true
-		elif dash_index == 3: # LEFT
-			dr_left.enabled = true
-		elif dash_index == 4: # RIGHT
-			dr_right.enabled = true
+	elif dash_index == 1: # Node UP
+		dr_up.enabled = true
+	elif dash_index == 2: # Node DOWN
+		dr_down.enabled = true
+	elif dash_index == 3: # Node LEFT
+		dr_left.enabled = true
+	elif dash_index == 4: # Node RIGHT
+		dr_right.enabled = true
 	
-	elif dash_type == 2: # Axis Dash
-		print ("Axis")
-		if dash_index == 5: # HORZ
-			dr_left.enabled = true
-			dr_right.enabled = true
-		elif dash_index == 6: # VERT
-			dr_up.enabled = true
-			dr_down.enabled = true
+	elif dash_index == 5: # Axis HORZ
+		dr_left.enabled = true
+		dr_right.enabled = true
+	elif dash_index == 6: # Axis VERT
+		dr_up.enabled = true
+		dr_down.enabled = true
 	
 	
 	animated_sprite.play("activate_start")
@@ -117,7 +129,8 @@ func _on_powerup_activate_dash(dash_type: int, dash_index: int) -> void:
 
 
 func _reset_movement():
-	can_dash.emit()
+	#can_dash.emit()
+	GameData.use_ability_key = true
 	tile_move = 1
 	
 	dr_up.enabled = false
@@ -127,5 +140,4 @@ func _reset_movement():
 	
 	animated_sprite.play("power_down")
 	await animated_sprite.animation_finished
-	animated_sprite.rotation_degrees = 0
 	animated_sprite.play("default")

@@ -243,18 +243,36 @@ script = ExtResource("5_svu7w")
 
 [node name="Dash Tiles" type="Node2D" parent="." unique_id=2057851306]
 
-[node name="NodeDashTile" parent="Dash Tiles" unique_id=33197230 instance=ExtResource("7_pca0e")]
+[node name="NodeU" parent="Dash Tiles" unique_id=1072027950 instance=ExtResource("7_pca0e")]
 position = Vector2(24, 40)
+node_dash = true
+omni_dash = false
+node_direction = 0
+
+[node name="NodeD" parent="Dash Tiles" unique_id=33197230 instance=ExtResource("7_pca0e")]
+position = Vector2(-56, -24)
+node_dash = true
+omni_dash = false
+node_direction = 0
+
+[node name="NodeR" parent="Dash Tiles" unique_id=1805918649 instance=ExtResource("7_pca0e")]
+position = Vector2(-24, 24)
 node_dash = true
 omni_dash = false
 node_direction = 1
 
-[node name="AxisDashTile" parent="Dash Tiles" unique_id=1072027950 instance=ExtResource("7_pca0e")]
+[node name="AxisH" parent="Dash Tiles" unique_id=126877299 instance=ExtResource("7_pca0e")]
 position = Vector2(-72, 8)
 axis_dash = true
 omni_dash = false
 
-[node name="OmniDashTile" parent="Dash Tiles" unique_id=2038077642 instance=ExtResource("7_pca0e")]
+[node name="AxisV" parent="Dash Tiles" unique_id=713377059 instance=ExtResource("7_pca0e")]
+position = Vector2(-104, -24)
+axis_dash = true
+omni_dash = false
+axis_direction = 1
+
+[node name="Omni1" parent="Dash Tiles" unique_id=2038077642 instance=ExtResource("7_pca0e")]
 position = Vector2(-24, -8)
 
 [node name="Trigger Tiles" type="Node2D" parent="." unique_id=2129027680]

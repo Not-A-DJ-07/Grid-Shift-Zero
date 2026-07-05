@@ -1,5 +1,6 @@
 extends Node2D
 @onready var fade: ColorRect = $HUD/Fade
+@onready var ability_overlay: Node2D = $"HUD/Ability Overlay"
 
 var level: int = 0
 const MAX_LEVEL: int = 2
@@ -42,6 +43,7 @@ func _load_level(level_number: int, first_load: bool) -> void:
 		current_level_root.name = "LevelRoot"
 		_setup_level(current_level_root)
 		
+		#GameData.ability_count = 0
 		await _fade(0.0)
 		player.can_move = true
 
@@ -71,6 +73,7 @@ func _setup_level(level_root: Node) -> void:
 			trig_total += 1
 			trigger_tile.pressed.connect(_on_trigger_pressed)
 	
+	ability_overlay.test_player.connect(_use_ability_player)
 
 
 # ----------------------
@@ -83,11 +86,14 @@ func _on_level_complete() -> void:
 	if level < MAX_LEVEL:
 		await _load_level(level, false)
 
-func _on_get_dash(dash_index: int) -> void:
-	player._on_powerup_get_dash(dash_index)
+func _on_get_dash(dash_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D) -> void:
+	ability_overlay._get_ability(dash_index, tile_id, col_shape)
+	player._on_get_ability()
+	print(GameData.abilities[0])
 
-func _on_use_dash(dash_type: int, dash_index: int) -> void:
-	player._on_powerup_activate_dash(dash_type, dash_index)
+func _on_use_dash(_dash_type: int, _dash_index: int) -> void:
+	#player._on_powerup_activate_dash(dash_type, ability_overlay.abilities[0])
+	pass
 
 func _on_trigger_pressed() -> void:
 	trig_num += 1
@@ -95,6 +101,8 @@ func _on_trigger_pressed() -> void:
 		goal._on_trigger_complete()
 		
 
+func _use_ability_player() -> void:
+	player._on_activate_ability()
 
 # ----------------------
 # TRANSITIONS
