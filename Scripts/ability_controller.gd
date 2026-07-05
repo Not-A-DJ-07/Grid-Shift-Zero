@@ -9,19 +9,19 @@ extends Node2D
 
 @onready var ring: AnimatedSprite2D = $Ring
 
-signal test_player(dash_index: int)
+signal ability_player(dash_index: int)
 
 
 # Static Array (Values set in ready and don't change)
 var slots = [null, null, null, null, null]
 
 # Dynamic Arrays (Depenedent on obtained abilities)
-#var abilities = [null ,null, null, null, null]
 var tile_slots = [null, null, null, null, null]
 var collisions = [null, null, null, null, null]
 
 func _ready() -> void:
 	slots = [slot_1, slot_2, slot_3, slot_4, slot_5]
+
 
 func _get_ability(ability_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D) -> void:
 	tile_slots[GameData.ability_count] = tile_id
@@ -37,14 +37,14 @@ func _get_ability(ability_index: int, tile_id: AnimatedSprite2D, col_shape: Coll
 
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("ability") and GameData.ability_count > 0 and GameData.use_ability_key:
-		#GameData.use_ability_key = false
-		test_player.emit()
+	if Input.is_action_just_pressed("ability") and GameData.ability_count > 0:
+		ability_player.emit()
 		
 		GameData.ability_count -= 1
 		print("Ability Count: %s" % GameData.ability_count)
 		tile_slots[0].play("tile_enable")
-		collisions[0].disabled = false
+		
+		GameData.temp_col_store = collisions[0]
 		
 		belt.play("Belt Move")
 		
@@ -52,8 +52,6 @@ func _process(_delta: float) -> void:
 			print ( "Pre Slot %s: %s" % [i, GameData.abilities[i]])
 			if GameData.abilities[i] != null:
 				slots[i].play("Move A%s - %s" % [i+1, GameData.abilities[i]])
-			#if slots[i] == null:
-			#	slots[i].play("default")
 		
 		
 		for i in 5:
@@ -82,3 +80,15 @@ func _process(_delta: float) -> void:
 			else:
 				slots[i].play("default")
 		print("--------------------------------------")
+
+
+func _reset() -> void:
+	ring.play("Off")
+	belt.play("Belt Idle")
+	GameData._ability_var_reset()
+	for i in 5:
+		tile_slots[i] = null
+		collisions[i] = null
+		slots[i].play("default")
+	
+	

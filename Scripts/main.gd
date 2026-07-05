@@ -1,4 +1,5 @@
 extends Node2D
+@onready var hud: CanvasLayer = $HUD
 @onready var fade: ColorRect = $HUD/Fade
 @onready var ability_overlay: Node2D = $"HUD/Ability Overlay"
 
@@ -13,11 +14,14 @@ var trig_total: int = 0
 var trig_num: int = 0
 
 func _ready() -> void:
+	hud.visible = true
 	fade.modulate.a = 1.0
 	current_level_root = get_node("LevelRoot")
 	
 	player = current_level_root.get_node_or_null("Player")
 	player.can_move = false
+	
+	ability_overlay.ability_player.connect(_use_ability_player)
 	
 	await _load_level(level, true)
 	
@@ -30,6 +34,7 @@ func _load_level(level_number: int, first_load: bool) -> void:
 	# Fade out
 	if !first_load:
 		await _fade(1.0)
+		
 	
 	if current_level_root:
 		current_level_root.queue_free()
@@ -43,7 +48,8 @@ func _load_level(level_number: int, first_load: bool) -> void:
 		current_level_root.name = "LevelRoot"
 		_setup_level(current_level_root)
 		
-		#GameData.ability_count = 0
+		
+		ability_overlay._reset()
 		await _fade(0.0)
 		player.can_move = true
 
@@ -62,7 +68,6 @@ func _setup_level(level_root: Node) -> void:
 	if dash_tiles:
 		for dash_tile in dash_tiles.get_children():
 			dash_tile.get_dash.connect(_on_get_dash)
-			dash_tile.use_dash.connect(_on_use_dash)
 	
 	# Connect Trigger Tiles
 	var trigger_tiles = level_root.get_node_or_null("Trigger Tiles")
@@ -73,7 +78,7 @@ func _setup_level(level_root: Node) -> void:
 			trig_total += 1
 			trigger_tile.pressed.connect(_on_trigger_pressed)
 	
-	ability_overlay.test_player.connect(_use_ability_player)
+	
 
 
 # ----------------------
@@ -88,12 +93,10 @@ func _on_level_complete() -> void:
 
 func _on_get_dash(dash_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D) -> void:
 	ability_overlay._get_ability(dash_index, tile_id, col_shape)
-	player._on_get_ability()
-	print(GameData.abilities[0])
 
-func _on_use_dash(_dash_type: int, _dash_index: int) -> void:
-	#player._on_powerup_activate_dash(dash_type, ability_overlay.abilities[0])
-	pass
+func _use_ability_player() -> void:
+	player._on_activate_ability()
+	player._on_get_ability()
 
 func _on_trigger_pressed() -> void:
 	trig_num += 1
@@ -101,8 +104,7 @@ func _on_trigger_pressed() -> void:
 		goal._on_trigger_complete()
 		
 
-func _use_ability_player() -> void:
-	player._on_activate_ability()
+
 
 # ----------------------
 # TRANSITIONS

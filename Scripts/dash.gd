@@ -25,11 +25,9 @@ enum AxisDirections {HORIZONTAL, VERTICAL}
 var dash_index = 0
 ## 0 for Omni Dash, 1 for Node Dash, 2 for Axis Dash
 var dash_type = 0
-var can_interact = true
 
 # Signals ----------------------------
 signal get_dash(dash_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D)
-signal use_dash(dash_type: int, dash_index: int)
 
 
 
@@ -64,8 +62,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("interact") and has_overlapping_bodies() and GameData.ability_count < 5:
-		#GameData.ability_count += 1
+	if Input.is_action_just_pressed("interact") and has_overlapping_bodies() and GameData.ability_count < 5 and !collision_shape.disabled:
 		
 		get_dash.emit(dash_index, animated_sprite, collision_shape)
 		collision_shape.disabled = true
@@ -73,18 +70,3 @@ func _process(_delta: float) -> void:
 		animated_sprite.play("tile_disable")
 		await animated_sprite.animation_finished
 		
-		
-	if Input.is_action_just_pressed("ability") and collision_shape.disabled:
-		use_dash.emit(dash_type, dash_index)
-		#if animated_sprite.is_playing():
-		#	await animated_sprite.animation_finished
-		#	animated_sprite.play("tile_enable")
-		#else:
-		#	animated_sprite.play("tile_enable")
-		#	await animated_sprite.animation_finished
-		
-		#collision_shape.disabled = false
-
-
-func _on_player_can_dash() -> void:
-	can_interact = !can_interact

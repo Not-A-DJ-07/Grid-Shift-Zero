@@ -257,6 +257,6 @@ position = Vector2(88, -56)
 
 [node name="Player" parent="." unique_id=989477948 instance=ExtResource("3_hkfpk")]
 z_index = 5
-position = Vector2(-88, 8)
+position = Vector2(-120, 24)
 
 [connection signal="level_complete" from="Goal" to="Label" method="_on_goal_level_complete"]

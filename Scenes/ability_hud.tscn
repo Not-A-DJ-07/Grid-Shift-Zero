@@ -168,8 +168,6 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_86xey")
 animation = &"Belt Move"
 autoplay = "Belt Idle"
-frame = 5
-frame_progress = 1.0
 metadata/_aseprite_wizard_interface_config_ = {
 "pending_changes": {}
 }
@@ -192,27 +190,22 @@ metadata/_aseprite_wizard_source_file_hash_ = "e245cfa209fb42970d65d17b67dbb6e5"
 
 [node name="Slot 5" type="AnimatedSprite2D" parent="Slots" unique_id=1413764192]
 sprite_frames = ExtResource("2_86xey")
-animation = &"Set A5 - 6"
 autoplay = "default"
 
 [node name="Slot 4" type="AnimatedSprite2D" parent="Slots" unique_id=183858137]
 sprite_frames = ExtResource("3_s25dq")
-animation = &"Set A4 - 6"
 autoplay = "default"
 
 [node name="Slot 3" type="AnimatedSprite2D" parent="Slots" unique_id=807077565]
 sprite_frames = ExtResource("4_m2cro")
-animation = &"Set A3 - 6"
 autoplay = "default"
 
 [node name="Slot 2" type="AnimatedSprite2D" parent="Slots" unique_id=560162397]
 sprite_frames = ExtResource("5_ivylx")
-animation = &"Set A2 - 0"
 autoplay = "default"
 
 [node name="Slot 1" type="AnimatedSprite2D" parent="Slots" unique_id=254472881]
 sprite_frames = ExtResource("6_w6mdu")
-animation = &"Set A1 - 6"
 autoplay = "default"
 
 [node name="Ring" type="AnimatedSprite2D" parent="." unique_id=785204307]
