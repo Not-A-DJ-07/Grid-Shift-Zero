@@ -10,7 +10,7 @@ extends Node2D
 @onready var ring: AnimatedSprite2D = $Ring
 
 signal ability_player(dash_index: int)
-
+signal ability_indicate(can_play: bool)
 
 # Static Array (Values set in ready and don't change)
 var slots = [null, null, null, null, null]
@@ -29,16 +29,19 @@ func _get_ability(ability_index: int, tile_id: AnimatedSprite2D, col_shape: Coll
 	GameData.ability_count += 1
 	
 	if GameData.ability_count == 1:
+		var run = false
 		ring.play("Turn On")
+		ability_indicate.emit(run)
 	
 	if GameData.ability_count < 6:
 		GameData.abilities[GameData.ability_count - 1] = ability_index
 		slots[GameData.ability_count - 1].play("Get A%s - %s" % [GameData.ability_count, ability_index])
-
+	print(GameData.ability_count)
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("ability") and GameData.ability_count > 0:
+	if Input.is_action_just_pressed("ability") and GameData.ability_count > 0 and GameData.use_ability_key:
 		ability_player.emit()
+		GameData.use_ability_key = false
 		
 		GameData.ability_count -= 1
 		print("Ability Count: %s" % GameData.ability_count)

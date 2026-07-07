@@ -32,7 +32,7 @@ func _process(_delta: float) -> void:
 		if Input.is_action_pressed("up") and can_move:
 			if $DashRay/UpDash.enabled and !$DashRay/UpDash.is_colliding():
 				_move(Vector2(0, -1 * tile_move))
-				_reset_movement()
+				_reset_player()
 			elif !$BaseRay/Up.is_colliding():
 				_move(Vector2(0, -1))
 		
@@ -40,7 +40,7 @@ func _process(_delta: float) -> void:
 		elif Input.is_action_pressed("down") and can_move:
 			if $DashRay/DownDash.enabled and !$DashRay/DownDash.is_colliding():
 				_move(Vector2(0, tile_move))
-				_reset_movement()
+				_reset_player()
 			elif !$BaseRay/Down.is_colliding():
 				_move(Vector2(0, 1))
 		
@@ -48,7 +48,7 @@ func _process(_delta: float) -> void:
 		elif Input.is_action_pressed("left") and can_move:
 			if $DashRay/LeftDash.enabled and !$DashRay/LeftDash.is_colliding():
 				_move(Vector2(-1 * tile_move, 0))
-				_reset_movement()
+				_reset_player()
 			elif !$BaseRay/Left.is_colliding():
 				_move(Vector2(-1, 0))
 		
@@ -56,7 +56,7 @@ func _process(_delta: float) -> void:
 		elif Input.is_action_pressed("right") and can_move:
 			if $DashRay/RightDash.enabled and !$DashRay/RightDash.is_colliding():
 				_move(Vector2(tile_move, 0))
-				_reset_movement()
+				_reset_player()
 			elif !$BaseRay/Right.is_colliding():
 				_move(Vector2(1, 0))
 
@@ -71,6 +71,11 @@ func _move(dir: Vector2):
 	sprite_node_pos_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	sprite_node_pos_tween.tween_property($AnimatedSprite2D, "global_position", global_position, 0.185).set_trans(Tween.TRANS_SINE)
 
+
+func _set_indicate_anim(run: bool):
+	if GameData.abilities[0] in range(0,7) and run:
+		animated_sprite.sprite_frames = dash_frames[GameData.abilities[0]]
+		animated_sprite.play("indicate_ability")
 
 
 func _on_get_ability() -> void:
@@ -121,11 +126,12 @@ func _on_dash(dash_index: int) -> void:
 	animated_sprite.play("activate_loop")
 
 
-func _reset_movement():
+func _reset_player():
 	GameData.temp_col_store.disabled = false
 	GameData.temp_col_store = null
 	
 	GameData.use_interact_key = true
+	GameData.use_ability_key = true
 	tile_move = 1
 	
 	dr_up.enabled = false
@@ -135,4 +141,7 @@ func _reset_movement():
 	
 	animated_sprite.play("power_down")
 	await animated_sprite.animation_finished
-	animated_sprite.play("default")
+	if GameData.ability_count > 0:
+		_set_indicate_anim(true)
+	else:
+		animated_sprite.play("default")

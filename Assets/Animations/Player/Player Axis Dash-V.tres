@@ -46,25 +46,45 @@ region = Rect2(32, 64, 32, 32)
 atlas = ExtResource("1_qdbym")
 region = Rect2(0, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_qdbym"]
+atlas = ExtResource("1_qdbym")
+region = Rect2(0, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26fmc"]
+atlas = ExtResource("1_qdbym")
+region = Rect2(32, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4asw"]
+atlas = ExtResource("1_qdbym")
+region = Rect2(64, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rrp8a"]
+atlas = ExtResource("1_qdbym")
+region = Rect2(96, 160, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w5u6y"]
+atlas = ExtResource("1_qdbym")
+region = Rect2(128, 160, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_rxe6p"]
 atlas = ExtResource("1_qdbym")
 region = Rect2(0, 64, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_26fmc"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxotc"]
+atlas = ExtResource("1_qdbym")
+region = Rect2(32, 128, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ddy3c"]
 atlas = ExtResource("1_qdbym")
 region = Rect2(64, 128, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_b4asw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkjie"]
 atlas = ExtResource("1_qdbym")
 region = Rect2(96, 128, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rrp8a"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vls3"]
 atlas = ExtResource("1_qdbym")
 region = Rect2(128, 128, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_w5u6y"]
-atlas = ExtResource("1_qdbym")
-region = Rect2(0, 160, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n8jeo"]
 atlas = ExtResource("1_qdbym")
@@ -158,8 +178,8 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 2.0,
-"texture": SubResource("AtlasTexture_rxe6p")
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qdbym")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_26fmc")
@@ -172,6 +192,26 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_w5u6y")
+}],
+"loop": 0,
+"name": &"indicate_ability",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_rxe6p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxotc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ddy3c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mkjie")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7vls3")
 }],
 "loop": 0,
 "name": &"power_down",

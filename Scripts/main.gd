@@ -22,6 +22,7 @@ func _ready() -> void:
 	player.can_move = false
 	
 	ability_overlay.ability_player.connect(_use_ability_player)
+	ability_overlay.ability_indicate.connect(_player_indicate)
 	
 	await _load_level(level, true)
 	
@@ -93,6 +94,11 @@ func _on_level_complete() -> void:
 
 func _on_get_dash(dash_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D) -> void:
 	ability_overlay._get_ability(dash_index, tile_id, col_shape)
+	if GameData.ability_count == 1:
+		player._set_indicate_anim(true)
+	else:
+		player._set_indicate_anim(false)
+	
 
 func _use_ability_player() -> void:
 	player._on_activate_ability()
@@ -104,7 +110,8 @@ func _on_trigger_pressed() -> void:
 		goal._on_trigger_complete()
 		
 
-
+func _player_indicate(run: bool) -> void:
+	player._set_indicate_anim(run)
 
 # ----------------------
 # TRANSITIONS
