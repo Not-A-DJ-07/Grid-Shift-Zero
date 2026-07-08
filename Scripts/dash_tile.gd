@@ -1,40 +1,66 @@
+@icon("res://Assets/Icons/Dash Tile Icon.png")
+## Script designed to control 
+## [b]Dash Tiles[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
+## in tandem with the Ability Controller script.
+class_name DashTile
 extends Area2D
+
+
+## An [AnimatedSprite2D] that hold the animations for [b]Dash Tiles[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img].
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+## The [CollisionShape2D] for [b]Dash Tiles[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img].
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
+## Preloads and stores the [SpriteFrames] for [color=f3db00]Node Dash[/color].
 const NODE_ANIM = preload("res://Assets/Animations/Tiles/Node Dash Tile.tres")
+## Preloads and stores the [SpriteFrames] for [color=ccaa00]Axis Dash[/color].
 const AXIS_ANIM = preload("res://Assets/Animations/Tiles/Axis Dash Tile.tres")
 
+#region - Inspector
 @export_category("Dash Type")
 
+## If [code]true[/code], the 
+## [b]Dash Tile[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
+## will be set to a [color=f3db00]Node Dash[/color] type. Set to [code]false[/code] by default.
 @export var node_dash: bool = false
+## If [code]true[/code], the 
+## [b]Dash Tile[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
+## will be set to a [color=ccaa00]Axis Dash[/color] type. Set to [code]false[/code] by default.
 @export var axis_dash: bool = false
+## If [code]true[/code], the 
+## [b]Dash Tile[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
+## will be set to [color=#ccbc00]Omni Dash[/color]. Set to [code]true[/code] by default.
 @export var omni_dash: bool = true
 
 
 @export_group("Node Dash", "node_")
+## Direction options for [color=f3db00]Node Dash[/color].
 enum NodeDirections {UP, DOWN, LEFT, RIGHT}
+## Determines [color=f3db00]Node Dash[/color] direction and [member dash_index].
 @export var node_direction: NodeDirections = NodeDirections.RIGHT
 
 @export_group("Axis Dash", "axis_")
+## Direction options for [color=ccaa00]Axis Dash[/color].
 enum AxisDirections {HORIZONTAL, VERTICAL}
+## Determines [color=ccaa00]Axis Dash[/color] direction and [member dash_index].
 @export var axis_direction: AxisDirections = AxisDirections.HORIZONTAL
+#endregion
 
 # Variables --------------------------
-## 0 for Omni Dash, 1-4 (UDLR) for Node Dash, 5-6 (HV) for Axis Dash
-var dash_index = 0
-## 0 for Omni Dash, 1 for Node Dash, 2 for Axis Dash
-var dash_type = 0
+## 0 for [color=#ccbc00]Omni Dash[/color], 
+## 1-4 (UDLR) for [color=f3db00]Node Dash[/color], 
+## 5-6 (HV) for [color=ccaa00]Axis Dash[/color]. Adjacent to ability_index in other scripts.
+var dash_index: int = 0
 
 # Signals ----------------------------
+## Emitted when [b]Dash Tile[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
+## is interacted with.
 signal get_dash(dash_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D)
 
 
-
 func _ready() -> void:
-	# Determine dash type and sprite roation
+	# Determine dash type/index and sprite roation
 	if node_dash:
-		dash_type = 1
 		animated_sprite.sprite_frames = NODE_ANIM
 		match node_direction:
 			NodeDirections.UP:
@@ -49,7 +75,6 @@ func _ready() -> void:
 			NodeDirections.RIGHT:
 				dash_index = 4
 	elif axis_dash:
-		dash_type = 2
 		animated_sprite.sprite_frames = AXIS_ANIM
 		match axis_direction:
 			AxisDirections.HORIZONTAL:

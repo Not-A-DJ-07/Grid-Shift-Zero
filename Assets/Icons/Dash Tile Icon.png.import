@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://t0xtewuk68ui"
-path="res://.godot/imported/GBM Icon.png-6c2d8371a6569a89e75589e88dcd07ea.ctex"
+uid="uid://cpeb6mvvujnwd"
+path="res://.godot/imported/Dash Tile Icon.png-1621963b9e099a8655d8b049bd90bcdc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://GBM Icon.png"
-dest_files=["res://.godot/imported/GBM Icon.png-6c2d8371a6569a89e75589e88dcd07ea.ctex"]
+source_file="res://Assets/Icons/Dash Tile Icon.png"
+dest_files=["res://.godot/imported/Dash Tile Icon.png-1621963b9e099a8655d8b049bd90bcdc.ctex"]
 
 [params]
 

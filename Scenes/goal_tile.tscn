@@ -1,46 +1,46 @@
 [gd_scene format=3 uid="uid://p1kh5ptuvj22"]
 
-[ext_resource type="Texture2D" uid="uid://bv4cf04qro6ty" path="res://Assets/Tile Animations/GBM Goal Anim.png" id="1_paeek"]
-[ext_resource type="Script" uid="uid://c2l1lupnid1hk" path="res://Scripts/goal.gd" id="1_s0pnd"]
+[ext_resource type="Script" uid="uid://c2l1lupnid1hk" path="res://Scripts/goal.gd" id="1_r86j0"]
+[ext_resource type="Texture2D" uid="uid://bv4cf04qro6ty" path="res://Assets/Tile Animations/GBM Goal Anim.png" id="2_0qmqh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s0pnd"]
-atlas = ExtResource("1_paeek")
+atlas = ExtResource("2_0qmqh")
 region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2lgk0"]
-atlas = ExtResource("1_paeek")
+atlas = ExtResource("2_0qmqh")
 region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_in2gb"]
-atlas = ExtResource("1_paeek")
+atlas = ExtResource("2_0qmqh")
 region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_egnc4"]
-atlas = ExtResource("1_paeek")
+atlas = ExtResource("2_0qmqh")
 region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qmc6d"]
-atlas = ExtResource("1_paeek")
+atlas = ExtResource("2_0qmqh")
 region = Rect2(64, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gwps8"]
-atlas = ExtResource("1_paeek")
+atlas = ExtResource("2_0qmqh")
 region = Rect2(80, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_djj4k"]
-atlas = ExtResource("1_paeek")
+atlas = ExtResource("2_0qmqh")
 region = Rect2(96, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4kiys"]
-atlas = ExtResource("1_paeek")
+atlas = ExtResource("2_0qmqh")
 region = Rect2(112, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8fax4"]
-atlas = ExtResource("1_paeek")
+atlas = ExtResource("2_0qmqh")
 region = Rect2(128, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dadr8"]
-atlas = ExtResource("1_paeek")
+atlas = ExtResource("2_0qmqh")
 region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qxrlw"]
@@ -90,7 +90,7 @@ animations = [{
 size = Vector2(6, 6)
 
 [node name="Goal" type="Area2D" unique_id=662721093]
-script = ExtResource("1_s0pnd")
+script = ExtResource("1_r86j0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2070507367]
 sprite_frames = SubResource("SpriteFrames_qxrlw")

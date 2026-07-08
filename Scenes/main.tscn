@@ -13,7 +13,7 @@ script = ExtResource("1_bo1nx")
 [node name="HUD" type="CanvasLayer" parent="." unique_id=499169166]
 visible = false
 
-[node name="Ability Overlay" parent="HUD" unique_id=480161033 instance=ExtResource("3_8gbba")]
+[node name="Ability HUD" parent="HUD" unique_id=480161033 instance=ExtResource("3_8gbba")]
 position = Vector2(64, 27.000002)
 scale = Vector2(1.25, 1.25)
 

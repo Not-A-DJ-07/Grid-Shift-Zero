@@ -160,7 +160,7 @@ animations = [{
 "speed": 12.0
 }]
 
-[node name="Ability Overlay" type="Node2D" unique_id=480161033]
+[node name="Ability HUD" type="Node2D" unique_id=480161033]
 script = ExtResource("1_gy1yh")
 
 [node name="Belt" type="AnimatedSprite2D" parent="." unique_id=1055967742]

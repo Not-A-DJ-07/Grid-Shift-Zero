@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dkpwmvfy0bx6n"]
 
-[ext_resource type="Script" uid="uid://bscsk8pukjqyy" path="res://Scripts/dash.gd" id="1_ewo04"]
+[ext_resource type="Script" uid="uid://bscsk8pukjqyy" path="res://Scripts/dash_tile.gd" id="1_ewo04"]
 [ext_resource type="SpriteFrames" uid="uid://knicmbreldjj" path="res://Assets/Animations/Tiles/Omni Dash Tile.tres" id="2_xgfjn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]

@@ -1,28 +1,54 @@
+## [b]Essentially the Game Manager for the project.[/b][br][br]
+## Primary Functions:[br]
+## | - Level Loading and Transitions[br]
+## | - HUD Management[br]
+## | - Signal Handling
 extends Node2D
-@onready var hud: CanvasLayer = $HUD
-@onready var fade: ColorRect = $HUD/Fade
-@onready var ability_overlay: Node2D = $"HUD/Ability Overlay"
 
+## The HUD [CanvasLayer].
+@onready var hud: CanvasLayer = $HUD
+## The [ColorRect] used for the fade transition.
+@onready var fade: ColorRect = $HUD/Fade
+## The [b]Ability HUD[/b] [img width=93]res://Assets/Icons/Ability HUD Icon.png[/img].
+@onready var ability_hud: Node2D = $"HUD/Ability HUD"
+
+## Represents the current level number.
 var level: int = 0
+## The maximum number of levels in the project.
 const MAX_LEVEL: int = 2
+## Holds the LevelRoot Node for the current scene.
 var current_level_root: Node = null
+## Holds the current level's 
+## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] node.
 var player: Node2D = null
+## Holds the current level's 
+## [b]Goal Tile[/b] [img width=32]res://Assets/Icons/Goal Tile Icon.png[/img].
 var goal: Node2D = null
 
 # Trigger Control Variables
+## Stores the total number of  
+## [b]Trigger Tiles [/b] [img width=32]res://Assets/Icons/Trigger Tile Icon.png[/img] 
+## in the current level.
 var trig_total: int = 0
+## Increments the amount of 
+## [b]Trigger Tiles [/b] [img width=32]res://Assets/Icons/Trigger Tile Icon.png[/img] 
+## collected by the 
+## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img].
 var trig_num: int = 0
 
 func _ready() -> void:
+	# Enable HUD + transitions
 	hud.visible = true
 	fade.modulate.a = 1.0
 	current_level_root = get_node("LevelRoot")
 	
+	# Connect Player and disable movement
 	player = current_level_root.get_node_or_null("Player")
 	player.can_move = false
 	
-	ability_overlay.ability_player.connect(_use_ability_player)
-	ability_overlay.ability_indicate.connect(_player_indicate)
+	# Connect AbilityHUD signals
+	ability_hud.ability_player.connect(_use_ability_player)
+	ability_hud.ability_indicate.connect(_player_indicate)
 	
 	await _load_level(level, true)
 	
@@ -31,6 +57,11 @@ func _ready() -> void:
 # LEVEL MANAGEMENT
 # ----------------------
 
+## [b]Loads the level.[/b][br][br]
+## | - Plays level transition[br]| - Updates [member current_level_root][br]
+## | - Runs [method _setup_level][br]| - Resets 
+## [b]Ability HUD[/b] [img width=93]res://Assets/Icons/Ability HUD Icon.png[/img] 
+## with [method AbilityController._reset]
 func _load_level(level_number: int, first_load: bool) -> void:
 	# Fade out
 	if !first_load:
@@ -50,11 +81,11 @@ func _load_level(level_number: int, first_load: bool) -> void:
 		_setup_level(current_level_root)
 		
 		
-		ability_overlay._reset()
+		ability_hud._reset()
 		await _fade(0.0)
 		player.can_move = true
 
-
+## Finds necessary nodes and connects signals when called.
 func _setup_level(level_root: Node) -> void:
 	# Connect Player
 	player = level_root.get_node_or_null("Player")
@@ -78,38 +109,42 @@ func _setup_level(level_root: Node) -> void:
 		for trigger_tile in trigger_tiles.get_children():
 			trig_total += 1
 			trigger_tile.pressed.connect(_on_trigger_pressed)
-	
-	
 
 
 # ----------------------
 # SIGNAL HANDLING
 # ----------------------
 
+## [b]Called when the current level is complete.[/b][br][br] Increases [member level], disables 
+## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] movement, 
+## and calls [method _load_level]
 func _on_level_complete() -> void:
 	level += 1
 	player.can_move = false
 	if level < MAX_LEVEL:
 		await _load_level(level, false)
 
+## A function triggered by [signal DashTile.get_dash].
 func _on_get_dash(dash_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D) -> void:
-	ability_overlay._get_ability(dash_index, tile_id, col_shape)
+	ability_hud._get_ability(dash_index, tile_id, col_shape)
 	if GameData.ability_count == 1:
 		player._set_indicate_anim(true)
-	else:
-		player._set_indicate_anim(false)
-	
 
+## Runs ability-related functions for 
+## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img].
 func _use_ability_player() -> void:
 	player._on_activate_ability()
 	player._on_get_ability()
 
+## Called when [signal TriggerTile.pressed] is emitted.[br][br]
+## Increased [member trig_num] and calls [method Goal._on_trigger_complete].
 func _on_trigger_pressed() -> void:
 	trig_num += 1
 	if trig_num == trig_total:
 		goal._on_trigger_complete()
-		
 
+## Calls [method Player._set_indicate_anim] when 
+## [signal AbilityController.ability_indicate] is emitted.
 func _player_indicate(run: bool) -> void:
 	player._set_indicate_anim(run)
 
@@ -117,6 +152,7 @@ func _player_indicate(run: bool) -> void:
 # TRANSITIONS
 # ----------------------
 
+## Activates the fade transition when called.
 func _fade(to_alpha: float) -> void:
 	var tween := create_tween()
 	tween.tween_property(fade, "modulate:a", to_alpha, 0.5)

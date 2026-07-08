@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dmubn3wng31eu"]
 
 [ext_resource type="Texture2D" uid="uid://c1wsmeguq3tuk" path="res://Assets/Tilesheets/Grid Tilesheet.png" id="1_20uw2"]
-[ext_resource type="PackedScene" uid="uid://p1kh5ptuvj22" path="res://Scenes/goal.tscn" id="2_i36j2"]
+[ext_resource type="PackedScene" uid="uid://p1kh5ptuvj22" path="res://Scenes/goal_tile.tscn" id="2_i36j2"]
 [ext_resource type="PackedScene" uid="uid://bpgu2c005k26a" path="res://Scenes/player.tscn" id="3_hkfpk"]
 [ext_resource type="FontFile" uid="uid://bx5c6ay1j3tlf" path="res://Assets/Fonts/PixelOperator8.ttf" id="4_ir7pk"]
 [ext_resource type="Script" uid="uid://pcprfb6r4uem" path="res://Scripts/label.gd" id="5_ilsv2"]
