@@ -38,6 +38,7 @@ const AXIS_V = preload("res://Assets/Animations/Player/Player Axis Dash-V.tres")
 var ability_frames: Array[SpriteFrames] = [OMNI, NODE_U, NODE_D, NODE_L, NODE_R, AXIS_H, AXIS_V]
 #endregion
 
+#region - Variables
 ## The size of a movement tile for the 
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img].
 var TILE_SIZE: Vector2 = Vector2(16, 16)
@@ -51,11 +52,14 @@ var tile_move: int = 1
 ## Used to enable/disable 
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] movement.
 var can_move: bool = false
+#endregion
 
 
 func _process(_delta: float) -> void:
 	if !sprite_node_pos_tween or !sprite_node_pos_tween.is_running():
 		if Input.is_action_pressed("up") and can_move:
+			if dr_up.enabled:
+				dr_up.force_raycast_update()
 			if $DashRay/UpDash.enabled and !$DashRay/UpDash.is_colliding():
 				_move(Vector2(0, -1 * tile_move))
 				_reset_ability()
@@ -64,6 +68,8 @@ func _process(_delta: float) -> void:
 		
 		
 		elif Input.is_action_pressed("down") and can_move:
+			if dr_down.enabled:
+				dr_down.force_raycast_update()
 			if $DashRay/DownDash.enabled and !$DashRay/DownDash.is_colliding():
 				_move(Vector2(0, tile_move))
 				_reset_ability()
@@ -72,6 +78,8 @@ func _process(_delta: float) -> void:
 		
 		
 		elif Input.is_action_pressed("left") and can_move:
+			if dr_left.enabled:
+				dr_left.force_raycast_update()
 			if $DashRay/LeftDash.enabled and !$DashRay/LeftDash.is_colliding():
 				_move(Vector2(-1 * tile_move, 0))
 				_reset_ability()
@@ -80,7 +88,10 @@ func _process(_delta: float) -> void:
 		
 		
 		elif Input.is_action_pressed("right") and can_move:
+			if dr_right.enabled:
+				dr_right.force_raycast_update()
 			if $DashRay/RightDash.enabled and !$DashRay/RightDash.is_colliding():
+				dr_right.force_raycast_update()
 				_move(Vector2(tile_move, 0))
 				_reset_ability()
 			elif !$BaseRay/Right.is_colliding():
@@ -114,6 +125,7 @@ func _set_indicate_anim(run: bool) -> void:
 func _on_get_ability() -> void:
 	animated_sprite.sprite_frames = ability_frames[GameData.abilities[0]]
 	animated_sprite.play("power_up")
+	#await animated_sprite.animation_finished
 	
 	# Leaving room for any future abilities
 

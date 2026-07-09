@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bpgu2c005k26a"]
 
 [ext_resource type="Script" uid="uid://rki3306iovmk" path="res://Scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="SpriteFrames" uid="uid://bc7txh7naykq3" path="res://Assets/Animations/Player/Player Axis Dash-V.tres" id="2_cvnsp"]
+[ext_resource type="SpriteFrames" uid="uid://d1kle8uydeouo" path="res://Assets/Animations/Player/Player Omni Dash.tres" id="2_cvnsp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cvnsp"]
 radius = 6.0
@@ -15,7 +15,6 @@ script = ExtResource("1_cvnsp")
 texture_filter = 1
 scale = Vector2(0.5, 0.5)
 sprite_frames = ExtResource("2_cvnsp")
-animation = &"power_up"
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1309357558]

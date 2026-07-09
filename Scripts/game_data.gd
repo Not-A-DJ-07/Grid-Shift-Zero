@@ -5,6 +5,7 @@ extends RefCounted
 ## - Abilities[br]
 ## - And (eventually) more...
 
+
 #region - Ability Management
 
 ## Keeps track of the number of abilities the 
@@ -18,6 +19,7 @@ static var use_ability_key: bool = true
 static var abilities: Array = [null, null, null, null, null]
 ## Temporarily stores a [CollisionShape2D] to prevent getting duplicate abilities.
 static var temp_col_store: CollisionShape2D = null
+
 
 ## Resets the variables used for managing 
 ## [b]Ability HUD[/b] [img width=93]res://Assets/Icons/Ability HUD Icon.png[/img] and

@@ -250,5 +250,5 @@ animations = [{
 }],
 "loop": 0,
 "name": &"power_up",
-"speed": 10.0
+"speed": 20.0
 }]
