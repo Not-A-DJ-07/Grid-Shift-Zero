@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://54vpanoxt2qd"]
 
-[ext_resource type="Script" uid="uid://bo8se2k1c8tcw" path="res://Scripts/ability_controller.gd" id="1_gy1yh"]
+[ext_resource type="Script" uid="uid://bo8se2k1c8tcw" path="res://Scripts/ability_hud.gd" id="1_gy1yh"]
 [ext_resource type="SpriteFrames" uid="uid://cgwc510rg6nal" path="res://Assets/Animations/HUD/Slot 5.tres" id="2_86xey"]
 [ext_resource type="SpriteFrames" uid="uid://vyp4vtijijh2" path="res://Assets/Animations/HUD/Slot 4.tres" id="3_s25dq"]
 [ext_resource type="SpriteFrames" uid="uid://cxe08gkd4dvbn" path="res://Assets/Animations/HUD/Slot 3.tres" id="4_m2cro"]
@@ -168,6 +168,7 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_86xey")
 animation = &"Belt Move"
 autoplay = "Belt Idle"
+speed_scale = 1.5
 metadata/_aseprite_wizard_interface_config_ = {
 "pending_changes": {}
 }
@@ -191,28 +192,34 @@ metadata/_aseprite_wizard_source_file_hash_ = "e245cfa209fb42970d65d17b67dbb6e5"
 [node name="Slot 5" type="AnimatedSprite2D" parent="Slots" unique_id=1413764192]
 sprite_frames = ExtResource("2_86xey")
 autoplay = "default"
+speed_scale = 1.5
 
 [node name="Slot 4" type="AnimatedSprite2D" parent="Slots" unique_id=183858137]
 sprite_frames = ExtResource("3_s25dq")
 autoplay = "default"
+speed_scale = 1.5
 
 [node name="Slot 3" type="AnimatedSprite2D" parent="Slots" unique_id=807077565]
 sprite_frames = ExtResource("4_m2cro")
 autoplay = "default"
+speed_scale = 1.5
 
 [node name="Slot 2" type="AnimatedSprite2D" parent="Slots" unique_id=560162397]
 sprite_frames = ExtResource("5_ivylx")
 autoplay = "default"
+speed_scale = 1.5
 
 [node name="Slot 1" type="AnimatedSprite2D" parent="Slots" unique_id=254472881]
 sprite_frames = ExtResource("6_w6mdu")
 autoplay = "default"
+speed_scale = 1.5
 
 [node name="Ring" type="AnimatedSprite2D" parent="." unique_id=785204307]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_w70pf")
 animation = &"Off"
 autoplay = "Off"
+speed_scale = 1.5
 metadata/_aseprite_wizard_interface_config_ = {
 "animation_section": false,
 "layer_section": false,

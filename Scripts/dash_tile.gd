@@ -1,7 +1,8 @@
 @icon("res://Assets/Icons/Dash Tile Icon.png")
 ## Script designed to control 
 ## [b]Dash Tiles[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
-## in tandem with the Ability Controller script.
+## in tandem with the Ability Controller script.[br][br]
+## [u]Abilities 0-6.[/u]
 class_name DashTile
 extends Area2D
 
@@ -87,7 +88,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("interact") and has_overlapping_bodies() and GameData.ability_count < 5 and !collision_shape.disabled:
+	if Input.is_action_just_pressed("interact") and has_overlapping_bodies() and Ability.ability_count < 5 and !collision_shape.disabled:
 		
 		get_dash.emit(dash_index, animated_sprite, collision_shape)
 		collision_shape.disabled = true

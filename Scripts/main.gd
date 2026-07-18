@@ -44,11 +44,7 @@ func _ready() -> void:
 	
 	# Connect Player and disable movement
 	player = current_level_root.get_node_or_null("Player")
-	player.can_move = false
-	
-	# Connect AbilityHUD signals
-	ability_hud.ability_player.connect(_use_ability_player)
-	ability_hud.ability_indicate.connect(_player_indicate)
+	player.movement.can_move = false
 	
 	await _load_level(level, true)
 	
@@ -82,13 +78,17 @@ func _load_level(level_number: int, first_load: bool) -> void:
 		
 		
 		ability_hud._reset()
+		player.ability_component._reset_ability()
 		await _fade(0.0)
-		player.can_move = true
+		player.movement.can_move = true
 
 ## Finds necessary nodes and connects signals when called.
 func _setup_level(level_root: Node) -> void:
 	# Connect Player
 	player = level_root.get_node_or_null("Player")
+	if player:
+		player.do_something_HUD.connect(_use_ability_player)
+		player.ability_component.move_HUD.connect(_move_anim_HUD)
 	
 	# Connect Goal
 	goal = level_root.get_node_or_null("Goal")
@@ -99,7 +99,14 @@ func _setup_level(level_root: Node) -> void:
 	var dash_tiles = level_root.get_node_or_null("Dash Tiles")
 	if dash_tiles:
 		for dash_tile in dash_tiles.get_children():
-			dash_tile.get_dash.connect(_on_get_dash)
+			dash_tile.get_dash.connect(_on_get_ability)
+	
+	# Connect Destroy Tiles
+	var destroy_tiles = level_root.get_node_or_null("Destroy Tiles")
+	if destroy_tiles:
+		for destroy_tile in destroy_tiles.get_children():
+			destroy_tile.get_destroy.connect(_on_get_ability)
+	
 	
 	# Connect Trigger Tiles
 	var trigger_tiles = level_root.get_node_or_null("Trigger Tiles")
@@ -120,21 +127,22 @@ func _setup_level(level_root: Node) -> void:
 ## and calls [method _load_level]
 func _on_level_complete() -> void:
 	level += 1
-	player.can_move = false
+	player.movement.can_move = false
 	if level < MAX_LEVEL:
 		await _load_level(level, false)
 
-## A function triggered by [signal DashTile.get_dash].
-func _on_get_dash(dash_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D) -> void:
-	ability_hud._get_ability(dash_index, tile_id, col_shape)
-	if GameData.ability_count == 1:
-		player._set_indicate_anim(true)
+## A function triggered by [signal DashTile.get_dash] and [signal DestroyTile.get_destroy].
+func _on_get_ability(ability_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D) -> void:
+	player.ability_component._get_ability(ability_index, tile_id, col_shape)
+	ability_hud._HUD_get_ability(ability_index)
 
-## Runs ability-related functions for 
-## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img].
+
 func _use_ability_player() -> void:
-	player._on_activate_ability()
-	player._on_get_ability()
+	ability_hud._HUD_use_ability()
+
+func _move_anim_HUD(abilities: Array):
+	ability_hud.move_anim(abilities)
+
 
 ## Called when [signal TriggerTile.pressed] is emitted.[br][br]
 ## Increased [member trig_num] and calls [method Goal._on_trigger_complete].
@@ -143,10 +151,6 @@ func _on_trigger_pressed() -> void:
 	if trig_num == trig_total:
 		goal._on_trigger_complete()
 
-## Calls [method Player._set_indicate_anim] when 
-## [signal AbilityController.ability_indicate] is emitted.
-func _player_indicate(run: bool) -> void:
-	player._set_indicate_anim(run)
 
 # ----------------------
 # TRANSITIONS

@@ -1,0 +1,106 @@
+class_name MovementComponent
+extends Node
+
+#region
+@export_category("Nodes")
+@export var player: CharacterBody2D
+@export var anim_sprite: AnimatedSprite2D
+
+@export_group("Base Rays")
+# Base Raycasts
+@export var base_up: RayCast2D
+@export var base_down: RayCast2D
+@export var base_left: RayCast2D
+@export var base_right: RayCast2D
+
+@export_group("Dash Rays")
+# Dash Raycasts
+@export var dash_up: RayCast2D
+@export var dash_down: RayCast2D
+@export var dash_left: RayCast2D
+@export var dash_right: RayCast2D
+#endregion
+
+## The size of a movement tile for the 
+## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img].
+var TILE_SIZE: Vector2 = Vector2(16, 16)
+## [Tween] for tile movement.
+var sprite_node_pos_tween: Tween
+## Used to enable/disable 
+## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] movement.
+var can_move = false
+## Determines the number of tiles the 
+## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] will move.[br][br]
+## Increased to [code]2[/code] for a 
+## [b]Dash[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img].
+var tile_move: int = 1
+
+func _process(_delta: float) -> void:
+	if !sprite_node_pos_tween or !sprite_node_pos_tween.is_running():
+		var direction = get_input_direction()
+		if direction and can_move:
+			_try_move(direction)
+	
+
+func get_input_direction():
+	if Input.is_action_pressed("up"):
+		return Vector2.UP
+	if Input.is_action_pressed("down"):
+		return Vector2.DOWN
+	if Input.is_action_pressed("left"):
+		return Vector2.LEFT
+	if Input.is_action_pressed("right"):
+		return Vector2.RIGHT
+	return Vector2.ZERO
+
+func _try_move(direction: Variant):
+	var base_ray: RayCast2D
+	var dash_ray: RayCast2D
+	tile_move = 0
+	
+	match direction:
+		Vector2.UP:
+			base_ray = base_up
+			dash_ray = dash_up
+		Vector2.DOWN:
+			base_ray = base_down
+			dash_ray = dash_down
+		Vector2.LEFT:
+			base_ray = base_left
+			dash_ray = dash_left
+		Vector2.RIGHT:
+			base_ray = base_right
+			dash_ray = dash_right
+	
+	if dash_ray.enabled:
+		dash_ray.force_raycast_update()
+	if dash_ray.enabled and !dash_ray.is_colliding():
+		tile_move = 2
+		#player.ability_component._reset_ability()
+	elif !base_ray.is_colliding():
+		tile_move = 1
+	
+	_move(direction * tile_move)
+	
+	if tile_move > 1:
+		player.ability_component._reset_player()
+		tile_move = 1
+
+## Updates the [b]Player's[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img]
+func _move(dir: Vector2):
+	#player.can_move = false
+	player.global_position += dir * TILE_SIZE
+	anim_sprite.global_position -= dir * TILE_SIZE
+	
+	if sprite_node_pos_tween:
+		sprite_node_pos_tween.kill()
+	sprite_node_pos_tween = create_tween()
+	sprite_node_pos_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	sprite_node_pos_tween.tween_property(
+		anim_sprite,
+		"global_position",
+		player.global_position, 0.185
+	).set_trans(Tween.TRANS_SINE)
+	#await sprite_node_pos_tween.finished
+	#player.can_move = true
+	

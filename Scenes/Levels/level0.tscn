@@ -7,6 +7,8 @@
 [ext_resource type="Script" uid="uid://pcprfb6r4uem" path="res://Scripts/label.gd" id="5_svu7w"]
 [ext_resource type="PackedScene" uid="uid://oeheg12nvq4b" path="res://Scenes/trigger_tile.tscn" id="7_lrtd2"]
 [ext_resource type="PackedScene" uid="uid://dkpwmvfy0bx6n" path="res://Scenes/dash_tile.tscn" id="7_pca0e"]
+[ext_resource type="PackedScene" uid="uid://dhgms0ud3v8f0" path="res://Scenes/destroy_tile.tscn" id="8_q5j4n"]
+[ext_resource type="PackedScene" uid="uid://ukvxxbgcgvkn" path="res://Scenes/breakable_tile.tscn" id="9_qbsss"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qxrlw"]
 texture = ExtResource("1_pca0e")
@@ -222,13 +224,6 @@ tile_set = SubResource("TileSet_g4v7s")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1312144556]
 zoom = Vector2(2, 2)
 
-[node name="Goal" parent="." unique_id=662721093 instance=ExtResource("2_y4o00")]
-position = Vector2(104, 56)
-
-[node name="Player" parent="." unique_id=989477948 instance=ExtResource("3_v84nj")]
-z_index = 5
-position = Vector2(-88, 24)
-
 [node name="Label" type="Label" parent="." unique_id=725056772]
 visible = false
 texture_filter = 1
@@ -240,6 +235,13 @@ theme_override_fonts/font = ExtResource("4_uralf")
 theme_override_font_sizes/font_size = 8
 text = "Level Complete"
 script = ExtResource("5_svu7w")
+
+[node name="Player" parent="." unique_id=989477948 instance=ExtResource("3_v84nj")]
+z_index = 5
+position = Vector2(-88, 24)
+
+[node name="Goal" parent="." unique_id=662721093 instance=ExtResource("2_y4o00")]
+position = Vector2(104, 56)
 
 [node name="Dash Tiles" type="Node2D" parent="." unique_id=2057851306]
 
@@ -281,3 +283,13 @@ position = Vector2(-56, 40)
 
 [node name="Trigger2" parent="Trigger Tiles" unique_id=589292977 instance=ExtResource("7_lrtd2")]
 position = Vector2(104, 24)
+
+[node name="Destroy Tiles" type="Node2D" parent="." unique_id=1356907051]
+
+[node name="DestroyTile" parent="Destroy Tiles" unique_id=2061928742 instance=ExtResource("8_q5j4n")]
+position = Vector2(-104, 40)
+
+[node name="Breakable Tiles" type="Node2D" parent="." unique_id=1692421216]
+
+[node name="BreakableTile" parent="Breakable Tiles" unique_id=666422744 instance=ExtResource("9_qbsss")]
+position = Vector2(-104, 8)

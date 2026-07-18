@@ -4,8 +4,11 @@
 ## - Ability Tiles:[br]
 ## |  - [b]Dash Tiles[/b]  [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img][br]
 @icon("res://Assets/Icons/HUD Ring Icon.png")
-class_name AbilityController
+class_name AbilityHUD
 extends Node2D
+
+@onready var ability_text: RichTextLabel = $"../AbilityText"
+
 
 #region - HUD Components (AS2D)
 ## An [AnimatedSprite2D] that holds the animations for the [u]belt[/u] of the
@@ -33,16 +36,6 @@ extends Node2D
 @onready var ring: AnimatedSprite2D = $Ring
 #endregion
 
-#region - Signals
-## Emitted when an ability is used.[br][br]
-## Emits to main.gd to run [method Player._on_activate_ability] and [method Player._on_get_ability]
-signal ability_player()
-
-## Emitted when an ability is obtained and [member GameData.ability_count] is [code]1[/code].[br][br]
-## Emits a [bool] that determines if [method Player._on_set_indicate_anim] will 
-## set corresponding [SpriteFrames] and play [color=F3DB00]"indicate_ability"[/color].
-signal ability_indicate(can_play: bool)
-#endregion
 
 #region - Arrays
 ## Stores the Ability Slots ([AnimatedSprite2D]). Set in [method Node._ready].
@@ -66,86 +59,56 @@ func _ready() -> void:
 ## - Emits [code]false[/code] in [signal ability_indicate] to run [method Player._set_indicate_anim] 
 ## if [code]GameData.ability_count == 1[/code].[br]
 ##
-func _get_ability(ability_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D) -> void:
-	tile_slots[GameData.ability_count] = tile_id
-	collisions[GameData.ability_count] = col_shape
-	GameData.ability_count += 1
-	
-	if GameData.ability_count == 1:
-		var run = false
+func _HUD_get_ability(ability_index: int) -> void:
+	if Ability.ability_count == 1:
 		ring.play("Turn On")
-		ability_indicate.emit(run)
+		ability_text.visible = true
+		ability_text._set_tween(0.0, 1.0, 0.5)
 	
-	if GameData.ability_count < 6:
-		GameData.abilities[GameData.ability_count - 1] = ability_index
-		slots[GameData.ability_count - 1].play("Get A%s - %s" % [GameData.ability_count, ability_index])
+	if Ability.ability_count < 6:
+		slots[Ability.ability_count - 1].play("Get A%s - %s" % [Ability.ability_count, ability_index])
 
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("ability") and GameData.ability_count > 0 and GameData.use_ability_key:
-		# Pseudo-disable ability key
-		GameData.use_ability_key = false
-		ability_player.emit()
-		GameData.ability_count -= 1
-		
-		#print("Ability Count: %s" % GameData.ability_count)
-		
-		tile_slots[0].play("tile_enable")
-		GameData.temp_col_store = collisions[0]
-		belt.play("Belt Move")
-		
-		for i in 5:
-			#print ( "Pre Slot %s: %s" % [i, GameData.abilities[i]])
-			# Play "Move" animations
-			if GameData.abilities[i] != null:
-				slots[i].play("Move A%s - %s" % [i+1, GameData.abilities[i]])
-		
-		
-		for i in 5:
-			# Shift array values forward (overwrite array[0])
-			if i + 1 < 5:
-				tile_slots[i] = tile_slots[i + 1]
-				GameData.abilities[i] = GameData.abilities[i + 1]
-				collisions[i] = collisions[i + 1]
-			# Set the last value in each array to null
-			else:
-				tile_slots[i] = null
-				GameData.abilities[i] = null
-				collisions[i] = null
-		
-		
-		# Ring animation control
-		ring.play("Use Ability")
-		await ring.animation_finished
-		if GameData.ability_count == 0:
-			ring.play_backwards("Turn On")
+func move_anim(abilities: Array):
+	belt.play("Belt Move")
+	for i in 5:
+		# Play "Move" animations
+		if abilities[i] != null:
+			#if slots[i].is_playing():
+				#await slots[i].animation_finished
+			slots[i].play("Move A%s - %s" % [i+1, abilities[i]])
 		else:
-			ring.play("On")
-		
-		# Play "Set" animations (stills) or set slot animation to "default"
-		for i in 5:
-			#print ( "Post Slot %s: %s" % [i, GameData.abilities[i]])
-			if GameData.abilities[i] != null:
-				slots[i].play("Set A%s - %s" % [i+1, GameData.abilities[i]])
-			else:
-				slots[i].play("default")
-		#print("--------------------------------------")
+			slots[i].play("default")
+
+
+func _HUD_use_ability() -> void:
+	#if Input.is_action_just_pressed("ability") and Ability.ability_count > 0 and Ability.use_ability_key:
+	await ability_text._set_tween(1.0, 0.0, 0.1)
+	ability_text.visible = false
+	
+	# Ring animation control
+	ring.play("Use Ability")
+	await ring.animation_finished
+	if Ability.ability_count == 0:
+		ring.play_backwards("Turn On")
+	else:
+		ring.play("On")
+	
+	
+	if Ability.ability_count > 0:
+		ability_text.visible = true
+		ability_text._set_tween(0.0, 1.0, 0.5)
+	#print("--------------------------------------")
 
 
 ## Resets [b]Ability HUD[/b] [img width=93]res://Assets/Icons/Ability HUD Icon.png[/img] 
 ## variables and animations when a level is loaded.[br]
-## - Calls [method GameData._ability_var_reset].[br]
-## - Sets [member tile_slots][lb] [rb] and [member collisions][lb] [rb] to [code]null[/code].[br]
-## - Sets [member slots][lb] [rb] animation to [color=#F3DB00]"default"[/color].[br]
 ## - Sets [member ring] and [member belt] to [color=F3DB00]"off"[/color] and [color=F3DB00]"idle"[/color], respectively.
 ##
 func _reset() -> void:
 	ring.play("Off")
 	belt.play("Belt Idle")
-	GameData._ability_var_reset()
 	for i in 5:
-		tile_slots[i] = null
-		collisions[i] = null
 		slots[i].play("default")
 	
 	
