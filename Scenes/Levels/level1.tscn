@@ -1,10 +1,11 @@
 [gd_scene format=4 uid="uid://dmubn3wng31eu"]
 
 [ext_resource type="Texture2D" uid="uid://c1wsmeguq3tuk" path="res://Assets/Tilesheets/Grid Tilesheet.png" id="1_20uw2"]
+[ext_resource type="Script" uid="uid://dj560uc3mxab0" path="res://Scripts/UI/level_camera_2d.gd" id="2_hkfpk"]
 [ext_resource type="PackedScene" uid="uid://p1kh5ptuvj22" path="res://Scenes/Tiles/goal_tile.tscn" id="2_i36j2"]
 [ext_resource type="PackedScene" uid="uid://bpgu2c005k26a" path="res://Scenes/player.tscn" id="3_hkfpk"]
 [ext_resource type="FontFile" uid="uid://bx5c6ay1j3tlf" path="res://Assets/Fonts/PixelOperator8.ttf" id="4_ir7pk"]
-[ext_resource type="Script" uid="uid://pcprfb6r4uem" path="res://Scripts/label.gd" id="5_ilsv2"]
+[ext_resource type="Script" uid="uid://pcprfb6r4uem" path="res://Scripts/UI/label.gd" id="5_ilsv2"]
 [ext_resource type="PackedScene" uid="uid://dkpwmvfy0bx6n" path="res://Scenes/Tiles/dash_tile.tscn" id="6_4f2fw"]
 [ext_resource type="PackedScene" uid="uid://oeheg12nvq4b" path="res://Scenes/Tiles/trigger_tile.tscn" id="7_20uw2"]
 
@@ -223,6 +224,7 @@ tile_set = SubResource("TileSet_g4v7s")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1312144556]
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
+script = ExtResource("2_hkfpk")
 
 [node name="Goal" parent="." unique_id=662721093 instance=ExtResource("2_i36j2")]
 position = Vector2(120, 40)

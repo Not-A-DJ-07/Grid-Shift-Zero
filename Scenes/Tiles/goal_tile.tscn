@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://p1kh5ptuvj22"]
 
-[ext_resource type="Script" uid="uid://c2l1lupnid1hk" path="res://Scripts/goal.gd" id="1_r86j0"]
+[ext_resource type="Script" uid="uid://c2l1lupnid1hk" path="res://Scripts/Tiles/goal.gd" id="1_r86j0"]
 [ext_resource type="Texture2D" uid="uid://bv4cf04qro6ty" path="res://Assets/Tile Animations/GBM Goal Anim.png" id="2_0qmqh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s0pnd"]

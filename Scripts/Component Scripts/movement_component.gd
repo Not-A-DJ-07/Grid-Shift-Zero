@@ -35,11 +35,15 @@ var can_move = false
 ## [b]Dash[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img].
 var tile_move: int = 1
 
+signal force_destroy_update
+
 func _process(_delta: float) -> void:
 	if !sprite_node_pos_tween or !sprite_node_pos_tween.is_running():
 		var direction = get_input_direction()
 		if direction and can_move:
 			_try_move(direction)
+			if Ability.destroy_active:
+				force_destroy_update.emit()
 	
 
 func get_input_direction():

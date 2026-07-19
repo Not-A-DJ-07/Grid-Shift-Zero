@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://djj1dm8dey835"]
+
+[ext_resource type="Script" uid="uid://cbtimgp3407ly" path="res://Scripts/UI/pause_menu.gd" id="1_rrvs5"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1472296288]
+process_mode = 3
+layer = 2
+script = ExtResource("1_rrvs5")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=371426440]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0, 0, 0, 0.60784316)
+
+[node name="ResumeButton" type="Button" parent="." unique_id=38310831]
+offset_left = 285.0
+offset_top = 130.0
+offset_right = 355.0
+offset_bottom = 161.0
+text = "Resume"
+
+[node name="ResetButton" type="Button" parent="." unique_id=1247104983]
+offset_left = 285.0
+offset_top = 180.0
+offset_right = 355.0
+offset_bottom = 211.0
+text = "Reset"
+
+[node name="QuitButton" type="Button" parent="." unique_id=1062487893]
+offset_left = 285.0
+offset_top = 230.0
+offset_right = 355.0
+offset_bottom = 261.0
+text = "Quit
+"
+
+[node name="Label" type="Label" parent="." unique_id=135526654]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -56.5
+offset_right = 56.5
+offset_bottom = 45.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 32
+text = "Paused"
+
+[connection signal="pressed" from="ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="ResetButton" to="." method="_on_reset_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

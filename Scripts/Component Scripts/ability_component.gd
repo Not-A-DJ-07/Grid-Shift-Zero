@@ -9,8 +9,8 @@ extends Node
 @export var base_rays: Node2D
 @export var destroy_rays: Node2D
 
-
-
+var camera: Camera2D = null
+static var destroy_active: bool = false
 
 #region - Previosly GameData
 ## Keeps track of the number of abilities the 
@@ -48,6 +48,7 @@ var collisions: Array[CollisionShape2D] = [null, null, null, null, null]
 
 signal move_HUD(abilities: Array)
 
+
 func _get_ability(ability_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D) -> void:
 	tile_slots[ability_count] = tile_id
 	collisions[ability_count] = col_shape
@@ -73,12 +74,13 @@ func _on_activate_ability() -> void:
 	use_ability_key = false
 	ability_count -= 1
 	
-	animation_component._set_sprite_frames()
 	# Run Ability Functions
 	if abilities[0] in range(0,7):
+		animation_component._set_sprite_frames()
 		_on_dash(abilities[0])
 	
 	if abilities[0] == 7:
+		animation_component._set_sprite_frames()
 		_on_destroy()
 	
 	# Leaving room for any future abilities
@@ -140,13 +142,58 @@ func _on_dash(dash_index: int) -> void:
 	
 	
 
+# DESTROY ABILITY FUNCTIONS
+func _destroy_ability_indicators():
+	pass
+
 ## Destroy ability
 func _on_destroy() -> void:
+	destroy_active = true
+	
 	# Disable interaction input use
 	use_interact_key = false
 	await animation_component._power_up()
-	await animation_component._destroy()
 	
+	# Set indicators
+	var destroy_indicators: Node2D = Node2D.new()
+	destroy_indicators.name = "DestroyIndicators"
+	var parent = get_parent()
+	parent.add_child(destroy_indicators, true)
+	
+	var indicator_sprite = load("res://Assets/Player/Destroy Indicator.png")
+	var indicators: Array[Sprite2D]
+	for i in 8:
+		indicators.append(Sprite2D.new())
+		indicators[i].name = "Indicator %s" % i
+		indicators[i].texture = indicator_sprite
+		
+		indicators[i].z_index = 4
+		indicators[i].z_as_relative = false
+		indicators[i].visible = false
+		
+		destroy_indicators.add_child(indicators[i])
+	
+	# Set Indicator Positon and Visibility
+	var count = 0
+	for destroy_ray: RayCast2D in destroy_rays.get_children():
+		var target = destroy_ray.to_global(destroy_ray.target_position)
+		indicators[count].global_position = target
+		if destroy_ray.is_colliding():
+			indicators[count].visible = true
+		
+		count += 1
+	
+	for base_ray: RayCast2D in base_rays.get_children():
+		var target = base_ray.to_global(base_ray.target_position)
+		indicators[count].global_position = target
+		if base_ray.get_collider() is BreakableTile:
+			indicators[count].visible = true
+		
+		count += 1
+	
+	await animation_component._destroy()
+	count = 0
+
 	for destroy_ray: RayCast2D in destroy_rays.get_children():
 		if destroy_ray.is_colliding():
 			var tile = destroy_ray.get_collider()
@@ -155,30 +202,59 @@ func _on_destroy() -> void:
 			var temp2 = tile.get_child(1)
 			temp1.play("break")
 			temp2.disabled = true
-			
+			count += 1.0
 	
 	for base_ray: RayCast2D in base_rays.get_children():
 		if base_ray.is_colliding():
 			var tile = base_ray.get_collider()
 			
-			if tile is  BreakableTile:
-				#tile.visible = !tile.visible
+			if tile is BreakableTile:
 				var temp1 = tile.get_child(0)
 				var temp2 = tile.get_child(1)
 				temp1.play("break")
 				temp2.disabled = true
-				#tile.queue_free()
-				
+				count += 1.0
 	
-	
-	
+	if count > 5:
+		camera.screen_shake(count / 2, 0.5)
+	elif count > 0:
+		camera.screen_shake(2.5, 0.5)
+	count = 0
 	
 	var countdown: Timer = Timer.new()
 	countdown.wait_time = 5.0
 	countdown.autostart = true
 	if countdown.timeout:
 		_reset_player()
+		destroy_indicators.queue_free()
+	destroy_active = false
 
+
+func _on_movement_component_force_destroy_update() -> void:
+	var parent = get_parent()
+	var node = parent.get_node_or_null("DestroyIndicators")
+	if node:
+		var indicators: Array[Sprite2D]
+		for sprites in node.get_children():
+			indicators.append(sprites)
+		
+		var count = 0
+		for destroy_ray: RayCast2D in destroy_rays.get_children():
+			destroy_ray.force_raycast_update()
+			if destroy_ray.is_colliding():
+				indicators[count].visible = true
+			else:
+				indicators[count].visible = false
+			count += 1
+		
+		for base_ray: RayCast2D in base_rays.get_children():
+			base_ray.force_raycast_update()
+			if base_ray.get_collider() is BreakableTile:
+				indicators[count].visible = true
+			else:
+				indicators[count].visible = false
+			count += 1
+	
 
 #endregion
 
@@ -217,3 +293,7 @@ func _reset_ability():
 		abilities[i] = null
 		tile_slots[i] = null
 		collisions[i] = null
+
+
+func _on_player_send_camera(cam: Camera2D) -> void:
+	camera = cam

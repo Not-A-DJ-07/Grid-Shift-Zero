@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ukvxxbgcgvkn"]
 
 [ext_resource type="Texture2D" uid="uid://ddjgiifubtx7" path="res://Assets/Tile Animations/GBM Breakable Anim.png" id="1_3poqv"]
-[ext_resource type="Script" uid="uid://8nig8spwvrou" path="res://Scripts/breakable_tile.gd" id="1_6db44"]
+[ext_resource type="Script" uid="uid://8nig8spwvrou" path="res://Scripts/Tiles/breakable_tile.gd" id="1_6db44"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6db44"]
 atlas = ExtResource("1_3poqv")

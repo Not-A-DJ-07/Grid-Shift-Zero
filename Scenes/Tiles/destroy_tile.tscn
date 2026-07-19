@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dhgms0ud3v8f0"]
 
-[ext_resource type="Script" uid="uid://ratx2t1b3f50" path="res://Scripts/destroy_tile.gd" id="1_mhu7r"]
+[ext_resource type="Script" uid="uid://ratx2t1b3f50" path="res://Scripts/Tiles/destroy_tile.gd" id="1_mhu7r"]
 [ext_resource type="SpriteFrames" uid="uid://cjec5h5h2mspk" path="res://Assets/Animations/Tiles/Destroy Tile.tres" id="2_h2q5o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]

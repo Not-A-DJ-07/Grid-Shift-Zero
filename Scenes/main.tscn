@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bwhcc6u35tlyj" path="res://Scripts/main.gd" id="1_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://co5gv5338qkjj" path="res://Scenes/Levels/level0.tscn" id="1_jjgbg"]
-[ext_resource type="PackedScene" uid="uid://54vpanoxt2qd" path="res://Scenes/ability_hud.tscn" id="3_8gbba"]
-[ext_resource type="Script" uid="uid://dtewao337ndu3" path="res://Scripts/ability_text.gd" id="4_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://54vpanoxt2qd" path="res://Scenes/UI/ability_hud.tscn" id="3_8gbba"]
+[ext_resource type="Script" uid="uid://dtewao337ndu3" path="res://Scripts/UI/ability_text.gd" id="4_jjvhh"]
+[ext_resource type="FontFile" uid="uid://bx5c6ay1j3tlf" path="res://Assets/Fonts/PixelOperator8.ttf" id="4_kry3j"]
+[ext_resource type="PackedScene" uid="uid://djj1dm8dey835" path="res://Scenes/UI/pause_menu.tscn" id="6_21xkr"]
 
 [node name="Main" type="Node2D" unique_id=1239379319]
 texture_filter = 1
@@ -42,7 +44,11 @@ offset_left = 168.0
 offset_top = 312.0
 offset_right = 464.0
 offset_bottom = 352.0
+theme_override_fonts/normal_font = ExtResource("4_kry3j")
 text = "Press [Space] to activate the ability."
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("4_jjvhh")
+
+[node name="PauseMenu" parent="." unique_id=1472296288 instance=ExtResource("6_21xkr")]
+visible = false

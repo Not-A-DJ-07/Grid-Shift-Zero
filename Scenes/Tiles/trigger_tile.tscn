@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://oeheg12nvq4b"]
 
-[ext_resource type="Script" uid="uid://cm17svkhj5qn3" path="res://Scripts/trigger.gd" id="1_4kuf5"]
+[ext_resource type="Script" uid="uid://cm17svkhj5qn3" path="res://Scripts/Tiles/trigger.gd" id="1_4kuf5"]
 [ext_resource type="Texture2D" uid="uid://ixavmlkpfy1j" path="res://Assets/Tile Animations/GBM Trigger Anim.png" id="2_i6h66"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ueehy"]

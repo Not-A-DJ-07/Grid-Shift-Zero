@@ -1,10 +1,11 @@
 [gd_scene format=4 uid="uid://co5gv5338qkjj"]
 
 [ext_resource type="Texture2D" uid="uid://c1wsmeguq3tuk" path="res://Assets/Tilesheets/Grid Tilesheet.png" id="1_pca0e"]
+[ext_resource type="Script" uid="uid://dj560uc3mxab0" path="res://Scripts/UI/level_camera_2d.gd" id="2_mxadp"]
 [ext_resource type="PackedScene" uid="uid://p1kh5ptuvj22" path="res://Scenes/Tiles/goal_tile.tscn" id="2_y4o00"]
 [ext_resource type="PackedScene" uid="uid://bpgu2c005k26a" path="res://Scenes/player.tscn" id="3_v84nj"]
 [ext_resource type="FontFile" uid="uid://bx5c6ay1j3tlf" path="res://Assets/Fonts/PixelOperator8.ttf" id="4_uralf"]
-[ext_resource type="Script" uid="uid://pcprfb6r4uem" path="res://Scripts/label.gd" id="5_svu7w"]
+[ext_resource type="Script" uid="uid://pcprfb6r4uem" path="res://Scripts/UI/label.gd" id="5_svu7w"]
 [ext_resource type="PackedScene" uid="uid://oeheg12nvq4b" path="res://Scenes/Tiles/trigger_tile.tscn" id="7_lrtd2"]
 [ext_resource type="PackedScene" uid="uid://dkpwmvfy0bx6n" path="res://Scenes/Tiles/dash_tile.tscn" id="7_pca0e"]
 [ext_resource type="PackedScene" uid="uid://dhgms0ud3v8f0" path="res://Scenes/Tiles/destroy_tile.tscn" id="8_q5j4n"]
@@ -223,6 +224,7 @@ tile_set = SubResource("TileSet_g4v7s")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1312144556]
 zoom = Vector2(2, 2)
+script = ExtResource("2_mxadp")
 
 [node name="Label" type="Label" parent="." unique_id=725056772]
 visible = false
@@ -314,3 +316,5 @@ position = Vector2(-72, 56)
 
 [node name="BreakableTile8" parent="Breakable Tiles" unique_id=576814780 instance=ExtResource("9_qbsss")]
 position = Vector2(-72, 40)
+
+[connection signal="tree_entered" from="Player" to="Player" method="_on_tree_entered"]
