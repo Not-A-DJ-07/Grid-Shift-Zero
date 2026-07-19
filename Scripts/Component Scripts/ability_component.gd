@@ -1,9 +1,16 @@
 class_name Ability
 extends Node
 
-@export_category("Control Nodes (?)")
+@export_category("Control Nodes")
 @export var player: Player
 @export var animation_component: PlayerAnimation
+
+@export_group("Destroy Abiility")
+@export var base_rays: Node2D
+@export var destroy_rays: Node2D
+
+
+
 
 #region - Previosly GameData
 ## Keeps track of the number of abilities the 
@@ -85,11 +92,9 @@ func _on_activate_ability() -> void:
 	
 	for i in 5:
 		# Shift array values forward (overwrite array[0])
-		print("Abilities[%s]: %s" % [i, abilities[i]])
+		#print("Abilities[%s]: %s" % [i, abilities[i]])
 		if i + 1 < 5:
 			tile_slots[i] = tile_slots[i + 1]
-			#print("Abilities[i]: %s" % abilities[i])
-			#print("Abilities[i+1]: %s" % abilities[i+1])
 			abilities[i] = abilities[i + 1]
 			collisions[i] = collisions[i + 1]
 		
@@ -98,7 +103,6 @@ func _on_activate_ability() -> void:
 			tile_slots[i] = null
 			abilities[i] = null
 			collisions[i] = null
-	print()
 
 
 ## Controls the functionality of using a [b]Dash[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img].[br][br]
@@ -140,11 +144,40 @@ func _on_dash(dash_index: int) -> void:
 func _on_destroy() -> void:
 	# Disable interaction input use
 	use_interact_key = false
-	
 	await animation_component._power_up()
 	await animation_component._destroy()
 	
-	_reset_player()
+	for destroy_ray: RayCast2D in destroy_rays.get_children():
+		if destroy_ray.is_colliding():
+			var tile = destroy_ray.get_collider()
+			
+			var temp1 = tile.get_child(0)
+			var temp2 = tile.get_child(1)
+			temp1.play("break")
+			temp2.disabled = true
+			
+	
+	for base_ray: RayCast2D in base_rays.get_children():
+		if base_ray.is_colliding():
+			var tile = base_ray.get_collider()
+			
+			if tile is  BreakableTile:
+				#tile.visible = !tile.visible
+				var temp1 = tile.get_child(0)
+				var temp2 = tile.get_child(1)
+				temp1.play("break")
+				temp2.disabled = true
+				#tile.queue_free()
+				
+	
+	
+	
+	
+	var countdown: Timer = Timer.new()
+	countdown.wait_time = 5.0
+	countdown.autostart = true
+	if countdown.timeout:
+		_reset_player()
 
 
 #endregion

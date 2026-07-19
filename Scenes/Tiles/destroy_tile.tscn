@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhgms0ud3v8f0"]
 
-[ext_resource type="Script" uid="uid://ratx2t1b3f50" path="res://Scripts/destroy_tile.gd" id="1_xn13b"]
-[ext_resource type="SpriteFrames" uid="uid://cjec5h5h2mspk" path="res://Assets/Animations/Tiles/Destroy Tile.tres" id="2_xn13b"]
+[ext_resource type="Script" uid="uid://ratx2t1b3f50" path="res://Scripts/destroy_tile.gd" id="1_mhu7r"]
+[ext_resource type="SpriteFrames" uid="uid://cjec5h5h2mspk" path="res://Assets/Animations/Tiles/Destroy Tile.tres" id="2_h2q5o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(6, 6)
@@ -9,10 +9,10 @@ size = Vector2(6, 6)
 [node name="DestroyTile" type="Area2D" unique_id=2061928742]
 collision_layer = 3
 collision_mask = 3
-script = ExtResource("1_xn13b")
+script = ExtResource("1_mhu7r")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1175012669]
-sprite_frames = ExtResource("2_xn13b")
+sprite_frames = ExtResource("2_h2q5o")
 animation = &"tile_on"
 autoplay = "tile_on"
 

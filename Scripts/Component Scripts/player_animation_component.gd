@@ -32,6 +32,7 @@ func _set_sprite_frames():
 ## Sets the [SpriteFrames] of [member animated_sprite] relative to [member GameData.abilities][lb] [rb].[br]
 ## Plays "indicate_ability" animation when called and [code]run == true[/code].
 func _set_indicate_anim() -> void:
+	_set_sprite_frames()
 	animated_sprite.play("indicate_ability")
 
 func _power_up():

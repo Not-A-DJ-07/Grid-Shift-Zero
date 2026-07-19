@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://be0ph4i2u643f"
-path="res://.godot/imported/GBM Breakable.png-82eca6cd9e245f0ff83274a3dab887cf.ctex"
+uid="uid://67gy0xu3pqtn"
+path="res://.godot/imported/Breakable Tile Icon.png-6c400098404da0d5d051778fc7de5b80.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Tile Animations/GBM Breakable.png"
-dest_files=["res://.godot/imported/GBM Breakable.png-82eca6cd9e245f0ff83274a3dab887cf.ctex"]
+source_file="res://Assets/Icons/Breakable Tile Icon.png"
+dest_files=["res://.godot/imported/Breakable Tile Icon.png-6c400098404da0d5d051778fc7de5b80.ctex"]
 
 [params]
 

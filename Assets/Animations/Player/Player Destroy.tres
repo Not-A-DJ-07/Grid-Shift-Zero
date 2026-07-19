@@ -34,6 +34,14 @@ region = Rect2(192, 64, 32, 32)
 atlas = ExtResource("1_3gqqs")
 region = Rect2(224, 64, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5xm6"]
+atlas = ExtResource("1_3gqqs")
+region = Rect2(288, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gsams"]
+atlas = ExtResource("1_3gqqs")
+region = Rect2(224, 64, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
 atlas = ExtResource("1_3gqqs")
 region = Rect2(0, 0, 32, 32)
@@ -145,6 +153,18 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_gt8bu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5xm6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gsams")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5xm6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gsams")
 }],
 "loop": 0,
 "name": &"activate",
@@ -179,7 +199,7 @@ animations = [{
 "speed": 12.0
 }, {
 "frames": [{
-"duration": 2.0,
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_gymyn")
 }, {
 "duration": 1.0,
@@ -231,5 +251,5 @@ animations = [{
 }],
 "loop": 0,
 "name": &"power_up",
-"speed": 20.0
+"speed": 24.0
 }]

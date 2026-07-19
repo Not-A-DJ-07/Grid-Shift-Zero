@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://ukvxxbgcgvkn"]
+
+[ext_resource type="Texture2D" uid="uid://ddjgiifubtx7" path="res://Assets/Tile Animations/GBM Breakable Anim.png" id="1_3poqv"]
+[ext_resource type="Script" uid="uid://8nig8spwvrou" path="res://Scripts/breakable_tile.gd" id="1_6db44"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6db44"]
+atlas = ExtResource("1_3poqv")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sgmqx"]
+atlas = ExtResource("1_3poqv")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2buc8"]
+atlas = ExtResource("1_3poqv")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nvie"]
+atlas = ExtResource("1_3poqv")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rh15d"]
+atlas = ExtResource("1_3poqv")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8jox"]
+atlas = ExtResource("1_3poqv")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hlxjc"]
+atlas = ExtResource("1_3poqv")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7i0w"]
+atlas = ExtResource("1_3poqv")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npcv0"]
+atlas = ExtResource("1_3poqv")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6db44")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sgmqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2buc8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nvie")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rh15d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8jox")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hlxjc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e7i0w")
+}],
+"loop": 0,
+"name": &"break",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npcv0")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(8, 8)
+
+[node name="BreakableTile" type="StaticBody2D" unique_id=379003323]
+collision_layer = 6
+collision_mask = 6
+script = ExtResource("1_6db44")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1131769929]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"break"
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1781871988]
+shape = SubResource("RectangleShape2D_yf5fn")

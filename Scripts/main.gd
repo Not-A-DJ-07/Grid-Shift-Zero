@@ -107,6 +107,12 @@ func _setup_level(level_root: Node) -> void:
 		for destroy_tile in destroy_tiles.get_children():
 			destroy_tile.get_destroy.connect(_on_get_ability)
 	
+	# Connect Breakable Tiles --- DELETE LATER
+	var breakable_tiles = level_root.get_node_or_null("Breakable Tiles")
+	if breakable_tiles:
+		for breakable_tile in breakable_tiles.get_children():
+			pass
+	
 	
 	# Connect Trigger Tiles
 	var trigger_tiles = level_root.get_node_or_null("Trigger Tiles")

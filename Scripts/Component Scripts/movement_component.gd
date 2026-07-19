@@ -45,11 +45,11 @@ func _process(_delta: float) -> void:
 func get_input_direction():
 	if Input.is_action_pressed("up"):
 		return Vector2.UP
-	if Input.is_action_pressed("down"):
+	elif Input.is_action_pressed("down"):
 		return Vector2.DOWN
-	if Input.is_action_pressed("left"):
+	elif Input.is_action_pressed("left"):
 		return Vector2.LEFT
-	if Input.is_action_pressed("right"):
+	elif Input.is_action_pressed("right"):
 		return Vector2.RIGHT
 	return Vector2.ZERO
 
