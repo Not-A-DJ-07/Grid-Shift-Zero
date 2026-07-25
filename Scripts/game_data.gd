@@ -3,3 +3,5 @@ extends RefCounted
 ## Project-wide variables and functions.[br]
 ## Used for the following:[br]
 ## - (eventually) more...
+static var can_pause: bool = false
+static var menu_name: String = ""

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c5g023r41fo5w"]
+
+[ext_resource type="PackedScene" uid="uid://bid13vuenygt0" path="res://Scenes/UI/Options Menu/options_display_button.tscn" id="1_f2yhq"]
+[ext_resource type="Script" uid="uid://b627481p42lqv" path="res://Scripts/UI/OptionsMenu/resolution_mode_button.gd" id="2_gba32"]
+
+[node name="ResolutionModeButton" unique_id=625244406 instance=ExtResource("1_f2yhq")]
+script = ExtResource("2_gba32")
+
+[node name="Label" parent="HBoxContainer" parent_id_path=PackedInt32Array(171209976) index="0" unique_id=342038037]
+custom_minimum_size = Vector2(150, 0)
+text = "Resolution"
+
+[node name="OptionButton" parent="HBoxContainer" parent_id_path=PackedInt32Array(171209976) index="2" unique_id=33711445]
+custom_minimum_size = Vector2(200, 0)
+alignment = 1
+autowrap_mode = 3

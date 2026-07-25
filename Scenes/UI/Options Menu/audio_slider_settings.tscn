@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://s5uupc21vh27"]
+
+[ext_resource type="Script" uid="uid://ck62h5qy7volf" path="res://Scripts/UI/OptionsMenu/audio_slider_settings.gd" id="1_384th"]
+
+[node name="AudioSliderSettings" type="Control" unique_id=1253164538]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_384th")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=706034711]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 255.0
+offset_bottom = 40.0
+theme_override_constants/separation = 10
+
+[node name="AudioNameLabel" type="Label" parent="HBoxContainer" unique_id=331824506]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Volume"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer" unique_id=792381124]
+layout_mode = 2
+
+[node name="HSlider" type="HSlider" parent="HBoxContainer" unique_id=776177300]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="VSeparator2" type="VSeparator" parent="HBoxContainer" unique_id=765687339]
+layout_mode = 2
+
+[node name="AudioValueLabel" type="Label" parent="HBoxContainer" unique_id=227399865]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "70.0"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -9,6 +9,8 @@ extends Node
 @export var base_rays: Node2D
 @export var destroy_rays: Node2D
 
+
+@onready var destroy_sfx: AudioStreamPlayer2D = $DestroySFX
 var camera: Camera2D = null
 static var destroy_active: bool = false
 
@@ -150,6 +152,7 @@ func _destroy_ability_indicators():
 func _on_destroy() -> void:
 	destroy_active = true
 	
+	
 	# Disable interaction input use
 	use_interact_key = false
 	await animation_component._power_up()
@@ -175,10 +178,12 @@ func _on_destroy() -> void:
 	
 	# Set Indicator Positon and Visibility
 	var count = 0
+	var active = 0
 	for destroy_ray: RayCast2D in destroy_rays.get_children():
 		var target = destroy_ray.to_global(destroy_ray.target_position)
 		indicators[count].global_position = target
 		if destroy_ray.is_colliding():
+			active += 1
 			indicators[count].visible = true
 		
 		count += 1
@@ -187,13 +192,23 @@ func _on_destroy() -> void:
 		var target = base_ray.to_global(base_ray.target_position)
 		indicators[count].global_position = target
 		if base_ray.get_collider() is BreakableTile:
+			active += 1
 			indicators[count].visible = true
 		
 		count += 1
 	
 	await animation_component._destroy()
+	if active > 5:
+		destroy_sfx.pitch_scale = 0.47
+		destroy_sfx.play()
+	elif active > 0:
+		destroy_sfx.pitch_scale = 0.57
+		destroy_sfx.play()
+	
 	count = 0
-
+	
+	
+	
 	for destroy_ray: RayCast2D in destroy_rays.get_children():
 		if destroy_ray.is_colliding():
 			var tile = destroy_ray.get_collider()
@@ -203,6 +218,7 @@ func _on_destroy() -> void:
 			temp1.play("break")
 			temp2.disabled = true
 			count += 1.0
+			
 	
 	for base_ray: RayCast2D in base_rays.get_children():
 		if base_ray.is_colliding():
@@ -214,6 +230,7 @@ func _on_destroy() -> void:
 				temp1.play("break")
 				temp2.disabled = true
 				count += 1.0
+	
 	
 	if count > 5:
 		camera.screen_shake(count / 2, 0.5)

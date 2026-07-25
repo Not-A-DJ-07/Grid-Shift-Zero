@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://lra5n11in1bp"]
+
+[ext_resource type="Script" uid="uid://b7wspkhrtdpd7" path="res://Scripts/UI/OptionsMenu/options_menu.gd" id="1_caj0f"]
+[ext_resource type="Texture2D" uid="uid://ckxh8ktvke2jf" path="res://Assets/UI/Element Border.png" id="2_fn00r"]
+[ext_resource type="PackedScene" uid="uid://cq7kwu06egph8" path="res://Scenes/UI/Options Menu/tutorial_toggle_button.tscn" id="3_7miso"]
+[ext_resource type="PackedScene" uid="uid://brt7jmlk6tmra" path="res://Scenes/UI/Options Menu/window_mode_button.tscn" id="3_bn5gf"]
+[ext_resource type="Script" uid="uid://bb8tappub2xm5" path="res://Scripts/UI/ui_button.gd" id="3_s2riy"]
+[ext_resource type="PackedScene" uid="uid://cxyxu7e3m4gia" path="res://Scenes/UI/Options Menu/hotkey_rebind_button.tscn" id="3_x3x5h"]
+[ext_resource type="Theme" uid="uid://b3l5fy81c0ldt" path="res://Assets/UI/ui_theme.tres" id="4_3tdd8"]
+[ext_resource type="PackedScene" uid="uid://c5g023r41fo5w" path="res://Scenes/UI/Options Menu/resolution_mode_button.tscn" id="4_rsasd"]
+[ext_resource type="PackedScene" uid="uid://s5uupc21vh27" path="res://Scenes/UI/Options Menu/audio_slider_settings.tscn" id="5_hhowl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ermp4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nkbuv"]
+
+[node name="OptionsMenu" type="CanvasLayer" unique_id=1415493929]
+process_mode = 3
+script = ExtResource("1_caj0f")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1971902328]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7529412)
+
+[node name="Panel" type="Panel" parent="." unique_id=1677733968]
+self_modulate = Color(1, 1, 1, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.0
+offset_top = -92.0
+offset_right = 272.0
+offset_bottom = 148.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_3tdd8")
+
+[node name="TabContainer" type="TabContainer" parent="Panel" unique_id=21784203]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = -8.0
+offset_bottom = 240.0
+grow_horizontal = 2
+theme = ExtResource("4_3tdd8")
+tab_alignment = 1
+current_tab = 2
+tab_focus_mode = 1
+tab_0/title = "GAMEPLAY"
+tab_1/title = "VIDEO"
+tab_2/title = "AUDIO"
+tab_3/title = "CONTROLS"
+tab_4/title = "CREDITS"
+
+[node name="Gameplay" type="MarginContainer" parent="Panel/TabContainer" unique_id=1387301318]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+metadata/_tab_name = "GAMEPLAY"
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/TabContainer/Gameplay" unique_id=1511441201]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/TabContainer/Gameplay/MarginContainer" unique_id=874801758]
+layout_mode = 2
+follow_focus = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/TabContainer/Gameplay/MarginContainer/ScrollContainer" unique_id=256407057]
+layout_mode = 2
+
+[node name="TutorialToggleButton" parent="Panel/TabContainer/Gameplay/MarginContainer/ScrollContainer/VBoxContainer" unique_id=326162610 instance=ExtResource("3_7miso")]
+layout_mode = 2
+
+[node name="Video" type="MarginContainer" parent="Panel/TabContainer" unique_id=1155600160]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+metadata/_tab_name = "VIDEO"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/TabContainer/Video" unique_id=635838581]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/TabContainer/Video/ScrollContainer" unique_id=176354547]
+layout_mode = 2
+theme_override_constants/separation = 80
+
+[node name="WindowModeButton" parent="Panel/TabContainer/Video/ScrollContainer/VBoxContainer" unique_id=625244406 instance=ExtResource("3_bn5gf")]
+layout_mode = 2
+
+[node name="ResolutionModeButton" parent="Panel/TabContainer/Video/ScrollContainer/VBoxContainer" unique_id=1687134990 instance=ExtResource("4_rsasd")]
+layout_mode = 2
+
+[node name="Audio" type="MarginContainer" parent="Panel/TabContainer" unique_id=1598507160]
+layout_mode = 2
+metadata/_tab_index = 2
+metadata/_tab_name = "AUDIO"
+
+[node name="MarginContainer" type="MarginContainer" parent="Panel/TabContainer/Audio" unique_id=161689805]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/TabContainer/Audio/MarginContainer" unique_id=1627846883]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="AudioSliderSettings" parent="Panel/TabContainer/Audio/MarginContainer/VBoxContainer" unique_id=1253164538 instance=ExtResource("5_hhowl")]
+layout_mode = 2
+bus_name = "Master"
+
+[node name="AudioSliderSettings2" parent="Panel/TabContainer/Audio/MarginContainer/VBoxContainer" unique_id=959378376 instance=ExtResource("5_hhowl")]
+layout_mode = 2
+bus_name = "Music"
+
+[node name="AudioSliderSettings3" parent="Panel/TabContainer/Audio/MarginContainer/VBoxContainer" unique_id=450249474 instance=ExtResource("5_hhowl")]
+layout_mode = 2
+bus_name = "SFX"
+
+[node name="Controls" type="MarginContainer" parent="Panel/TabContainer" unique_id=680028642]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+metadata/_tab_name = "CONTROLS"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/TabContainer/Controls" unique_id=1319068797]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/TabContainer/Controls/ScrollContainer" unique_id=680425652]
+layout_mode = 2
+theme_override_constants/separation = 55
+alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="Panel/TabContainer/Controls/ScrollContainer/VBoxContainer" unique_id=1794073941]
+layout_mode = 2
+theme_override_constants/separation = 0
+theme_override_styles/separator = SubResource("StyleBoxEmpty_ermp4")
+
+[node name="HotkeyRebindButton" parent="Panel/TabContainer/Controls/ScrollContainer/VBoxContainer" unique_id=34792127 instance=ExtResource("3_x3x5h")]
+layout_mode = 2
+action_name = "move_up"
+
+[node name="HotkeyRebindButton2" parent="Panel/TabContainer/Controls/ScrollContainer/VBoxContainer" unique_id=1239522983 instance=ExtResource("3_x3x5h")]
+layout_mode = 2
+action_name = "move_down"
+
+[node name="HotkeyRebindButton3" parent="Panel/TabContainer/Controls/ScrollContainer/VBoxContainer" unique_id=764822195 instance=ExtResource("3_x3x5h")]
+layout_mode = 2
+action_name = "move_left"
+
+[node name="HotkeyRebindButton4" parent="Panel/TabContainer/Controls/ScrollContainer/VBoxContainer" unique_id=908247180 instance=ExtResource("3_x3x5h")]
+layout_mode = 2
+action_name = "move_right"
+
+[node name="HotkeyRebindButton5" parent="Panel/TabContainer/Controls/ScrollContainer/VBoxContainer" unique_id=1854875652 instance=ExtResource("3_x3x5h")]
+layout_mode = 2
+action_name = "interact"
+
+[node name="HotkeyRebindButton6" parent="Panel/TabContainer/Controls/ScrollContainer/VBoxContainer" unique_id=1696866409 instance=ExtResource("3_x3x5h")]
+layout_mode = 2
+action_name = "ability"
+
+[node name="HSeparator2" type="HSeparator" parent="Panel/TabContainer/Controls/ScrollContainer/VBoxContainer" unique_id=1229583320]
+layout_mode = 2
+theme_override_constants/separation = 0
+theme_override_styles/separator = SubResource("StyleBoxEmpty_nkbuv")
+
+[node name="Credits" type="BoxContainer" parent="Panel/TabContainer" unique_id=799249808]
+visible = false
+custom_maximum_size = Vector2(-1, 206)
+layout_mode = 2
+metadata/_tab_index = 4
+metadata/_tab_name = "CREDITS"
+
+[node name="TitleBKG" type="NinePatchRect" parent="." unique_id=1986109585]
+offset_left = 216.0
+offset_top = 18.0
+offset_right = 421.0
+offset_bottom = 64.0
+pivot_offset = Vector2(144, 32)
+texture = ExtResource("2_fn00r")
+region_rect = Rect2(4, 4, 24, 24)
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="OptionsText" type="Label" parent="TitleBKG" unique_id=279998165]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 1.0
+offset_right = 200.0
+offset_bottom = 43.0
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_outline_size = 1
+theme_override_font_sizes/font_size = 48
+text = "OPTIONS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="." unique_id=311452807]
+offset_left = 288.0
+offset_top = 328.0
+offset_right = 352.0
+offset_bottom = 358.0
+theme = ExtResource("4_3tdd8")
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "BACK"
+flat = true
+script = ExtResource("3_s2riy")
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

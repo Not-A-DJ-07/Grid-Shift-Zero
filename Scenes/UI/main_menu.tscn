@@ -1,0 +1,595 @@
+[gd_scene format=3 uid="uid://uu4o8lnjnqv7"]
+
+[ext_resource type="Script" uid="uid://nli7vsulv2wt" path="res://Scripts/UI/MainMenu/main_menu.gd" id="1_2ybwg"]
+[ext_resource type="Theme" uid="uid://b3l5fy81c0ldt" path="res://Assets/UI/ui_theme.tres" id="2_lrjdf"]
+[ext_resource type="Script" uid="uid://bb8tappub2xm5" path="res://Scripts/UI/ui_button.gd" id="3_lrjdf"]
+[ext_resource type="Texture2D" uid="uid://ckxh8ktvke2jf" path="res://Assets/UI/Element Border.png" id="4_2ybwg"]
+[ext_resource type="FontFile" uid="uid://dbpp2j7iqf55e" path="res://Assets/Fonts/BoldPixels.ttf" id="6_gih0s"]
+[ext_resource type="Script" uid="uid://d180yi8tm6ard" path="res://Scripts/UI/MainMenu/version_number.gd" id="7_gih0s"]
+[ext_resource type="Texture2D" uid="uid://t0xtewuk68ui" path="res://Assets/Icons/GSZ Icon.png" id="7_k33u3"]
+
+[sub_resource type="Animation" id="Animation_2ybwg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Background:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0.6, 0.91764706, 0.47058824)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MarginContainer/HBoxContainer/GameIcon:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.3, 0.3)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MarginContainer/HBoxContainer/GameIcon:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MarginContainer/VersionTextControl/VersionText:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(532, 316)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MarginContainer/HBoxContainer/VBoxContainer/TitleControl/TitleBKG:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(17, 25)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../MarginContainer/HBoxContainer/VBoxContainer/TitleControl/TitleBKG:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../MarginContainer/HBoxContainer/VBoxContainer/ButtonControl/ButtonContainer:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 122)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../MarginContainer/HBoxContainer/PlayButtonControl/PlayButton:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../MarginContainer/HBoxContainer/PlayButtonControl/PlayButton:theme_override_constants/outline_size")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../MarginContainer/HBoxContainer/PlayButtonControl/PlayButton:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_gih0s"]
+resource_name = "open"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Background:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.13333334, 0.35000002),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0.6, 0.91764706, 0.47058824)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MarginContainer/HBoxContainer/GameIcon:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3, 0.6),
+"transitions": PackedFloat32Array(-2, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0.3, 0.3)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MarginContainer/HBoxContainer/GameIcon:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MarginContainer/VersionTextControl/VersionText:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(650, 316), Vector2(532, 316)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MarginContainer/HBoxContainer/VBoxContainer/TitleControl/TitleBKG:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-500, 25), Vector2(17, 25)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../MarginContainer/HBoxContainer/VBoxContainer/TitleControl/TitleBKG:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.25, 0.25), Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../MarginContainer/HBoxContainer/VBoxContainer/ButtonControl/ButtonContainer:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 350), Vector2(0, 122)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../MarginContainer/HBoxContainer/PlayButtonControl/PlayButton:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.3, 0.55),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../MarginContainer/HBoxContainer/PlayButtonControl/PlayButton:theme_override_constants/outline_size")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.3, 0.31),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, null]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../MarginContainer/HBoxContainer/PlayButtonControl/PlayButton:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.365, 0.365), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3kyvb"]
+resource_name = "play"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Background:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(0, 0.6, 0.91764706, 0.47058824), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MarginContainer/HBoxContainer/GameIcon:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, -2),
+"update": 0,
+"values": [Vector2(0.3, 0.3), Vector2(2.009, 2.009)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MarginContainer/HBoxContainer/GameIcon:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.45),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MarginContainer/VersionTextControl/VersionText:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(532, 316), Vector2(650, 316)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MarginContainer/HBoxContainer/VBoxContainer/TitleControl/TitleBKG:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(17, 25), Vector2(17, -60)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../MarginContainer/HBoxContainer/VBoxContainer/TitleControl/TitleBKG:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.25, 0.25)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../MarginContainer/HBoxContainer/VBoxContainer/ButtonControl/ButtonContainer:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 122), Vector2(325, 122)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../MarginContainer/HBoxContainer/PlayButtonControl/PlayButton:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../MarginContainer/HBoxContainer/PlayButtonControl/PlayButton:theme_override_constants/outline_size")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.01),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [null, 0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../MarginContainer/HBoxContainer/PlayButtonControl/PlayButton:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.365, 0.365)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fa70d"]
+_data = {
+&"RESET": SubResource("Animation_2ybwg"),
+&"open": SubResource("Animation_gih0s"),
+&"start": SubResource("Animation_3kyvb")
+}
+
+[node name="MainMenu" type="Control" unique_id=480635041]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_2ybwg")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2034372235]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.6, 0.91764706, 0.47058824)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=921167]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VersionTextControl" type="Control" parent="MarginContainer" unique_id=2071488441]
+layout_mode = 2
+
+[node name="VersionText" type="RichTextLabel" parent="MarginContainer/VersionTextControl" unique_id=1620052444]
+layout_mode = 0
+offset_left = 532.0
+offset_top = 316.0
+offset_right = 612.0
+offset_bottom = 332.0
+theme_override_fonts/normal_font = ExtResource("6_gih0s")
+text = "v0.0.0"
+horizontal_alignment = 2
+vertical_alignment = 2
+script = ExtResource("7_gih0s")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1654093902]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1519113387]
+layout_mode = 2
+focus_neighbor_top = NodePath("ButtonControl/ButtonContainer/QuitButton")
+focus_neighbor_bottom = NodePath("../PlayButtonControl/PlayButton")
+focus_mode = 2
+mouse_filter = 2
+mouse_behavior_recursive = 2
+theme_override_constants/separation = 13
+
+[node name="Separator2" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=127314478]
+layout_mode = 2
+
+[node name="TitleControl" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1868225871]
+layout_mode = 2
+
+[node name="TitleBKG" type="NinePatchRect" parent="MarginContainer/HBoxContainer/VBoxContainer/TitleControl" unique_id=732410128]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 25.0
+offset_right = 306.99988
+offset_bottom = 115.99963
+pivot_offset = Vector2(145, 0)
+size_flags_horizontal = 4
+texture = ExtResource("4_2ybwg")
+region_rect = Rect2(4, 4, 24, 24)
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="Title1" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/TitleControl/TitleBKG" unique_id=337888090]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 289.0
+offset_bottom = 48.0
+theme_override_constants/line_spacing = -4
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_outline_size = 1
+theme_override_font_sizes/font_size = 48
+text = "GRID SHIFT"
+horizontal_alignment = 1
+
+[node name="Title2" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/TitleControl/TitleBKG" unique_id=504783838]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 42.0
+offset_right = 219.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_outline_size = 3
+theme_override_font_sizes/font_size = 48
+text = "ZERO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Separator4" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1229626749]
+layout_mode = 2
+
+[node name="ButtonControl" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=351123780]
+layout_mode = 2
+
+[node name="ButtonContainer" type="BoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/ButtonControl" unique_id=417893158]
+layout_mode = 0
+offset_top = 122.0
+offset_right = 328.0011
+offset_bottom = 315.0001
+theme_override_constants/separation = 0
+vertical = true
+
+[node name="OptionsButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/ButtonControl/ButtonContainer" unique_id=93299721]
+custom_minimum_size = Vector2(328, 64)
+custom_maximum_size = Vector2(328, 64)
+layout_mode = 2
+focus_neighbor_left = NodePath("../../../../PlayButtonControl/PlayButton")
+focus_neighbor_top = NodePath("../../../../PlayButtonControl/PlayButton")
+focus_neighbor_bottom = NodePath("../QuitButton")
+mouse_behavior_recursive = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_lrjdf")
+theme_override_font_sizes/font_size = 64
+text = "OPTIONS"
+flat = true
+clip_text = true
+script = ExtResource("3_lrjdf")
+
+[node name="QuitButton" type="Button" parent="MarginContainer/HBoxContainer/VBoxContainer/ButtonControl/ButtonContainer" unique_id=687261914]
+custom_minimum_size = Vector2(328, 64)
+custom_maximum_size = Vector2(328, 64)
+layout_mode = 2
+focus_neighbor_top = NodePath("../OptionsButton")
+focus_neighbor_bottom = NodePath("../../../../PlayButtonControl/PlayButton")
+mouse_behavior_recursive = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_lrjdf")
+theme_override_colors/font_focus_color = Color(0.85490197, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.36862746, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.85490197, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.85490197, 0, 0, 1)
+theme_override_font_sizes/font_size = 64
+text = "QUIT"
+flat = true
+clip_text = true
+script = ExtResource("3_lrjdf")
+
+[node name="Separator5" type="Control" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=214398384]
+layout_mode = 2
+
+[node name="GameIcon" type="Sprite2D" parent="MarginContainer/HBoxContainer" unique_id=965971514]
+position = Vector2(152, 180)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("7_k33u3")
+
+[node name="PlayButtonControl" type="Control" parent="MarginContainer/HBoxContainer" unique_id=2029441808]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="MarginContainer/HBoxContainer/PlayButtonControl" unique_id=99455051]
+layout_mode = 0
+offset_left = -235.0
+offset_top = 146.0
+offset_right = -78.0
+offset_bottom = 214.0
+pivot_offset = Vector2(78.5, 34)
+focus_neighbor_top = NodePath("../../VBoxContainer/ButtonControl/ButtonContainer/QuitButton")
+focus_neighbor_right = NodePath("../../VBoxContainer/ButtonControl/ButtonContainer/OptionsButton")
+focus_neighbor_bottom = NodePath("../../VBoxContainer/ButtonControl/ButtonContainer/OptionsButton")
+mouse_behavior_recursive = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_lrjdf")
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 64
+text = "PLAY"
+flat = true
+alignment = 2
+clip_text = true
+script = ExtResource("3_lrjdf")
+
+[node name="Separator" type="Control" parent="MarginContainer/HBoxContainer" unique_id=705263153]
+layout_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=14795192]
+root_node = NodePath(".")
+libraries/ = SubResource("AnimationLibrary_fa70d")
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/ButtonControl/ButtonContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/ButtonControl/ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/PlayButtonControl/PlayButton" to="." method="_on_play_button_pressed"]

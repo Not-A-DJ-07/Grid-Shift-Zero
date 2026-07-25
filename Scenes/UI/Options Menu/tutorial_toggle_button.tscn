@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://cq7kwu06egph8"]
+
+[ext_resource type="Script" uid="uid://bjghifwkoqfre" path="res://Scripts/UI/OptionsMenu/tutorial_toggle_button.gd" id="1_fkdpy"]
+
+[node name="TutorialToggleButton" type="Control" unique_id=326162610]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fkdpy")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1301209626]
+layout_mode = 0
+offset_left = 16.0
+offset_right = 490.0
+offset_bottom = 40.0
+theme_override_constants/separation = 32
+
+[node name="NameLabel" type="Label" parent="HBoxContainer" unique_id=1523608016]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Tutorial Text"
+
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer" unique_id=795999234]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="CheckButton" type="CheckButton" parent="HBoxContainer" unique_id=1245411889]
+layout_mode = 2
+
+[node name="VSeparator2" type="VSeparator" parent="HBoxContainer" unique_id=7516497]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="StateLabel" type="Label" parent="HBoxContainer" unique_id=880618443]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "STATE"
+horizontal_alignment = 1

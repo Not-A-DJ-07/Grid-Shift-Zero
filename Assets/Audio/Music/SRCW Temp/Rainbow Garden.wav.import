@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cplvt2xssuqkt"
+path="res://.godot/imported/Rainbow Garden.wav-95ed05218c231ca69243a184be78158a.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/Music/SRCW Temp/Rainbow Garden.wav"
+dest_files=["res://.godot/imported/Rainbow Garden.wav-95ed05218c231ca69243a184be78158a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=530432
+edit/loop_end=-1
+compress/mode=2

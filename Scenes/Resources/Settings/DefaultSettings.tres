@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DefaultSettingsResource" format=3 uid="uid://cmv84lcf1hc0f"]
+
+[ext_resource type="Script" uid="uid://g3cjvd3n0ydi" path="res://Scenes/Resources/Settings/SettingsResource.gd" id="1_o0ry8"]
+
+[resource]
+script = ExtResource("1_o0ry8")
+metadata/_custom_type_script = "uid://g3cjvd3n0ydi"

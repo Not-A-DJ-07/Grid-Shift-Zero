@@ -39,14 +39,14 @@ var trig_num: int = 0
 func _ready() -> void:
 	# Enable HUD + transitions
 	hud.visible = true
-	fade.modulate.a = 1.0
-	current_level_root = get_node("LevelRoot")
+	#fade.modulate.a = 1.0
+	#current_level_root = get_node("LevelRoot")
 	
 	# Connect Player and disable movement
-	player = current_level_root.get_node_or_null("Player")
-	player.movement.can_move = false
+	#player = current_level_root.get_node_or_null("Player")
+	#player.movement.can_move = false
 	
-	await _load_level(level, true)
+	#await _load_level(level, true)
 	
 
 # ----------------------
@@ -59,11 +59,12 @@ func _ready() -> void:
 ## [b]Ability HUD[/b] [img width=93]res://Assets/Icons/Ability HUD Icon.png[/img] 
 ## with [method AbilityController._reset]
 func _load_level(level_number: int, first_load: bool) -> void:
+	GameData.can_pause = false
 	# Fade out
 	if !first_load:
 		await _fade(1.0)
 		
-	
+	ability_hud.ability_text.visible = false
 	if current_level_root:
 		current_level_root.queue_free()
 	
@@ -73,14 +74,18 @@ func _load_level(level_number: int, first_load: bool) -> void:
 		var level_path = "res://Scenes/Levels/level%s.tscn" % level_number
 		current_level_root = load(level_path).instantiate()
 		add_child(current_level_root)
-		current_level_root.name = "LevelRoot"
+		#current_level_root.name = "LevelRoot"
 		_setup_level(current_level_root)
 		
 		
 		ability_hud._reset()
 		player.ability_component._reset_ability()
+		ability_hud.visible = true
 		await _fade(0.0)
+		
+		current_level_root.name = "LevelRoot"
 		player.movement.can_move = true
+		GameData.can_pause = true
 
 ## Finds necessary nodes and connects signals when called.
 func _setup_level(level_root: Node) -> void:

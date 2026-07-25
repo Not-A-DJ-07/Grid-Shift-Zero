@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cxyxu7e3m4gia"]
+
+[ext_resource type="Script" uid="uid://cmwywc1frnglj" path="res://Scripts/UI/OptionsMenu/hotkey_rebind_button.gd" id="1_nue8r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkbuv"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3647059, 0.76862746, 1, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="HotkeyRebindButton" type="Control" unique_id=34792127 groups=["hotkey_button"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nue8r")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1244978132]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 32.0
+offset_top = -20.0
+offset_right = 387.0
+offset_bottom = 20.0
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=869939687]
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "ACTION"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="VSeparator" type="VSeparator" parent="HBoxContainer" unique_id=1481022438]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 50
+
+[node name="Button" type="Button" parent="HBoxContainer" unique_id=1344081750]
+custom_minimum_size = Vector2(97, 0)
+custom_maximum_size = Vector2(97, -1)
+layout_mode = 2
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nkbuv")
+toggle_mode = true
+text = "ACTION_KEY"
+autowrap_mode = 3
+
+[connection signal="toggled" from="HBoxContainer/Button" to="." method="_on_button_toggled"]

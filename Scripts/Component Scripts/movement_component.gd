@@ -21,6 +21,9 @@ extends Node
 @export var dash_right: RayCast2D
 #endregion
 
+@onready var move_sfx: AudioStreamPlayer2D = $MoveSFX
+@onready var dash_sfx: AudioStreamPlayer2D = $DashSFX
+
 ## The size of a movement tile for the 
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img].
 var TILE_SIZE: Vector2 = Vector2(16, 16)
@@ -47,13 +50,13 @@ func _process(_delta: float) -> void:
 	
 
 func get_input_direction():
-	if Input.is_action_pressed("up"):
+	if Input.is_action_pressed("move_up"):
 		return Vector2.UP
-	elif Input.is_action_pressed("down"):
+	elif Input.is_action_pressed("move_down"):
 		return Vector2.DOWN
-	elif Input.is_action_pressed("left"):
+	elif Input.is_action_pressed("move_left"):
 		return Vector2.LEFT
-	elif Input.is_action_pressed("right"):
+	elif Input.is_action_pressed("move_right"):
 		return Vector2.RIGHT
 	return Vector2.ZERO
 
@@ -84,7 +87,14 @@ func _try_move(direction: Variant):
 	elif !base_ray.is_colliding():
 		tile_move = 1
 	
+	## SFX
+	if tile_move == 2:
+		dash_sfx.play()
+	if tile_move == 1:
+		move_sfx.play()
+	
 	_move(direction * tile_move)
+	
 	
 	if tile_move > 1:
 		player.ability_component._reset_player()

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://7wtix3pwlqka"
+path="res://.godot/imported/Sand Road (CrossWorlds Remix)_ Intro.wav-ae37ea90fc47638c496e2544abd6246d.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/Music/SRCW Temp/Sand Road (CrossWorlds Remix)_ Intro.wav"
+dest_files=["res://.godot/imported/Sand Road (CrossWorlds Remix)_ Intro.wav-ae37ea90fc47638c496e2544abd6246d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=774144
+edit/loop_end=-1
+compress/mode=2

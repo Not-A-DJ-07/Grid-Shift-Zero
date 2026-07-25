@@ -1,13 +1,13 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://cgwc510rg6nal"]
 
-[ext_resource type="Texture2D" uid="uid://cjsk506mfbqgn" path="res://Assets/HUD/Ability HUD - Omni.png" id="1_5enrl"]
-[ext_resource type="Texture2D" uid="uid://34elhsjmvx37" path="res://Assets/HUD/Ability HUD - Node U.png" id="2_ju1x5"]
-[ext_resource type="Texture2D" uid="uid://bh4gl7hrv4cas" path="res://Assets/HUD/Ability HUD - Node D.png" id="3_gop35"]
-[ext_resource type="Texture2D" uid="uid://b2jl321tdfwor" path="res://Assets/HUD/Ability HUD - Node L.png" id="4_7anng"]
-[ext_resource type="Texture2D" uid="uid://cjihron17fcgs" path="res://Assets/HUD/Ability HUD - Node R.png" id="5_b1tg4"]
-[ext_resource type="Texture2D" uid="uid://uvbod2i7ckl8" path="res://Assets/HUD/Ability HUD - Axis Horz.png" id="6_f8d1q"]
-[ext_resource type="Texture2D" uid="uid://dil66yeiearn5" path="res://Assets/HUD/Ability HUD - Axis Vert.png" id="7_ur4n6"]
-[ext_resource type="Texture2D" uid="uid://c5ilcb218yx7" path="res://Assets/HUD/Ability HUD - Destroy.png" id="8_ju1x5"]
+[ext_resource type="Texture2D" uid="uid://cjsk506mfbqgn" path="res://Assets/UI/HUD/Ability HUD - Omni.png" id="1_5enrl"]
+[ext_resource type="Texture2D" uid="uid://34elhsjmvx37" path="res://Assets/UI/HUD/Ability HUD - Node U.png" id="2_ju1x5"]
+[ext_resource type="Texture2D" uid="uid://bh4gl7hrv4cas" path="res://Assets/UI/HUD/Ability HUD - Node D.png" id="3_gop35"]
+[ext_resource type="Texture2D" uid="uid://b2jl321tdfwor" path="res://Assets/UI/HUD/Ability HUD - Node L.png" id="4_7anng"]
+[ext_resource type="Texture2D" uid="uid://cjihron17fcgs" path="res://Assets/UI/HUD/Ability HUD - Node R.png" id="5_b1tg4"]
+[ext_resource type="Texture2D" uid="uid://uvbod2i7ckl8" path="res://Assets/UI/HUD/Ability HUD - Axis Horz.png" id="6_f8d1q"]
+[ext_resource type="Texture2D" uid="uid://dil66yeiearn5" path="res://Assets/UI/HUD/Ability HUD - Axis Vert.png" id="7_ur4n6"]
+[ext_resource type="Texture2D" uid="uid://c5ilcb218yx7" path="res://Assets/UI/HUD/Ability HUD - Destroy.png" id="8_ju1x5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_psse5"]
 atlas = ExtResource("1_5enrl")
