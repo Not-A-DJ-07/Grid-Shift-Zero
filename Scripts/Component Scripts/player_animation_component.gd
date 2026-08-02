@@ -41,12 +41,13 @@ func _power_up():
 
 func _dash():
 	# Animation control
-	animated_sprite.play("activate_start")
-	await animated_sprite.animation_finished
-	if animated_sprite.animation != "activate_start":
-		pass
-	else:
-		animated_sprite.play("activate_loop")
+	if animated_sprite.sprite_frames != DESTROY:
+		animated_sprite.play("activate_start")
+		await animated_sprite.animation_finished
+		if animated_sprite.animation != "activate_start":
+			pass
+		else:
+			animated_sprite.play("activate_loop")
 
 func _destroy():
 	# Animation Control

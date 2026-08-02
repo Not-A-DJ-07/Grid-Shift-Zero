@@ -20,7 +20,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(0, 0.6, 0.91764706, 0.47058824)]
+"values": [Color(0, 0.5568628, 0.8784314, 0.65882355)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -144,7 +144,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0.13333334, 0.35000002),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(0, 0, 0, 1), Color(0, 0.6, 0.91764706, 0.47058824)]
+"values": [Color(0, 0, 0, 1), Color(0, 0.5568628, 0.8784314, 0.65882355)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -257,7 +257,7 @@ tracks/9/keys = {
 
 [sub_resource type="Animation" id="Animation_3kyvb"]
 resource_name = "play"
-length = 1.5
+length = 1.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -268,7 +268,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.25, 1.1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(0, 0.6, 0.91764706, 0.47058824), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+"values": [Color(0, 0.5568628, 0.8784314, 0.65882355), Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -403,7 +403,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0.6, 0.91764706, 0.47058824)
+color = Color(0, 0.5568628, 0.8784314, 0.65882355)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=921167]
 layout_mode = 1
@@ -464,10 +464,10 @@ pivot_offset = Vector2(145, 0)
 size_flags_horizontal = 4
 texture = ExtResource("4_2ybwg")
 region_rect = Rect2(4, 4, 24, 24)
-patch_margin_left = 10
-patch_margin_top = 10
-patch_margin_right = 10
-patch_margin_bottom = 10
+patch_margin_left = 11
+patch_margin_top = 11
+patch_margin_right = 11
+patch_margin_bottom = 11
 
 [node name="Title1" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer/TitleControl/TitleBKG" unique_id=337888090]
 layout_mode = 0
@@ -511,7 +511,7 @@ layout_mode = 2
 layout_mode = 0
 offset_top = 122.0
 offset_right = 328.0011
-offset_bottom = 315.0001
+offset_bottom = 315.00012
 theme_override_constants/separation = 0
 vertical = true
 
@@ -589,7 +589,13 @@ layout_mode = 2
 root_node = NodePath(".")
 libraries/ = SubResource("AnimationLibrary_fa70d")
 
+[node name="Timer" type="Timer" parent="." unique_id=1957577400]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/ButtonControl/ButtonContainer/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/ButtonControl/ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/PlayButtonControl/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

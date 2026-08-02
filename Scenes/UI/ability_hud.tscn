@@ -166,7 +166,7 @@ script = ExtResource("1_gy1yh")
 [node name="Belt" type="AnimatedSprite2D" parent="." unique_id=1055967742]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_86xey")
-animation = &"Belt Move"
+animation = &"Belt Idle"
 autoplay = "Belt Idle"
 speed_scale = 1.5
 metadata/_aseprite_wizard_interface_config_ = {

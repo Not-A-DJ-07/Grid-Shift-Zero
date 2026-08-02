@@ -43,7 +43,6 @@ func on_window_mode_selected(_index: int) -> void:
 			
 			for i in RESOLUTION_DICTIONARY.size():
 				if temp == RESOLUTION_DICTIONARY.values()[i]:
-					print("Worked")
 					option_button.select(i)
 					SettingsSignalBus.emit_on_resolution_selected(i)
 					break

@@ -1,32 +1,58 @@
-extends CanvasLayer
+extends Control
 
-@onready var options_menu: CanvasLayer = $"../OptionsMenu"
+@onready var main_menu: Control = $"../MainMenu"
+@onready var options_menu: Control = $"../OptionsMenu"
+@onready var v_box_container: VBoxContainer = $VBoxContainer
 
+var buttons: Array
+
+signal scene_change
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	visibility_changed.connect(on_visibility_changed)
 	visible = false
-	#get_tree().paused = false
+	
+	for button in v_box_container.get_children():
+		buttons.append(button)
 
 
-func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("ui_cancel") and GameData.can_pause:
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("pause") and GameData.can_pause:
 		if get_tree().paused:
 			visible = false
 			get_tree().paused = false
 		else:
 			visible = true
 			get_tree().paused = true
+	
+	if visible:
+		if event is InputEventMouseMotion and not event.relative.is_zero_approx():
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			#v_box_container.grab_focus()
+			
+			for button in buttons:
+				button.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_ENABLED
+				if button.has_focus():
+					v_box_container.grab_focus()
+			
+			
+		
+		if Input.is_action_just_pressed("ui_up") or Input.is_action_just_pressed("ui_down") \
+		or Input.is_action_just_pressed("ui_right") or Input.is_action_just_pressed("ui_left"):
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+			for button in buttons:
+				button.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 
 func _on_resume_button_pressed() -> void:
 	visible = false
 	get_tree().paused = false
 
 func _on_retry_button_pressed() -> void:
-	var temp = get_parent()
+	var temp = get_parent().get_parent()
 	visible = false
 	get_tree().paused = false
 	
+	scene_change.emit()
 	await temp._load_level(temp.level, false)
 	
 	#get_tree().reload_current_scene()
@@ -41,8 +67,9 @@ func _on_options_button_pressed() -> void:
 
 
 func _on_main_menu_button_pressed() -> void:
+	scene_change.emit()
 	
-	var main = get_parent()
+	var main = get_parent().get_parent()
 	
 	var start = main.get_node_or_null("Menus")
 	start = start.get_node_or_null("MainMenu")
@@ -65,6 +92,8 @@ func _on_quit_button_pressed() -> void:
 	get_tree().quit()
 
 
+
+
 func on_visibility_changed() -> void:
-	if Input.mouse_mode == Input.MOUSE_MODE_HIDDEN:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if visible:
+		$VBoxContainer/ResumeButton.grab_focus()

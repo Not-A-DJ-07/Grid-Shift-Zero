@@ -26,7 +26,7 @@ extends Node
 
 ## The size of a movement tile for the 
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img].
-var TILE_SIZE: Vector2 = Vector2(16, 16)
+var TILE_SIZE: Vector2 = Vector2(32, 32)
 ## [Tween] for tile movement.
 var sprite_node_pos_tween: Tween
 ## Used to enable/disable 

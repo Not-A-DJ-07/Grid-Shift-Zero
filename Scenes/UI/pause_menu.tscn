@@ -5,27 +5,34 @@
 [ext_resource type="Theme" uid="uid://b3l5fy81c0ldt" path="res://Assets/UI/ui_theme.tres" id="6_qyryt"]
 [ext_resource type="Script" uid="uid://bb8tappub2xm5" path="res://Scripts/UI/ui_button.gd" id="7_23me3"]
 
-[node name="PauseMenu" type="CanvasLayer" unique_id=1472296288]
+[node name="PauseMenu" type="Control" unique_id=2046125329]
 process_mode = 3
-layer = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_rrvs5")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=371426440]
+layout_mode = 0
 offset_right = 640.0
 offset_bottom = 360.0
 color = Color(0, 0, 0, 0.7529412)
 
 [node name="ButtonBKG" type="NinePatchRect" parent="." unique_id=438434681]
+layout_mode = 0
 offset_left = 228.0
 offset_top = 29.0
 offset_right = 408.0
 offset_bottom = 78.0
 texture = ExtResource("2_oykix")
 region_rect = Rect2(4, 4, 24, 24)
-patch_margin_left = 10
-patch_margin_top = 10
-patch_margin_right = 10
-patch_margin_bottom = 10
+patch_margin_left = 11
+patch_margin_top = 11
+patch_margin_right = 11
+patch_margin_bottom = 11
 
 [node name="Paused" type="Label" parent="ButtonBKG" unique_id=2126919729]
 layout_mode = 0
@@ -43,27 +50,32 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ButtonBackground" type="NinePatchRect" parent="." unique_id=1987710633]
+layout_mode = 0
 offset_left = 192.0
 offset_top = 104.0
 offset_right = 448.0
 offset_bottom = 304.0
 texture = ExtResource("2_oykix")
 region_rect = Rect2(4, 4, 24, 24)
-patch_margin_left = 10
-patch_margin_top = 10
-patch_margin_right = 10
-patch_margin_bottom = 10
+patch_margin_left = 11
+patch_margin_top = 11
+patch_margin_right = 11
+patch_margin_bottom = 11
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1649238169]
-offset_left = 216.0
+layout_mode = 0
+offset_left = 199.0
 offset_top = 112.0
-offset_right = 424.0
+offset_right = 441.0
 offset_bottom = 296.0
+focus_mode = 2
 theme_override_constants/separation = 1
 
 [node name="ResumeButton" type="Button" parent="VBoxContainer" unique_id=490474186]
 custom_minimum_size = Vector2(208, 36)
 layout_mode = 2
+focus_neighbor_top = NodePath("../QuitButton")
+focus_neighbor_bottom = NodePath("../RetryButton")
 theme = ExtResource("6_qyryt")
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 32
@@ -74,6 +86,8 @@ script = ExtResource("7_23me3")
 [node name="RetryButton" type="Button" parent="VBoxContainer" unique_id=124578730]
 custom_minimum_size = Vector2(208, 36)
 layout_mode = 2
+focus_neighbor_top = NodePath("../ResumeButton")
+focus_neighbor_bottom = NodePath("../OptionsButton")
 theme = ExtResource("6_qyryt")
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 32
@@ -84,6 +98,8 @@ script = ExtResource("7_23me3")
 [node name="OptionsButton" type="Button" parent="VBoxContainer" unique_id=611562735]
 custom_minimum_size = Vector2(208, 36)
 layout_mode = 2
+focus_neighbor_top = NodePath("../RetryButton")
+focus_neighbor_bottom = NodePath("../MainMenuButton")
 theme = ExtResource("6_qyryt")
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 32
@@ -94,6 +110,8 @@ script = ExtResource("7_23me3")
 [node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=89946264]
 custom_minimum_size = Vector2(208, 36)
 layout_mode = 2
+focus_neighbor_top = NodePath("../OptionsButton")
+focus_neighbor_bottom = NodePath("../QuitButton")
 theme = ExtResource("6_qyryt")
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 32
@@ -104,6 +122,8 @@ script = ExtResource("7_23me3")
 [node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1302231681]
 custom_minimum_size = Vector2(208, 36)
 layout_mode = 2
+focus_neighbor_top = NodePath("../MainMenuButton")
+focus_neighbor_bottom = NodePath("../ResumeButton")
 theme = ExtResource("6_qyryt")
 theme_override_colors/font_focus_color = Color(0.85490197, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0.36862746, 0, 0, 1)

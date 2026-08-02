@@ -90,6 +90,7 @@ animations = [{
 size = Vector2(6, 6)
 
 [node name="Trigger" type="Area2D" unique_id=851981679]
+scale = Vector2(2, 2)
 script = ExtResource("1_4kuf5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=699531796]

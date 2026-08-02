@@ -2,30 +2,50 @@
 
 [ext_resource type="Script" uid="uid://cqthxmqadcssl" path="res://Scenes/Resources/Settings/PlayerKeybindResource.gd" id="1_8qmkw"]
 
+[sub_resource type="InputEventKey" id="InputEventKey_fr14p"]
+
 [sub_resource type="InputEventKey" id="InputEventKey_8qmkw"]
 device = -1
 keycode = 32
 unicode = 32
+
+[sub_resource type="InputEventKey" id="InputEventKey_nj2m5"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_u2eck"]
 device = -1
 keycode = 69
 unicode = 101
 
+[sub_resource type="InputEventKey" id="InputEventKey_cfadb"]
+device = -1
+keycode = 4194322
+
 [sub_resource type="InputEventKey" id="InputEventKey_rkrur"]
 device = -1
 keycode = 83
 unicode = 115
+
+[sub_resource type="InputEventKey" id="InputEventKey_msqig"]
+device = -1
+keycode = 4194319
 
 [sub_resource type="InputEventKey" id="InputEventKey_2oq7r"]
 device = -1
 keycode = 65
 unicode = 97
 
+[sub_resource type="InputEventKey" id="InputEventKey_i2snd"]
+device = -1
+keycode = 4194321
+
 [sub_resource type="InputEventKey" id="InputEventKey_7npc3"]
 device = -1
 keycode = 68
 unicode = 100
+
+[sub_resource type="InputEventKey" id="InputEventKey_mcwc7"]
+device = -1
+keycode = 4194320
 
 [sub_resource type="InputEventKey" id="InputEventKey_oydqu"]
 device = -1
@@ -35,9 +55,15 @@ unicode = 119
 [resource]
 script = ExtResource("1_8qmkw")
 DEFAULT_MOVE_UP_KEY = SubResource("InputEventKey_oydqu")
+DEFAULT_MOVE_UP_AUX_KEY = SubResource("InputEventKey_mcwc7")
 DEFAULT_MOVE_DOWN_KEY = SubResource("InputEventKey_rkrur")
+DEFAULT_MOVE_DOWN_AUX_KEY = SubResource("InputEventKey_cfadb")
 DEFAULT_MOVE_LEFT_KEY = SubResource("InputEventKey_2oq7r")
+DEFAULT_MOVE_LEFT_AUX_KEY = SubResource("InputEventKey_msqig")
 DEFAULT_MOVE_RIGHT_KEY = SubResource("InputEventKey_7npc3")
+DEFAULT_MOVE_RIGHT_AUX_KEY = SubResource("InputEventKey_i2snd")
 DEFAULT_INTERACT_KEY = SubResource("InputEventKey_u2eck")
+DEFAULT_INTERACT_AUX_KEY = SubResource("InputEventKey_nj2m5")
 DEFAULT_ABILITY_KEY = SubResource("InputEventKey_8qmkw")
+DEFAULT_ABILITY_AUX_KEY = SubResource("InputEventKey_fr14p")
 metadata/_custom_type_script = "uid://cqthxmqadcssl"

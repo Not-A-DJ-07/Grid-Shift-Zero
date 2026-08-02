@@ -13,6 +13,7 @@ radius = 6.0
 
 [node name="Player" type="CharacterBody2D" unique_id=989477948]
 texture_filter = 1
+scale = Vector2(2, 2)
 motion_mode = 1
 script = ExtResource("1_cvnsp")
 

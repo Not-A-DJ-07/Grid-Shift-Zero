@@ -7,6 +7,7 @@
 size = Vector2(6, 6)
 
 [node name="DestroyTile" type="Area2D" unique_id=2061928742]
+scale = Vector2(2, 2)
 collision_layer = 3
 collision_mask = 3
 script = ExtResource("1_mhu7r")

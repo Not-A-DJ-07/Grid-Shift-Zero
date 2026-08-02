@@ -30,18 +30,13 @@ script = ExtResource("1_nue8r")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1244978132]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 32.0
-offset_top = -20.0
-offset_right = 387.0
-offset_bottom = 20.0
-grow_vertical = 2
+offset_left = 16.0
+offset_right = 442.0
+offset_bottom = 40.0
 alignment = 1
 
 [node name="Label" type="Label" parent="HBoxContainer" unique_id=869939687]
-custom_minimum_size = Vector2(200, 30)
+custom_minimum_size = Vector2(180, 30)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "ACTION"
@@ -51,9 +46,9 @@ autowrap_mode = 3
 [node name="VSeparator" type="VSeparator" parent="HBoxContainer" unique_id=1481022438]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_constants/separation = 50
+theme_override_constants/separation = 40
 
-[node name="Button" type="Button" parent="HBoxContainer" unique_id=1344081750]
+[node name="Button1" type="Button" parent="HBoxContainer" unique_id=1344081750]
 custom_minimum_size = Vector2(97, 0)
 custom_maximum_size = Vector2(97, -1)
 layout_mode = 2
@@ -62,4 +57,14 @@ toggle_mode = true
 text = "ACTION_KEY"
 autowrap_mode = 3
 
-[connection signal="toggled" from="HBoxContainer/Button" to="." method="_on_button_toggled"]
+[node name="Button2" type="Button" parent="HBoxContainer" unique_id=1790036909]
+custom_minimum_size = Vector2(97, 0)
+custom_maximum_size = Vector2(97, -1)
+layout_mode = 2
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nkbuv")
+toggle_mode = true
+text = "ACTION_KEY"
+autowrap_mode = 3
+
+[connection signal="toggled" from="HBoxContainer/Button1" to="." method="_on_button_1_toggled"]
+[connection signal="toggled" from="HBoxContainer/Button2" to="." method="_on_button_2_toggled"]

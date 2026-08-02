@@ -51,12 +51,6 @@ size_flags_vertical = 3
 color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="OptionsMenu" parent="." unique_id=1415493929 instance=ExtResource("5_6bp64")]
-visible = false
-
-[node name="PauseMenu" parent="." unique_id=1472296288 instance=ExtResource("6_21xkr")]
-visible = false
-
 [node name="Menus" type="CanvasLayer" parent="." unique_id=337893997]
 
 [node name="MainMenu" parent="Menus" unique_id=480635041 instance=ExtResource("6_6bp64")]
@@ -64,7 +58,12 @@ visible = false
 [node name="MainMenuMusic" type="AudioStreamPlayer" parent="Menus/MainMenu" unique_id=1469436403]
 stream = ExtResource("8_344ge")
 volume_db = -12.0
-autoplay = true
 bus = &"Music"
+
+[node name="OptionsMenu" parent="Menus" unique_id=1415493929 instance=ExtResource("5_6bp64")]
+visible = false
+
+[node name="PauseMenu" parent="Menus" unique_id=1472296288 instance=ExtResource("6_21xkr")]
+visible = false
 
 [connection signal="visibility_changed" from="HUD/Ability HUD" to="HUD/Ability HUD" method="_on_visibility_changed"]

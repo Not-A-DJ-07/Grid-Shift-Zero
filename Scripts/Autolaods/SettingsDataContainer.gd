@@ -34,11 +34,17 @@ func create_keybinds_dictionary() -> Dictionary:
 	# Note if it doesn't work, typecast as a Dictionary
 	var keybinds_container_dict = {
 		keybind_resource.MOVE_UP : keybind_resource.move_up_key,
+		keybind_resource.MOVE_UP_AUX : keybind_resource.move_up_aux_key,
 		keybind_resource.MOVE_DOWN : keybind_resource.move_down_key,
+		keybind_resource.MOVE_DOWN_AUX : keybind_resource.move_down_aux_key,
 		keybind_resource.MOVE_LEFT : keybind_resource.move_left_key,
+		keybind_resource.MOVE_LEFT_AUX : keybind_resource.move_left_aux_key,
 		keybind_resource.MOVE_RIGHT : keybind_resource.move_right_key,
+		keybind_resource.MOVE_RIGHT_AUX : keybind_resource.move_right_aux_key,
 		keybind_resource.INTERACT : keybind_resource.interact_key,
-		keybind_resource.ABILITY : keybind_resource. ability_key
+		keybind_resource.INTERACT_AUX : keybind_resource.interact_aux_key,
+		keybind_resource.ABILITY : keybind_resource.ability_key,
+		keybind_resource.ABILITY_AUX : keybind_resource.ability_aux_key
 	}
 	
 	return keybinds_container_dict
@@ -81,30 +87,54 @@ func get_keybind(action: String):
 		match action:
 			keybind_resource.MOVE_UP:
 				return keybind_resource.DEFAULT_MOVE_UP_KEY
+			keybind_resource.MOVE_UP_AUX:
+				return keybind_resource.DEFAULT_MOVE_UP_AUX_KEY
 			keybind_resource.MOVE_DOWN:
 				return keybind_resource.DEFAULT_MOVE_DOWN_KEY
+			keybind_resource.MOVE_DOWN_AUX:
+				return keybind_resource.DEFAULT_MOVE_DOWN_AUX_KEY
 			keybind_resource.MOVE_LEFT:
 				return keybind_resource.DEFAULT_MOVE_LEFT_KEY
+			keybind_resource.MOVE_LEFT_AUX:
+				return keybind_resource.DEFAULT_MOVE_LEFT_AUX_KEY
 			keybind_resource.MOVE_RIGHT:
 				return keybind_resource.DEFAULT_MOVE_RIGHT_KEY
+			keybind_resource.MOVE_RIGHT_AUX:
+				return keybind_resource.DEFAULT_MOVE_RIGHT_AUX_KEY
 			keybind_resource.INTERACT:
 				return keybind_resource.DEFAULT_INTERACT_KEY
+			keybind_resource.INTERACT_AUX:
+				return keybind_resource.DEFAULT_INTERACT_AUX_KEY
 			keybind_resource.ABILITY:
 				return keybind_resource.DEFAULT_ABILITY_KEY
+			keybind_resource.ABILITY_AUX:
+				return keybind_resource.DEFAULT_ABILITY_AUX_KEY
 	else:
 		match action:
 			keybind_resource.MOVE_UP:
 				return keybind_resource.move_up_key
+			keybind_resource.MOVE_UP_AUX:
+				return keybind_resource.move_up_aux_key
 			keybind_resource.MOVE_DOWN:
 				return keybind_resource.move_down_key
+			keybind_resource.MOVE_DOWN_AUX:
+				return keybind_resource.move_down_aux_key
 			keybind_resource.MOVE_LEFT:
 				return keybind_resource.move_left_key
+			keybind_resource.MOVE_LEFT_AUX:
+				return keybind_resource.move_left_aux_key
 			keybind_resource.MOVE_RIGHT:
 				return keybind_resource.move_right_key
+			keybind_resource.MOVE_RIGHT_AUX:
+				return keybind_resource.move_right_aux_key
 			keybind_resource.INTERACT:
 				return keybind_resource.interact_key
+			keybind_resource.INTERACT_AUX:
+				return keybind_resource.interact_aux_key
 			keybind_resource.ABILITY:
 				return keybind_resource.ability_key
+			keybind_resource.ABILITY_AUX:
+				return keybind_resource.ability_aux_key
 
 
 
@@ -130,46 +160,80 @@ func set_keybind(action: String, event) -> void:
 	match action:
 		keybind_resource.MOVE_UP:
 			keybind_resource.move_up_key = event
+		keybind_resource.MOVE_UP_AUX:
+			keybind_resource.move_up_aux_key = event
 		keybind_resource.MOVE_DOWN:
 			keybind_resource.move_down_key = event
+		keybind_resource.MOVE_DOWN_AUX:
+			keybind_resource.move_down_aux_key = event
 		keybind_resource.MOVE_LEFT:
 			keybind_resource.move_left_key = event
+		keybind_resource.MOVE_LEFT_AUX:
+			keybind_resource.move_left_aux_key = event
 		keybind_resource.MOVE_RIGHT:
 			keybind_resource.move_right_key = event
+		keybind_resource.MOVE_RIGHT_AUX:
+			keybind_resource.move_right_aux_key = event
 		keybind_resource.INTERACT:
 			keybind_resource.interact_key = event
+		keybind_resource.INTERACT_AUX:
+			keybind_resource.interact_aux_key = event
 		keybind_resource.ABILITY:
 			keybind_resource.ability_key = event
+		keybind_resource.ABILITY_AUX:
+			keybind_resource.ability_aux_key = event
 
 
 
 func on_keybinds_loaded(data: Dictionary) -> void:
 	var loaded_move_up = InputEventKey.new()
+	var loaded_move_up_aux = InputEventKey.new()
 	var loaded_move_down = InputEventKey.new()
+	var loaded_move_down_aux = InputEventKey.new()
 	var loaded_move_left = InputEventKey.new()
+	var loaded_move_left_aux = InputEventKey.new()
 	var loaded_move_right = InputEventKey.new()
+	var loaded_move_right_aux = InputEventKey.new()
 	var loaded_interact = InputEventKey.new()
+	var loaded_interact_aux = InputEventKey.new()
 	var loaded_ability = InputEventKey.new()
+	var loaded_ability_aux = InputEventKey.new()
 	
 	# Note: data.____ may need to be capitalized
 	loaded_move_up.set_physical_keycode(int(data.move_up))
+	loaded_move_up_aux.set_physical_keycode(int(data.move_up_aux))
 	loaded_move_down.set_physical_keycode(int(data.move_down))
+	loaded_move_down_aux.set_physical_keycode(int(data.move_down_aux))
 	loaded_move_left.set_physical_keycode(int(data.move_left))
+	loaded_move_left_aux.set_physical_keycode(int(data.move_left_aux))
 	loaded_move_right.set_physical_keycode(int(data.move_right))
+	loaded_move_right_aux.set_physical_keycode(int(data.move_right_aux))
 	loaded_interact.set_physical_keycode(int(data.interact))
+	loaded_interact_aux.set_physical_keycode(int(data.interact_aux))
 	loaded_ability.set_physical_keycode(int(data.ability))
+	loaded_ability_aux.set_physical_keycode(int(data.ability_aux))
 	
 	keybind_resource.move_up_key = loaded_move_up
+	keybind_resource.move_up_aux_key = loaded_move_up_aux
 	keybind_resource.move_down_key = loaded_move_down
+	keybind_resource.move_down_aux_key = loaded_move_down_aux
 	keybind_resource.move_left_key = loaded_move_left
+	keybind_resource.move_left_aux_key = loaded_move_left_aux
 	keybind_resource.move_right_key = loaded_move_right
+	keybind_resource.move_right_aux_key = loaded_move_right_aux
 	keybind_resource.interact_key = loaded_interact
+	keybind_resource.interact_aux_key = loaded_interact_aux
 	keybind_resource.ability_key = loaded_ability
+	keybind_resource.ability_aux_key = loaded_ability_aux
 	
 
 
 func on_settings_data_loaded(data: Dictionary) -> void:
 	loaded_data = data
+	
+	if loaded_data.is_empty():
+		return
+	
 	on_window_mode_selected(loaded_data.window_mode_index)
 	on_resolution_selected(loaded_data.resolution_index)
 	on_master_sound_set(loaded_data.master_volume)

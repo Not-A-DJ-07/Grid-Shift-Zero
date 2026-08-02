@@ -62,12 +62,17 @@ func _ready() -> void:
 func _HUD_get_ability(ability_index: int) -> void:
 	if Ability.ability_count == 1:
 		ring.play("Turn On")
-		if SettingsContainer.tutorial_set == true:
-			ability_text.visible = true
-		ability_text._set_tween(0.0, 1.0, 0.5)
+		
+		#if SettingsContainer.tutorial_set == true:
+		#	ability_text.visible = true
+		#ability_text._set_tween(0.0, 1.0, 0.5)
 	
 	if Ability.ability_count < 6:
 		slots[Ability.ability_count - 1].play("Get A%s - %s" % [Ability.ability_count, ability_index])
+		set_anim()
+		
+		#await slots[Ability.ability_count - 1].animation_finished
+		#slots[Ability.ability_count - 1].play("Set A%s - %s" % [Ability.ability_count, ability_index])
 
 
 func move_anim(abilities: Array):
@@ -76,8 +81,27 @@ func move_anim(abilities: Array):
 		# Play "Move" animations
 		if abilities[i] != null:
 			#if slots[i].is_playing():
-				#await slots[i].animation_finished
+			#	await slots[i].animation_finished
 			slots[i].play("Move A%s - %s" % [i+1, abilities[i]])
+		else:
+			slots[i].play("default")
+	set_anim()
+	
+
+# Tentatively Works
+func set_anim():
+	var abilities = Ability.abilities
+	for i in 5:
+		# Play "Set" animations
+		if abilities[i] != null:
+			if slots[i].is_playing():
+				await slots[i].animation_finished
+				
+			# Secondary check due to weird timing with the await
+			if abilities[i] == null:
+				slots[i].play("default")
+			else:
+				slots[i].play("Set A%s - %s" % [i+1, abilities[i]])
 		else:
 			slots[i].play("default")
 

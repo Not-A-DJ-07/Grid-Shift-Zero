@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://dbpp2j7iqf55e" path="res://Assets/Fonts/BoldPixels.ttf" id="1_ocl7c"]
 [ext_resource type="Texture2D" uid="uid://ckxh8ktvke2jf" path="res://Assets/UI/Element Border.png" id="2_jcm6l"]
+[ext_resource type="Texture2D" uid="uid://4efulgw2c7o0" path="res://Assets/Icons/Player Icon.png" id="2_kdv0r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8dyqa"]
 content_margin_left = 4.0
@@ -20,12 +21,63 @@ expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_44bn7"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(8.663535e-07, 0.40949482, 0.63220567, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_meyul"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.63529414, 1, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jci5p"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.10872077, 0.10872077, 0.10872076, 0.33333334)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kdv0r"]
 texture = ExtResource("2_jcm6l")
-texture_margin_left = 10.0
-texture_margin_top = 10.0
-texture_margin_right = 10.0
-texture_margin_bottom = 10.0
+texture_margin_left = 11.0
+texture_margin_top = 11.0
+texture_margin_right = 11.0
+texture_margin_bottom = 11.0
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 region_rect = Rect2(4, 4, 24, 24)
@@ -86,6 +138,14 @@ skew = Vector2(0.5, 0)
 border_color = Color(0.8001019, 0.8001019, 0.8001019, 0)
 corner_detail = 1
 
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_kdv0r"]
+content_margin_left = 0.0
+content_margin_top = 4.0
+content_margin_right = 0.0
+content_margin_bottom = 4.0
+color = Color(1, 1, 1, 1)
+vertical = true
+
 [resource]
 default_font = ExtResource("1_ocl7c")
 Button/colors/font_color = Color(1, 1, 1, 1)
@@ -95,6 +155,12 @@ Button/colors/font_hover_pressed_color = Color(0.3647059, 0.76862746, 1, 1)
 Button/colors/font_pressed_color = Color(0, 0.32941177, 0.5137255, 1)
 Button/constants/outline_size = 8
 Button/styles/focus = SubResource("StyleBoxFlat_8dyqa")
+HSlider/constants/center_grabber = 1
+HSlider/icons/grabber = ExtResource("2_jcm6l")
+HSlider/icons/grabber_highlight = ExtResource("2_kdv0r")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_44bn7")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_meyul")
+HSlider/styles/slider = SubResource("StyleBoxFlat_jci5p")
 Label/colors/font_outline_color = Color(0, 0, 0, 1)
 Label/colors/font_shadow_color = Color(0, 0.5568628, 0.8784314, 1)
 Label/constants/outline_size = 2
@@ -107,3 +173,4 @@ TabContainer/styles/tab_focus = SubResource("StyleBoxFlat_rj3by")
 TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_kdv0r")
 TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_awxp1")
 TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_jcm6l")
+VSeparator/styles/separator = SubResource("StyleBoxLine_kdv0r")

@@ -1,9 +1,10 @@
 extends Control
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var options_menu: CanvasLayer = $"../../OptionsMenu"
+@onready var options_menu: Control = $"../OptionsMenu"
 
 @onready var v_box_container: VBoxContainer = $MarginContainer/HBoxContainer/VBoxContainer
+@onready var timer: Timer = $Timer
 
 # Buttons
 @onready var play_button: Button = $MarginContainer/HBoxContainer/PlayButtonControl/PlayButton
@@ -26,6 +27,9 @@ func _ready() -> void:
 	buttons.append(play_button)
 	buttons.append(options_button)
 	buttons.append(quit_button)
+	# Get audio to not come in in the beginning
+	
+	
 
 
 func _on_play_button_pressed() -> void:
@@ -78,6 +82,7 @@ func _on_visibility_changed() -> void:
 		if animation_player:
 			animation_player.play("open")
 		if v_box_container:
+			print("exists")
 			v_box_container.grab_focus()
 		if main_menu_music and !main_menu_music.playing:
 			main_menu_music.play()
@@ -85,3 +90,7 @@ func _on_visibility_changed() -> void:
 		for button in v_box_container.get_children():
 			if button is Button:
 				button.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_ENABLED
+
+
+func _on_timer_timeout() -> void:
+	main_menu_music.play()

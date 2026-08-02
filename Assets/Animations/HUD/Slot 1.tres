@@ -393,6 +393,38 @@ region = Rect2(93, 324, 93, 36)
 atlas = ExtResource("8_p03uf")
 region = Rect2(186, 324, 93, 36)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_p03uf"]
+atlas = ExtResource("1_glggw")
+region = Rect2(744, 0, 93, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cnasg"]
+atlas = ExtResource("2_p03uf")
+region = Rect2(744, 0, 93, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urdb6"]
+atlas = ExtResource("3_cnasg")
+region = Rect2(744, 0, 93, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aa5sa"]
+atlas = ExtResource("4_urdb6")
+region = Rect2(744, 0, 93, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_72nva"]
+atlas = ExtResource("5_aa5sa")
+region = Rect2(744, 0, 93, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxay4"]
+atlas = ExtResource("6_72nva")
+region = Rect2(744, 0, 93, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4fnh"]
+atlas = ExtResource("7_sxay4")
+region = Rect2(744, 0, 93, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yayoe"]
+atlas = ExtResource("8_p03uf")
+region = Rect2(744, 0, 93, 36)
+
 [resource]
 animations = [{
 "frames": [{
@@ -762,6 +794,70 @@ animations = [{
 "loop": 0,
 "name": &"Move A1 - 7",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p03uf")
+}],
+"loop": 0,
+"name": &"Set A1 - 0",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cnasg")
+}],
+"loop": 0,
+"name": &"Set A1 - 1",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urdb6")
+}],
+"loop": 0,
+"name": &"Set A1 - 2",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aa5sa")
+}],
+"loop": 0,
+"name": &"Set A1 - 3",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_72nva")
+}],
+"loop": 0,
+"name": &"Set A1 - 4",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sxay4")
+}],
+"loop": 0,
+"name": &"Set A1 - 5",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4fnh")
+}],
+"loop": 0,
+"name": &"Set A1 - 6",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yayoe")
+}],
+"loop": 0,
+"name": &"Set A1 - 7",
+"speed": 0.0
 }, {
 "frames": [{
 "duration": 1.0,

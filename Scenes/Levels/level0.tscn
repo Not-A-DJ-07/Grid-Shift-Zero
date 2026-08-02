@@ -11,9 +11,11 @@
 [ext_resource type="PackedScene" uid="uid://dhgms0ud3v8f0" path="res://Scenes/Tiles/destroy_tile.tscn" id="8_q5j4n"]
 [ext_resource type="PackedScene" uid="uid://ukvxxbgcgvkn" path="res://Scenes/Tiles/breakable_tile.tscn" id="9_qbsss"]
 [ext_resource type="AudioStream" uid="uid://hctx73bbu3vw" path="res://Assets/Audio/Music/SRCW Temp/Kronos Island (Intro).wav" id="11_fb72o"]
+[ext_resource type="Script" uid="uid://3e11ptk481wx" path="res://Scripts/audio_stream_player.gd" id="12_k6i3c"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qxrlw"]
 texture = ExtResource("1_pca0e")
+texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -211,6 +213,7 @@ texture = ExtResource("1_pca0e")
 14:15/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_g4v7s"]
+tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 physics_layer_1/collision_layer = 2
 physics_layer_1/collision_mask = 2
@@ -224,7 +227,6 @@ tile_map_data = PackedByteArray("AAD0//n/AAABAAEAAAD0//r/AAABAAEAAAD0//v/AAABAAE
 tile_set = SubResource("TileSet_g4v7s")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1312144556]
-zoom = Vector2(2, 2)
 script = ExtResource("2_mxadp")
 
 [node name="Label" type="Label" parent="." unique_id=725056772]
@@ -241,82 +243,82 @@ script = ExtResource("5_svu7w")
 
 [node name="Player" parent="." unique_id=989477948 instance=ExtResource("3_v84nj")]
 z_index = 5
-position = Vector2(-88, 24)
+position = Vector2(-112, 16)
 
 [node name="Goal" parent="." unique_id=662721093 instance=ExtResource("2_y4o00")]
-position = Vector2(104, 56)
+position = Vector2(208, 112)
 
 [node name="Dash Tiles" type="Node2D" parent="." unique_id=2057851306]
 
 [node name="NodeU" parent="Dash Tiles" unique_id=1072027950 instance=ExtResource("7_pca0e")]
-position = Vector2(24, 40)
+position = Vector2(80, 80)
 node_dash = true
 omni_dash = false
 node_direction = 0
 
 [node name="NodeD" parent="Dash Tiles" unique_id=33197230 instance=ExtResource("7_pca0e")]
-position = Vector2(-56, -24)
+position = Vector2(-112, -48)
 node_dash = true
 omni_dash = false
 node_direction = 0
 
 [node name="NodeR" parent="Dash Tiles" unique_id=1805918649 instance=ExtResource("7_pca0e")]
-position = Vector2(-24, 24)
+position = Vector2(16, 112)
 node_dash = true
 omni_dash = false
 
 [node name="AxisH" parent="Dash Tiles" unique_id=126877299 instance=ExtResource("7_pca0e")]
-position = Vector2(-104, 24)
+position = Vector2(-176, 80)
 axis_dash = true
 omni_dash = false
 
 [node name="AxisV" parent="Dash Tiles" unique_id=713377059 instance=ExtResource("7_pca0e")]
-position = Vector2(-104, -24)
+position = Vector2(-176, -48)
 axis_dash = true
 omni_dash = false
 axis_direction = 1
 
 [node name="Omni1" parent="Dash Tiles" unique_id=2038077642 instance=ExtResource("7_pca0e")]
-position = Vector2(-24, -8)
+position = Vector2(-48, -48)
 
 [node name="Trigger Tiles" type="Node2D" parent="." unique_id=2129027680]
 
 [node name="Trigger" parent="Trigger Tiles" unique_id=851981679 instance=ExtResource("7_lrtd2")]
-position = Vector2(-56, 40)
+position = Vector2(-80, 80)
 
 [node name="Trigger2" parent="Trigger Tiles" unique_id=589292977 instance=ExtResource("7_lrtd2")]
-position = Vector2(104, 24)
+position = Vector2(208, 48)
 
 [node name="Destroy Tiles" type="Node2D" parent="." unique_id=1356907051]
 
 [node name="DestroyTile" parent="Destroy Tiles" unique_id=2061928742 instance=ExtResource("8_q5j4n")]
-position = Vector2(-104, 40)
+position = Vector2(-208, 112)
 
 [node name="Breakable Tiles" type="Node2D" parent="." unique_id=1692421216]
 
 [node name="BreakableTile" parent="Breakable Tiles" unique_id=666422744 instance=ExtResource("9_qbsss")]
-position = Vector2(-72, 24)
+position = Vector2(-112, 48)
 
 [node name="BreakableTile2" parent="Breakable Tiles" unique_id=379003323 instance=ExtResource("9_qbsss")]
-position = Vector2(-56, 24)
+position = Vector2(-80, 48)
 
 [node name="BreakableTile3" parent="Breakable Tiles" unique_id=707806271 instance=ExtResource("9_qbsss")]
-position = Vector2(-40, 24)
+position = Vector2(-48, 48)
 
 [node name="BreakableTile4" parent="Breakable Tiles" unique_id=1323988354 instance=ExtResource("9_qbsss")]
-position = Vector2(-40, 40)
+position = Vector2(-48, 80)
 
 [node name="BreakableTile5" parent="Breakable Tiles" unique_id=1423863534 instance=ExtResource("9_qbsss")]
-position = Vector2(-40, 56)
+position = Vector2(-48, 112)
 
 [node name="BreakableTile6" parent="Breakable Tiles" unique_id=1825248155 instance=ExtResource("9_qbsss")]
-position = Vector2(-56, 56)
+position = Vector2(-80, 112)
 
 [node name="BreakableTile7" parent="Breakable Tiles" unique_id=1162890472 instance=ExtResource("9_qbsss")]
-position = Vector2(-72, 56)
+position = Vector2(-112, 112)
 
 [node name="BreakableTile8" parent="Breakable Tiles" unique_id=576814780 instance=ExtResource("9_qbsss")]
-position = Vector2(-72, 40)
+position = Vector2(-112, 80)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=681763450]
 process_mode = 3
@@ -324,5 +326,6 @@ stream = ExtResource("11_fb72o")
 volume_db = -12.0
 autoplay = true
 bus = &"Music"
+script = ExtResource("12_k6i3c")
 
 [connection signal="tree_entered" from="Player" to="Player" method="_on_tree_entered"]

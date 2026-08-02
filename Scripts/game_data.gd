@@ -5,3 +5,4 @@ extends RefCounted
 ## - (eventually) more...
 static var can_pause: bool = false
 static var menu_name: String = ""
+static var options_focus: String = ""

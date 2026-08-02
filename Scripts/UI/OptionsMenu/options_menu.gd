@@ -1,6 +1,6 @@
-extends CanvasLayer
-@onready var main_menu: Control = $"../Menus/MainMenu"
-@onready var pause_menu: CanvasLayer = $"../PauseMenu"
+extends Control
+@onready var main_menu: Control = $"../MainMenu"
+@onready var pause_menu: Control = $"../PauseMenu"
 
 
 # Called when the node enters the scene tree for the first time.
@@ -11,6 +11,7 @@ func _ready() -> void:
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("ui_cancel") and visible:
 		_on_back_button_pressed()
+
 
 func _on_back_button_pressed() -> void:
 	SettingsSignalBus.emit_set_settings_dictionary(SettingsContainer.create_storage_dictionary())

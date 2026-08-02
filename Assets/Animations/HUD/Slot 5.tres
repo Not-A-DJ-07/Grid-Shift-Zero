@@ -297,6 +297,34 @@ region = Rect2(372, 180, 93, 36)
 atlas = ExtResource("8_ju1x5")
 region = Rect2(465, 180, 93, 36)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ju1x5"]
+atlas = ExtResource("1_5enrl")
+region = Rect2(186, 144, 93, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gop35"]
+atlas = ExtResource("2_ju1x5")
+region = Rect2(186, 144, 93, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7anng"]
+atlas = ExtResource("3_gop35")
+region = Rect2(186, 144, 93, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1tg4"]
+atlas = ExtResource("4_7anng")
+region = Rect2(186, 144, 93, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f8d1q"]
+atlas = ExtResource("5_b1tg4")
+region = Rect2(186, 144, 93, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur4n6"]
+atlas = ExtResource("6_f8d1q")
+region = Rect2(186, 144, 93, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xun0"]
+atlas = ExtResource("7_ur4n6")
+region = Rect2(186, 144, 93, 36)
+
 [resource]
 animations = [{
 "frames": [{
@@ -594,6 +622,67 @@ animations = [{
 "loop": 0,
 "name": &"Move A5 - 7",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ju1x5")
+}],
+"loop": 0,
+"name": &"Set A5 - 0",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gop35")
+}],
+"loop": 0,
+"name": &"Set A5 - 1",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7anng")
+}],
+"loop": 0,
+"name": &"Set A5 - 2",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1tg4")
+}],
+"loop": 0,
+"name": &"Set A5 - 3",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f8d1q")
+}],
+"loop": 0,
+"name": &"Set A5 - 4",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur4n6")
+}],
+"loop": 0,
+"name": &"Set A5 - 5",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xun0")
+}],
+"loop": 0,
+"name": &"Set A5 - 6",
+"speed": 0.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"Set A5 - 7",
+"speed": 0.0
 }, {
 "frames": [{
 "duration": 1.0,

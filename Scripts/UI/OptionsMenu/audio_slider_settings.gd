@@ -36,7 +36,7 @@ func set_name_label_text() -> void:
 
 
 func set_audio_num_label_text() -> void:
-	audio_value_label.text = str(h_slider.value * 100)
+	audio_value_label.text = str(int(h_slider.value * 100))
 
 
 func set_slider_value() -> void:
