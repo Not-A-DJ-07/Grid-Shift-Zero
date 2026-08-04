@@ -6,7 +6,8 @@ extends Control
 
 var buttons: Array
 
-signal scene_change
+signal scene_change(volume: float)
+signal resume
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	visibility_changed.connect(on_visibility_changed)
@@ -21,6 +22,7 @@ func _input(event: InputEvent) -> void:
 		if get_tree().paused:
 			visible = false
 			get_tree().paused = false
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 		else:
 			visible = true
 			get_tree().paused = true
@@ -43,16 +45,21 @@ func _input(event: InputEvent) -> void:
 			for button in buttons:
 				button.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
 
+
 func _on_resume_button_pressed() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	resume.emit(-12.0)
 	visible = false
 	get_tree().paused = false
+	
 
 func _on_retry_button_pressed() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	var temp = get_parent().get_parent()
 	visible = false
 	get_tree().paused = false
 	
-	scene_change.emit()
+	scene_change.emit(-80.0)
 	await temp._load_level(temp.level, false)
 	
 	#get_tree().reload_current_scene()
@@ -67,7 +74,7 @@ func _on_options_button_pressed() -> void:
 
 
 func _on_main_menu_button_pressed() -> void:
-	scene_change.emit()
+	scene_change.emit(-80.0)
 	
 	var main = get_parent().get_parent()
 	

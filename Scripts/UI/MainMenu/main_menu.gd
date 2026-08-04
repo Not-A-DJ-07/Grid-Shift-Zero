@@ -14,7 +14,9 @@ extends Control
 
 
 var buttons: Array
+var volume
 
+signal play(volume: float)
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,14 +30,16 @@ func _ready() -> void:
 	buttons.append(options_button)
 	buttons.append(quit_button)
 	# Get audio to not come in in the beginning
-	
+	volume = main_menu_music.volume_db
 	
 
 
 func _on_play_button_pressed() -> void:
+	play.emit(-80.0)
 	var temp = get_parent().get_parent()
 	animation_player.play("start")
-	main_menu_music.stop()
+	create_tween().tween_property(main_menu_music, "volume_db", -80, 0.5)
+	#main_menu_music.stop()
 	
 	#Add animations instead
 	await temp._load_level(temp.level, false)
@@ -82,11 +86,13 @@ func _on_visibility_changed() -> void:
 		if animation_player:
 			animation_player.play("open")
 		if v_box_container:
-			print("exists")
 			v_box_container.grab_focus()
 		if main_menu_music and !main_menu_music.playing:
 			main_menu_music.play()
 	else:
+		if main_menu_music.volume_db != volume:
+			main_menu_music.stop()
+			main_menu_music.volume_db = volume
 		for button in v_box_container.get_children():
 			if button is Button:
 				button.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_ENABLED

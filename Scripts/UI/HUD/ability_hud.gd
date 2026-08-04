@@ -63,9 +63,9 @@ func _HUD_get_ability(ability_index: int) -> void:
 	if Ability.ability_count == 1:
 		ring.play("Turn On")
 		
-		#if SettingsContainer.tutorial_set == true:
-		#	ability_text.visible = true
-		#ability_text._set_tween(0.0, 1.0, 0.5)
+		if SettingsContainer.tutorial_set == true:
+			ability_text.visible = true
+		ability_text._set_tween(0.0, 1.0, 0.5)
 	
 	if Ability.ability_count < 6:
 		slots[Ability.ability_count - 1].play("Get A%s - %s" % [Ability.ability_count, ability_index])
@@ -121,7 +121,7 @@ func _HUD_use_ability() -> void:
 		ring.play("On")
 	
 	
-	if Ability.ability_count > 0:
+	if Ability.ability_count > 0 and SettingsContainer.tutorial_set:
 		ability_text.visible = true
 		ability_text._set_tween(0.0, 1.0, 0.5)
 	#print("--------------------------------------")

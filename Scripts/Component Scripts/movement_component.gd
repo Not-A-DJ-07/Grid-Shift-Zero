@@ -102,7 +102,6 @@ func _try_move(direction: Variant):
 
 ## Updates the [b]Player's[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img]
 func _move(dir: Vector2):
-	#player.can_move = false
 	player.global_position += dir * TILE_SIZE
 	anim_sprite.global_position -= dir * TILE_SIZE
 	
@@ -111,9 +110,9 @@ func _move(dir: Vector2):
 	sprite_node_pos_tween = create_tween()
 	sprite_node_pos_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	sprite_node_pos_tween.tween_property(
-		anim_sprite,
+		anim_sprite, #player
 		"global_position",
-		player.global_position, 0.185
+		player.global_position, 0.185 #player.global_position + (dir * TILE_SIZE)
 	).set_trans(Tween.TRANS_SINE)
 	#await sprite_node_pos_tween.finished
 	#player.can_move = true

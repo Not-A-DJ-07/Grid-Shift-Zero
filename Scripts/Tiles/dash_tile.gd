@@ -22,16 +22,17 @@ const AXIS_ANIM = preload("res://Assets/Animations/Tiles/Axis Dash Tile.tres")
 
 ## If [code]true[/code], the 
 ## [b]Dash Tile[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
+## will be set to [color=#ccbc00]Omni Dash[/color]. Set to [code]true[/code] by default.
+@export var omni_dash: bool = true
+## If [code]true[/code], the 
+## [b]Dash Tile[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
 ## will be set to a [color=f3db00]Node Dash[/color] type. Set to [code]false[/code] by default.
 @export var node_dash: bool = false
 ## If [code]true[/code], the 
 ## [b]Dash Tile[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
 ## will be set to a [color=ccaa00]Axis Dash[/color] type. Set to [code]false[/code] by default.
 @export var axis_dash: bool = false
-## If [code]true[/code], the 
-## [b]Dash Tile[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
-## will be set to [color=#ccbc00]Omni Dash[/color]. Set to [code]true[/code] by default.
-@export var omni_dash: bool = true
+
 
 
 @export_group("Node Dash", "node_")

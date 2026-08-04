@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://uu4o8lnjnqv7"]
 
 [ext_resource type="Script" uid="uid://nli7vsulv2wt" path="res://Scripts/UI/MainMenu/main_menu.gd" id="1_2ybwg"]
+[ext_resource type="Texture2D" uid="uid://ci6h6xjurduat" path="res://Assets/UI/Parallax Test.png" id="2_k33u3"]
 [ext_resource type="Theme" uid="uid://b3l5fy81c0ldt" path="res://Assets/UI/ui_theme.tres" id="2_lrjdf"]
 [ext_resource type="Script" uid="uid://bb8tappub2xm5" path="res://Scripts/UI/ui_button.gd" id="3_lrjdf"]
 [ext_resource type="Texture2D" uid="uid://ckxh8ktvke2jf" path="res://Assets/UI/Element Border.png" id="4_2ybwg"]
@@ -130,6 +131,18 @@ tracks/9/keys = {
 "update": 0,
 "values": [Vector2(1, 1)]
 }
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../Parallax2D:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.88235295)]
+}
 
 [sub_resource type="Animation" id="Animation_gih0s"]
 resource_name = "open"
@@ -253,6 +266,18 @@ tracks/9/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector2(0.365, 0.365), Vector2(1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../Parallax2D:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.23333333, 0.35),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.88235295)]
 }
 
 [sub_resource type="Animation" id="Animation_3kyvb"]
@@ -378,6 +403,18 @@ tracks/9/keys = {
 "update": 0,
 "values": [Vector2(1, 1), Vector2(0.365, 0.365)]
 }
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../Parallax2D:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.88235295), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fa70d"]
 _data = {
@@ -404,6 +441,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0.5568628, 0.8784314, 0.65882355)
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=288651025]
+modulate = Color(1, 1, 1, 0.88235295)
+repeat_size = Vector2(160, 160)
+autoscroll = Vector2(5, 5)
+repeat_times = 9
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=510771305]
+position = Vector2(300, 176)
+texture = ExtResource("2_k33u3")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=921167]
 layout_mode = 1
@@ -511,7 +558,7 @@ layout_mode = 2
 layout_mode = 0
 offset_top = 122.0
 offset_right = 328.0011
-offset_bottom = 315.00012
+offset_bottom = 314.99976
 theme_override_constants/separation = 0
 vertical = true
 
