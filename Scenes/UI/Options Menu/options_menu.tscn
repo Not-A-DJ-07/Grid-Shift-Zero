@@ -105,11 +105,14 @@ metadata/_tab_index = 1
 metadata/_tab_name = "VIDEO"
 
 [node name="MarginContainer" type="MarginContainer" parent="SettingsTabContainer/TabContainer/Video" unique_id=1155600160]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = -20.0
-offset_bottom = -42.0
+offset_right = -5.0
+offset_bottom = 3.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="SettingsTabContainer/TabContainer/Video/MarginContainer" unique_id=635838581]
 layout_mode = 2
@@ -125,6 +128,16 @@ focus_neighbor_bottom = NodePath("../ResolutionModeButton")
 [node name="ResolutionModeButton" parent="SettingsTabContainer/TabContainer/Video/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1687134990 instance=ExtResource("4_rsasd")]
 layout_mode = 2
 focus_neighbor_top = NodePath("../WindowModeButton")
+
+[node name="Label" type="Label" parent="SettingsTabContainer/TabContainer/Video/MarginContainer/ScrollContainer/VBoxContainer" unique_id=94225176]
+custom_minimum_size = Vector2(600, 0)
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(7, 0)
+text = "***FULLSCREEN WORKS BEST ON MAIN MONITOR***"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Audio" type="Control" parent="SettingsTabContainer/TabContainer" unique_id=78467525]
 visible = false

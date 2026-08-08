@@ -72,23 +72,19 @@ region = Rect2(0, 64, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gdvhm"]
 atlas = ExtResource("1_w3bxr")
-region = Rect2(0, 160, 32, 32)
+region = Rect2(32, 128, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wlnuk"]
 atlas = ExtResource("1_w3bxr")
-region = Rect2(32, 160, 32, 32)
+region = Rect2(64, 128, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ekfd5"]
 atlas = ExtResource("1_w3bxr")
-region = Rect2(64, 160, 32, 32)
+region = Rect2(96, 128, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0vu2k"]
 atlas = ExtResource("1_w3bxr")
-region = Rect2(96, 160, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5k7y4"]
-atlas = ExtResource("1_w3bxr")
-region = Rect2(128, 160, 32, 32)
+region = Rect2(128, 128, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_six4u"]
 atlas = ExtResource("1_w3bxr")
@@ -216,9 +212,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0vu2k")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5k7y4")
 }],
 "loop": 0,
 "name": &"power_down",

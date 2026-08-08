@@ -33,16 +33,18 @@ func add_resolution_items() -> void:
 
 func on_resolution_selected(index: int) -> void:
 	SettingsSignalBus.emit_on_resolution_selected(index)
-	DisplayServer.window_set_size(RESOLUTION_DICTIONARY.values()[index])
+	if SettingsContainer.window_mode_index in [1, 2]: # Remove if needed
+		DisplayServer.window_set_size(RESOLUTION_DICTIONARY.values()[index])
 
 func on_window_mode_selected(_index: int) -> void:
 	match SettingsContainer.window_mode_index:
 		0, 3: 
 			option_button.disabled = true
-			var temp = DisplayServer.screen_get_size()
+			var current_screen = DisplayServer.window_get_current_screen()
+			var screen_size = DisplayServer.screen_get_size(current_screen)
 			
 			for i in RESOLUTION_DICTIONARY.size():
-				if temp == RESOLUTION_DICTIONARY.values()[i]:
+				if screen_size == RESOLUTION_DICTIONARY.values()[i]:
 					option_button.select(i)
 					SettingsSignalBus.emit_on_resolution_selected(i)
 					break

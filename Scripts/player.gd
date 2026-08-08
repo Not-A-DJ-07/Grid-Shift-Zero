@@ -18,6 +18,7 @@ extends CharacterBody2D
 @onready var ability_component: Ability = $AbilityComponent
 @onready var animation_component: PlayerAnimation = $AnimationComponent
 
+var detectable: bool = true
 
 #endregion
 

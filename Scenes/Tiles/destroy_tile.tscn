@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ratx2t1b3f50" path="res://Scripts/Tiles/destroy_tile.gd" id="1_mhu7r"]
 [ext_resource type="SpriteFrames" uid="uid://cjec5h5h2mspk" path="res://Assets/Animations/Tiles/Destroy Tile.tres" id="2_h2q5o"]
+[ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="3_h2q5o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(6, 6)
@@ -19,3 +20,21 @@ autoplay = "tile_on"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1000451383]
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="TutorialLabel" type="Label" parent="." unique_id=960575017]
+visible = false
+offset_left = -14.5
+offset_top = -13.0
+offset_right = 101.5
+offset_bottom = 1.0
+scale = Vector2(0.25, 0.25)
+theme_override_colors/font_color = Color(0.73333335, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/line_spacing = 3
+theme_override_font_sizes/font_size = 16
+text = "Destroy Tile"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_h2q5o")
+tile_type = 1

@@ -21,8 +21,8 @@ extends Node
 @export var dash_right: RayCast2D
 #endregion
 
-@onready var move_sfx: AudioStreamPlayer2D = $MoveSFX
-@onready var dash_sfx: AudioStreamPlayer2D = $DashSFX
+@onready var move_sfx: AudioStreamPlayer = $MoveSFX
+@onready var dash_sfx: AudioStreamPlayer = $DashSFX
 
 ## The size of a movement tile for the 
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img].
@@ -38,6 +38,8 @@ var can_move = false
 ## [b]Dash[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img].
 var tile_move: int = 1
 
+var input_stack: Array[String] = []
+
 signal force_destroy_update
 
 func _process(_delta: float) -> void:
@@ -47,18 +49,40 @@ func _process(_delta: float) -> void:
 			_try_move(direction)
 			if Ability.destroy_active:
 				force_destroy_update.emit()
-	
+
+# Recommended by Claude ***USE WITH CAUTION***
+func _unhandled_input(event):
+	for action in ["move_up", "move_down", "move_left", "move_right"]:
+		if event.is_action_pressed(action):
+			input_stack.erase(action)   # avoid duplicates
+			input_stack.append(action)  # most recent goes to the end
+		elif event.is_action_released(action):
+			input_stack.erase(action)
 
 func get_input_direction():
-	if Input.is_action_pressed("move_up"):
-		return Vector2.UP
-	elif Input.is_action_pressed("move_down"):
-		return Vector2.DOWN
-	elif Input.is_action_pressed("move_left"):
-		return Vector2.LEFT
-	elif Input.is_action_pressed("move_right"):
-		return Vector2.RIGHT
+	# Walk from most-recently-pressed to least
+	for i in range(input_stack.size() - 1, -1, -1):
+		match input_stack[i]:
+			"move_up":
+				return Vector2.UP
+			"move_down":
+				return Vector2.DOWN
+			"move_left":
+				return Vector2.LEFT
+			"move_right":
+				return Vector2.RIGHT
 	return Vector2.ZERO
+
+#func get_input_direction():
+#	if Input.is_action_pressed("move_up"):
+#		return Vector2.UP
+#	if Input.is_action_pressed("move_down"):
+#		return Vector2.DOWN
+#	if Input.is_action_pressed("move_left"):
+#		return Vector2.LEFT
+#	if Input.is_action_pressed("move_right"):
+#		return Vector2.RIGHT
+#	return Vector2.ZERO
 
 func _try_move(direction: Variant):
 	var base_ray: RayCast2D

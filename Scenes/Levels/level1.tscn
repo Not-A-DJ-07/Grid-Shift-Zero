@@ -248,8 +248,6 @@ script = ExtResource("5_ilsv2")
 
 [node name="NodeDashTile" parent="Dash Tiles" unique_id=1072027950 instance=ExtResource("6_4f2fw")]
 position = Vector2(-208, 16)
-node_dash = true
-omni_dash = false
 node_direction = 0
 
 [node name="OmniDashTile" parent="Dash Tiles" unique_id=894854249 instance=ExtResource("6_4f2fw")]

@@ -28,7 +28,7 @@ func _ready() -> void:
 	camera_default_zoom = camera_2d.zoom
 
 func _on_body_entered(body: Node2D) -> void:
-	if body is Player:
+	if body is Player and body.detectable:
 		camera_2d.position = position
 		camera_2d.zoom = camera_zoom
 

@@ -6,6 +6,7 @@ extends Area2D
 ## An [AnimatedSprite2D] that holds the animations for
 ## [b]Goal[/b] [img width=32]res://Assets/Icons/Goal Tile Icon.png[/img].
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var tutorial_label: Label = $TutorialLabel
 
 ## Determines if the 
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] 
@@ -20,7 +21,12 @@ var can_interact := false
 signal level_complete
 
 
-func _process(_delta: float) -> void:
+func _ready() -> void:
+	# Connect signals
+	body_entered.connect(on_body_entered)
+	body_exited.connect(on_body_exited)
+
+func _input(_event: InputEvent) -> void:
 	# Signals level transition
 	if Input.is_action_just_pressed("interact") and has_overlapping_bodies() and can_interact:
 		print ("Finish")
@@ -32,3 +38,15 @@ func _process(_delta: float) -> void:
 func _on_trigger_complete() -> void:
 	animated_sprite.play("activated")
 	can_interact = true
+
+
+func on_body_entered(_body: Node2D) -> void:
+	if SettingsContainer.tutorial_set == true:
+		tutorial_label.visible = true
+		tutorial_label.set_tween(0.0, 1.0, 0.25)
+
+
+func on_body_exited(_body: Node2D) -> void:
+	if SettingsContainer.tutorial_set == true:
+		await tutorial_label.set_tween(1.0, 0.0, 0.25)
+		tutorial_label.visible = false

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnfspn7jysa35"
-path="res://.godot/imported/Stripe Parallax Purple.png-b14cb09d1eb2e8ae792ed3f61007880d.ctex"
+uid="uid://bouykj017jmam"
+path="res://.godot/imported/Rhombus Parallax.png-d5d3be0e00c4b5db05385d7f666ef296.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Palettes/Stripe Parallax Purple.png"
-dest_files=["res://.godot/imported/Stripe Parallax Purple.png-b14cb09d1eb2e8ae792ed3f61007880d.ctex"]
+source_file="res://Assets/UI/Rhombus Parallax.png"
+dest_files=["res://.godot/imported/Rhombus Parallax.png-d5d3be0e00c4b5db05385d7f666ef296.ctex"]
 
 [params]
 

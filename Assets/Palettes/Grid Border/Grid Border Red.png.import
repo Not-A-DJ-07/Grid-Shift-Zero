@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx35u5uhdqy07"
-path="res://.godot/imported/Stripe Parallax Red.png-25712d9b478342200bb1b0aa1548a716.ctex"
+uid="uid://beao7kxmac0b4"
+path="res://.godot/imported/Grid Border Red.png-231aedd05b56bfa504f24b09aae02708.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Palettes/Stripe Parallax Red.png"
-dest_files=["res://.godot/imported/Stripe Parallax Red.png-25712d9b478342200bb1b0aa1548a716.ctex"]
+source_file="res://Assets/Palettes/Grid Border/Grid Border Red.png"
+dest_files=["res://.godot/imported/Grid Border Red.png-231aedd05b56bfa504f24b09aae02708.ctex"]
 
 [params]
 

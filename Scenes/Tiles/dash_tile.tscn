@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bscsk8pukjqyy" path="res://Scripts/Tiles/dash_tile.gd" id="1_hv6b0"]
 [ext_resource type="SpriteFrames" uid="uid://knicmbreldjj" path="res://Assets/Animations/Tiles/Omni Dash Tile.tres" id="2_h78i5"]
+[ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="3_h78i5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(6, 6)
@@ -13,6 +14,23 @@ script = ExtResource("1_hv6b0")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=999155545]
 sprite_frames = ExtResource("2_h78i5")
 animation = &"tile_on"
+autoplay = "tile_on"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1242312031]
 shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="TutorialLabel" type="Label" parent="." unique_id=1330181662]
+visible = false
+offset_left = -14.5
+offset_top = -13.0
+offset_right = 101.5
+offset_bottom = 1.0
+scale = Vector2(0.25, 0.25)
+theme_override_colors/font_color = Color(0.9254902, 0.7372549, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 3
+theme_override_font_sizes/font_size = 16
+text = "Press [action]"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_h78i5")

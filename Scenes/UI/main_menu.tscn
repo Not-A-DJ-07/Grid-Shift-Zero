@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://uu4o8lnjnqv7"]
 
 [ext_resource type="Script" uid="uid://nli7vsulv2wt" path="res://Scripts/UI/MainMenu/main_menu.gd" id="1_2ybwg"]
-[ext_resource type="Texture2D" uid="uid://ci6h6xjurduat" path="res://Assets/UI/Parallax Test.png" id="2_k33u3"]
+[ext_resource type="Texture2D" uid="uid://ci6h6xjurduat" path="res://Assets/UI/Stripe Parallax.png" id="2_k33u3"]
 [ext_resource type="Theme" uid="uid://b3l5fy81c0ldt" path="res://Assets/UI/ui_theme.tres" id="2_lrjdf"]
 [ext_resource type="Script" uid="uid://bb8tappub2xm5" path="res://Scripts/UI/ui_button.gd" id="3_lrjdf"]
 [ext_resource type="Texture2D" uid="uid://ckxh8ktvke2jf" path="res://Assets/UI/Element Border.png" id="4_2ybwg"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxxr0m1ocj7w4"
-path="res://.godot/imported/UI Options Text.png-627c538ee29f3e09725d9724ef89b21f.ctex"
+uid="uid://b1xbe3wqwfalj"
+path="res://.godot/imported/Dark Purple Teleporter.png-7bf0464a3a3144b9da286a77bce21e67.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/UI Options Text.png"
-dest_files=["res://.godot/imported/UI Options Text.png-627c538ee29f3e09725d9724ef89b21f.ctex"]
+source_file="res://Assets/Palettes/Teleporter/Dark Purple Teleporter.png"
+dest_files=["res://.godot/imported/Dark Purple Teleporter.png-7bf0464a3a3144b9da286a77bce21e67.ctex"]
 
 [params]
 

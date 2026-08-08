@@ -11,6 +11,7 @@ extends Node2D
 @onready var fade: ColorRect = $HUD/Fade
 ## The [b]Ability HUD[/b] [img width=93]res://Assets/Icons/Ability HUD Icon.png[/img].
 @onready var ability_hud: Node2D = $"HUD/Ability HUD"
+@onready var trigger_hud_label: RichTextLabel = $HUD/TriggerHUDLabel
 
 ## Represents the current level number.
 var level: int = 0
@@ -23,7 +24,7 @@ var current_level_root: Node = null
 var player: Node2D = null
 ## Holds the current level's 
 ## [b]Goal Tile[/b] [img width=32]res://Assets/Icons/Goal Tile Icon.png[/img].
-var goal: Node2D = null
+var goal_tiles: Node2D = null
 
 # Trigger Control Variables
 ## Stores the total number of  
@@ -64,7 +65,7 @@ func _load_level(level_number: int, first_load: bool) -> void:
 	if !first_load:
 		await _fade(1.0)
 		
-	ability_hud.ability_text.visible = false
+	
 	if current_level_root:
 		current_level_root.queue_free()
 	
@@ -81,7 +82,9 @@ func _load_level(level_number: int, first_load: bool) -> void:
 		ability_hud._reset()
 		player.ability_component._reset_ability()
 		ability_hud.visible = true
+		trigger_hud_label.visible = true
 		await _fade(0.0)
+		
 		
 		current_level_root.name = "LevelRoot"
 		player.movement.can_move = true
@@ -89,16 +92,18 @@ func _load_level(level_number: int, first_load: bool) -> void:
 
 ## Finds necessary nodes and connects signals when called.
 func _setup_level(level_root: Node) -> void:
+	trigger_hud_label.reset_text()
 	# Connect Player
 	player = level_root.get_node_or_null("Player")
 	if player:
 		player.do_something_HUD.connect(_use_ability_player)
 		player.ability_component.move_HUD.connect(_move_anim_HUD)
 	
-	# Connect Goal
-	goal = level_root.get_node_or_null("Goal")
-	if goal:
-		goal.level_complete.connect(_on_level_complete)
+	# Connect Goal Tile(s)
+	goal_tiles = level_root.get_node_or_null("Goal Tiles")
+	if goal_tiles:
+		for goal in goal_tiles.get_children():
+			goal.level_complete.connect(_on_level_complete)
 	
 	# Connect Dash Tiles
 	var dash_tiles = level_root.get_node_or_null("Dash Tiles")
@@ -127,6 +132,7 @@ func _setup_level(level_root: Node) -> void:
 		for trigger_tile in trigger_tiles.get_children():
 			trig_total += 1
 			trigger_tile.pressed.connect(_on_trigger_pressed)
+	trigger_hud_label.set_trigger_count()
 
 
 # ----------------------
@@ -159,8 +165,12 @@ func _move_anim_HUD(abilities: Array):
 ## Increased [member trig_num] and calls [method Goal._on_trigger_complete].
 func _on_trigger_pressed() -> void:
 	trig_num += 1
+	await trigger_hud_label.set_trigger_count()
 	if trig_num == trig_total:
-		goal._on_trigger_complete()
+		if goal_tiles:
+			for goal in goal_tiles.get_children():
+				goal._on_trigger_complete()
+		trigger_hud_label.on_goal_enable()
 
 
 # ----------------------

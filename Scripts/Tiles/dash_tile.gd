@@ -1,3 +1,4 @@
+@tool
 @icon("res://Assets/Icons/Dash Tile Icon.png")
 ## Script designed to control 
 ## [b]Dash Tiles[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
@@ -11,6 +12,7 @@ extends Area2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 ## The [CollisionShape2D] for [b]Dash Tiles[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img].
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var tutorial_label: Label = $TutorialLabel
 
 ## Preloads and stores the [SpriteFrames] for [color=f3db00]Node Dash[/color].
 const NODE_ANIM = preload("res://Assets/Animations/Tiles/Node Dash Tile.tres")
@@ -20,28 +22,20 @@ const AXIS_ANIM = preload("res://Assets/Animations/Tiles/Axis Dash Tile.tres")
 #region - Inspector
 @export_category("Dash Type")
 
-## If [code]true[/code], the 
-## [b]Dash Tile[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
-## will be set to [color=#ccbc00]Omni Dash[/color]. Set to [code]true[/code] by default.
-@export var omni_dash: bool = true
-## If [code]true[/code], the 
-## [b]Dash Tile[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
-## will be set to a [color=f3db00]Node Dash[/color] type. Set to [code]false[/code] by default.
-@export var node_dash: bool = false
-## If [code]true[/code], the 
-## [b]Dash Tile[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
-## will be set to a [color=ccaa00]Axis Dash[/color] type. Set to [code]false[/code] by default.
-@export var axis_dash: bool = false
+enum DashType {OMNI, NODE, AXIS}
+@export var dash_type: DashType:
+	set(value):
+		dash_type = value
+		notify_property_list_changed()
 
 
-
-@export_group("Node Dash", "node_")
+#@export_group("Node Dash", "node_")
 ## Direction options for [color=f3db00]Node Dash[/color].
 enum NodeDirections {UP, DOWN, LEFT, RIGHT}
 ## Determines [color=f3db00]Node Dash[/color] direction and [member dash_index].
 @export var node_direction: NodeDirections = NodeDirections.RIGHT
 
-@export_group("Axis Dash", "axis_")
+#@export_group("Axis Dash", "axis_")
 ## Direction options for [color=ccaa00]Axis Dash[/color].
 enum AxisDirections {HORIZONTAL, VERTICAL}
 ## Determines [color=ccaa00]Axis Dash[/color] direction and [member dash_index].
@@ -53,42 +47,64 @@ enum AxisDirections {HORIZONTAL, VERTICAL}
 ## 1-4 (UDLR) for [color=f3db00]Node Dash[/color], 
 ## 5-6 (HV) for [color=ccaa00]Axis Dash[/color]. Adjacent to ability_index in other scripts.
 var dash_index: int = 0
+var dash_name: String
+
+var text_color: Array[Color] = [Color("ecbc00"), Color("f3db00"), Color("ecaa00")]
 
 # Signals ----------------------------
 ## Emitted when [b]Dash Tile[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img] 
 ## is interacted with.
 signal get_dash(dash_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D)
 
+# Inspector stuff
+func _validate_property(property: Dictionary) -> void:
+	if property.name == "node_direction" and dash_type != DashType.NODE:
+		property.usage &= ~PROPERTY_USAGE_EDITOR
+	if property.name == "axis_direction" and dash_type != DashType.AXIS:
+		property.usage &= ~PROPERTY_USAGE_EDITOR
+
 
 func _ready() -> void:
+	# Connect Signals
+	body_entered.connect(on_body_entered)
+	body_exited.connect(on_body_exited)
+	
 	# Determine dash type/index and sprite roation
-	if node_dash:
-		animated_sprite.sprite_frames = NODE_ANIM
-		match node_direction:
-			NodeDirections.UP:
-				dash_index = 1 
-				animated_sprite.rotation_degrees = -90 # Arrow points up
-			NodeDirections.DOWN:
-				dash_index = 2
-				animated_sprite.rotation_degrees = 90 # Arrow points down
-			NodeDirections.LEFT:
-				dash_index = 3
-				animated_sprite.rotation_degrees = 180 # Arrow points left
-			NodeDirections.RIGHT:
-				dash_index = 4
-	elif axis_dash:
-		animated_sprite.sprite_frames = AXIS_ANIM
-		match axis_direction:
-			AxisDirections.HORIZONTAL:
-				dash_index = 5
-			AxisDirections.VERTICAL:
-				dash_index = 6
-				animated_sprite.rotation_degrees = 90 # Arrows point vertically
-	else:
-		omni_dash = true
+	match dash_type:
+		DashType.OMNI:
+			dash_name = "Omni"
+			tutorial_label.add_theme_color_override("font_color", text_color[0])
+			
+		DashType.NODE:
+			dash_name = "Node"
+			tutorial_label.add_theme_color_override("font_color", text_color[1])
+			animated_sprite.sprite_frames = NODE_ANIM
+			match node_direction:
+				NodeDirections.UP:
+					dash_index = 1 
+					animated_sprite.rotation_degrees = -90 # Arrow points up
+				NodeDirections.DOWN:
+					dash_index = 2
+					animated_sprite.rotation_degrees = 90 # Arrow points down
+				NodeDirections.LEFT:
+					dash_index = 3
+					animated_sprite.rotation_degrees = 180 # Arrow points left
+				NodeDirections.RIGHT:
+					dash_index = 4
+		
+		DashType.AXIS:
+			dash_name = "Axis"
+			tutorial_label.add_theme_color_override("font_color", text_color[2])
+			animated_sprite.sprite_frames = AXIS_ANIM
+			match axis_direction:
+				AxisDirections.HORIZONTAL:
+					dash_index = 5
+				AxisDirections.VERTICAL:
+					dash_index = 6
+					animated_sprite.rotation_degrees = 90 # Arrows point vertically
 
 
-func _process(_delta: float) -> void:
+func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact") and has_overlapping_bodies() and Ability.ability_count < 5 and !collision_shape.disabled:
 		
 		get_dash.emit(dash_index, animated_sprite, collision_shape)
@@ -97,3 +113,14 @@ func _process(_delta: float) -> void:
 		animated_sprite.play("tile_disable")
 		await animated_sprite.animation_finished
 		
+
+func on_body_entered(_body: Node2D) -> void:
+	if SettingsContainer.tutorial_set == true:
+		tutorial_label.visible = true
+		tutorial_label.set_tween(0.0, 1.0, 0.25)
+
+
+func on_body_exited(_body: Node2D) -> void:
+	if SettingsContainer.tutorial_set == true:
+		await tutorial_label.set_tween(1.0, 0.0, 0.25)
+		tutorial_label.visible = false

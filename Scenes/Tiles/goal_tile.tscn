@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c2l1lupnid1hk" path="res://Scripts/Tiles/goal.gd" id="1_r86j0"]
 [ext_resource type="Texture2D" uid="uid://bv4cf04qro6ty" path="res://Assets/Tile Animations/GBM Goal Anim.png" id="2_0qmqh"]
+[ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="3_fvhjb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s0pnd"]
 atlas = ExtResource("2_0qmqh")
@@ -100,3 +101,20 @@ autoplay = "off"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=706902403]
 shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="TutorialLabel" type="Label" parent="." unique_id=1341984568]
+visible = false
+offset_left = -14.5
+offset_top = -13.0
+offset_right = 101.5
+offset_bottom = 1.0
+scale = Vector2(0.25, 0.25)
+theme_override_colors/font_color = Color(0.07450981, 0.4509804, 0.09411765, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/line_spacing = 3
+theme_override_font_sizes/font_size = 16
+text = "Press [action]"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_fvhjb")

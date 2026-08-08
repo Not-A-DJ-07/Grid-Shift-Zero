@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://uk1r8bv6nv76"
-path="res://.godot/imported/UI Header Text.png-b6b600f1c19d24770b4860ae701a05f1.ctex"
+uid="uid://branb17vwnfi3"
+path="res://.godot/imported/Grid Border Purple.png-cbdf4649503246d9d5f5b2cbf909959c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/UI Header Text.png"
-dest_files=["res://.godot/imported/UI Header Text.png-b6b600f1c19d24770b4860ae701a05f1.ctex"]
+source_file="res://Assets/Palettes/Grid Border/Grid Border Purple.png"
+dest_files=["res://.godot/imported/Grid Border Purple.png-cbdf4649503246d9d5f5b2cbf909959c.ctex"]
 
 [params]
 

@@ -9,10 +9,11 @@ extends Node
 @export var base_rays: Node2D
 @export var destroy_rays: Node2D
 
-
-@onready var destroy_sfx: AudioStreamPlayer2D = $DestroySFX
+@onready var tutorial_label: Label = $"../AnimatedSprite2D/TutorialLabel"
+@onready var destroy_sfx: AudioStreamPlayer = $DestroySFX
 var camera: Camera2D = null
 static var destroy_active: bool = false
+static var ability_active: bool = false
 
 #region - Previosly GameData
 ## Keeps track of the number of abilities the 
@@ -25,19 +26,10 @@ static var use_ability_key: bool = true
 ## Stores the ability index ([int]) of obtained abilities (Currently [b]0-6[/b]).
 static var abilities: Array = [null, null, null, null, null]
 ## Temporarily stores a [CollisionShape2D] to prevent getting duplicate abilities.
-static var temp_col_store: CollisionShape2D = null
+static var col_shape_storage: Array[CollisionShape2D] = []
 
+#static var temp_col_store: CollisionShape2D = null
 
-## Resets the variables used for managing 
-## [b]Ability HUD[/b] [img width=93]res://Assets/Icons/Ability HUD Icon.png[/img] and
-## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] abilities.
-static func _ability_var_reset() -> void:
-	ability_count = 0
-	use_interact_key = true
-	use_ability_key = true
-	temp_col_store = null
-	for i in 5:
-		abilities[i] = null
 
 #endregion
 
@@ -52,18 +44,26 @@ signal move_HUD(abilities: Array)
 
 
 func _get_ability(ability_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D) -> void:
+	if !ability_active:
+		pass
 	tile_slots[ability_count] = tile_id
 	collisions[ability_count] = col_shape
-	temp_col_store = col_shape
+	
+	col_shape_storage.append(col_shape)
+	#temp_col_store = col_shape
 	ability_count += 1
+	
 	
 	if ability_count < 6:
 		abilities[ability_count - 1] = ability_index
-	
-	if ability_count == 1:
+		
+	if ability_count == 1 and !ability_active:
 		animation_component._set_sprite_frames()
 		animation_component._set_indicate_anim()
-	
+		
+	if Ability.ability_count > 0 and SettingsContainer.tutorial_set:
+		tutorial_label.visible = true
+		tutorial_label.set_tween(0.0, 1.0, 0.5)
 
 
 #region
@@ -72,6 +72,9 @@ func _get_ability(ability_index: int, tile_id: AnimatedSprite2D, col_shape: Coll
 ## | - [b]Dash[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img]  
 ## when [member GameData.abilities][lb] [rb] is between 0 and 7. Calls [method Player._on_dash].
 func _on_activate_ability() -> void:
+	if SettingsContainer.tutorial_set:
+		await tutorial_label.set_tween(1.0, 0.0, 0.1)
+		tutorial_label.visible = false
 	# Pseudo-disable ability key
 	use_ability_key = false
 	ability_count -= 1
@@ -90,7 +93,7 @@ func _on_activate_ability() -> void:
 	
 	# External Factors
 	tile_slots[0].play("tile_enable")
-	temp_col_store = collisions[0]
+	#temp_col_store = collisions[0]
 	move_HUD.emit(abilities)
 	
 	
@@ -114,6 +117,7 @@ func _on_activate_ability() -> void:
 ## | - Disables "interact" input.[br]
 ## | - Plays "activate" animations.
 func _on_dash(dash_index: int) -> void:
+	ability_active = true
 	if dash_index == 0: # Omni Dash
 		player.dr_up.enabled = true
 		player.dr_down.enabled = true
@@ -144,14 +148,10 @@ func _on_dash(dash_index: int) -> void:
 	
 	
 
-# DESTROY ABILITY FUNCTIONS
-func _destroy_ability_indicators():
-	pass
-
 ## Destroy ability
 func _on_destroy() -> void:
 	destroy_active = true
-	
+	ability_active = true
 	
 	# Disable interaction input use
 	use_interact_key = false
@@ -276,15 +276,18 @@ func _on_movement_component_force_destroy_update() -> void:
 #endregion
 
 func _use_ability() -> void:
-	
 	_reset_player()
 
 
 ## Resets ability-related nodes, variables, and animations.
 func _reset_player():
-	# Re-enable used ability's time & delete the ID
-	temp_col_store.disabled = false
-	temp_col_store = null
+	ability_active = false
+	# Re-enable used ability's tile & delete the ID
+	col_shape_storage[0].disabled = false
+	col_shape_storage.pop_front()
+	
+	#temp_col_store.disabled = false
+	#temp_col_store = null
 	
 	# Re-enable input use
 	use_interact_key = true
@@ -301,11 +304,15 @@ func _reset_player():
 	
 	await animation_component._reset()
 
+## Resets the variables used for managing 
+## [b]Ability HUD[/b] [img width=93]res://Assets/Icons/Ability HUD Icon.png[/img] and
+## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] abilities.
 func _reset_ability():
 	ability_count = 0
 	use_interact_key = true
 	use_ability_key = true
-	temp_col_store = null
+	#temp_col_store = null
+	col_shape_storage = []
 	for i in 5:
 		abilities[i] = null
 		tile_slots[i] = null

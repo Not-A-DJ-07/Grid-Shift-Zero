@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ml64fkmjp1ab"
-path="res://.godot/imported/UI Button Text.png-489c2346203c5e1c750f5c45e9cac892.ctex"
+uid="uid://bx35u5uhdqy07"
+path="res://.godot/imported/Stripe Parallax Red.png-da19186e12a0a92ba711da2854c13b64.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/UI Button Text.png"
-dest_files=["res://.godot/imported/UI Button Text.png-489c2346203c5e1c750f5c45e9cac892.ctex"]
+source_file="res://Assets/Palettes/Parallax/Stripe Parallax Red.png"
+dest_files=["res://.godot/imported/Stripe Parallax Red.png-da19186e12a0a92ba711da2854c13b64.ctex"]
 
 [params]
 

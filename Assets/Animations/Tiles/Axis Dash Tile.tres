@@ -90,6 +90,10 @@ region = Rect2(16, 96, 16, 16)
 atlas = ExtResource("1_8ig3t")
 region = Rect2(0, 96, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_b7o0l"]
+atlas = ExtResource("1_8ig3t")
+region = Rect2(176, 96, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_c4k0t"]
 atlas = ExtResource("1_8ig3t")
 region = Rect2(0, 96, 16, 16)
@@ -171,6 +175,14 @@ animations = [{
 "loop": 0,
 "name": &"tile_enable",
 "speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b7o0l")
+}],
+"loop": 0,
+"name": &"tile_off",
+"speed": 0.0
 }, {
 "frames": [{
 "duration": 1.0,
