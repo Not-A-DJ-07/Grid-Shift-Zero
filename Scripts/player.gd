@@ -25,6 +25,11 @@ var detectable: bool = true
 signal do_something_HUD
 signal send_camera(cam: Camera2D)
 
+
+func _ready() -> void:
+	tree_entered.connect(_on_tree_entered)
+
+
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ability") and Ability.ability_count > 0 and Ability.use_ability_key:
 		ability_component._on_activate_ability()
@@ -33,5 +38,6 @@ func _process(_delta: float) -> void:
 
 func _on_tree_entered() -> void:
 	var temp = get_parent()
-	var camera = temp.get_node("Camera2D")
-	send_camera.emit(camera)
+	var camera = temp.get_node_or_null("Camera2D")
+	if camera:
+		send_camera.emit(camera)

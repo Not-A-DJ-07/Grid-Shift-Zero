@@ -82,13 +82,16 @@ func _on_main_menu_button_pressed() -> void:
 	start = start.get_node_or_null("MainMenu")
 	var level = main.get_node_or_null("LevelRoot")
 	var hud = main.get_node("HUD").get_node("Ability HUD")
+	var hud_text = $"../../HUD/TriggerHUDLabel"
+	
+	hud_text.visible = false
 	hud.visible = false
 	if start and level:
 		visible = false
 		get_tree().paused = false
 		level.queue_free()
 		
-		# Change in the future
+		# Change in the future to allow for save data (loading most recent level)
 		main.level = 0
 		
 		start.visible = true

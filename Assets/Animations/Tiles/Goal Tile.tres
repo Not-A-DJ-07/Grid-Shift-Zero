@@ -1,0 +1,77 @@
+[gd_resource type="SpriteFrames" format=4 uid="uid://b11gyh58qer4n"]
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_jhrm7"]
+_data = PackedByteArray("AAADAAUAAAABAAAAYAAAAGAAAAA0AgAAUklGRiwCAABXRUJQVlA4TCACAAAvX8AXEDdAFmAyiF19YeQPloaiRlKYKzQN+LfIGyIBEhof/D/QaHP+AwDwf9nYTVNOAa4DunEb9dxlBN7FgJ0DCd5z6AMKM28PgkT//w8RSfc+poj+T0D4/JvzPRxhvoZwaubnBTa+Lcw3zbzIwXeE8aox0bzYZhE+t/Yym5hofpNza21MFj63lmYTE80Wbq21mC3nMcYkFh4c5zbGmIQ1bpEowzKkUsTArUWijGFWzmMqRcAax4yuNqZShFeGmAGADEls5xYzgH1NPR6TAODVrAwZt2RI4slwkPjgmV34asYbristdvbRw0lZxwxgX1e5N5EA4JpEKZ0hK5yEiWqNcw8ZAParBKXLcVamjH2tdZVEETBRjdkxJFEgXGutMUMB9rXGJBYmShkahl2tMYmBhxhThiOLZT3EmDIM05ooi2kqRWCZ1kRZLJhKEZhUDVMpApO+nL5MtV6WqeabYg0hbKr9EkIxP4QFN8UefoVPzfj8PrYw9ppxoYPvCPXaOzX12UKWjW8L1ULZQ7bDApzFwdnDs4cEDhKXODjDk+GZ4BGXuFSN4FJNIZjyEk+vbyI9fj8qmbpvlt+k6+HZw29G4iHX7OEMB2cPe5jEQ+KZxEEFngIP4ChwwVJVW7dX9UuvqA+hV429ooeFi/Eh/Jdt6vs5onvVTq37vNjGt0X3HR0+QAghvM1TCK+/G90P1f3MavcNav+ile5DWK70w+88")
+size_override = Vector2(96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fvhjb"]
+atlas = SubResource("PortableCompressedTexture2D_jhrm7")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pfh7b"]
+atlas = SubResource("PortableCompressedTexture2D_jhrm7")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xhaqe"]
+atlas = SubResource("PortableCompressedTexture2D_jhrm7")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umr2e"]
+atlas = SubResource("PortableCompressedTexture2D_jhrm7")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_psxa4"]
+atlas = SubResource("PortableCompressedTexture2D_jhrm7")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbhbd"]
+atlas = SubResource("PortableCompressedTexture2D_jhrm7")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6qwi"]
+atlas = SubResource("PortableCompressedTexture2D_jhrm7")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08osg"]
+atlas = SubResource("PortableCompressedTexture2D_jhrm7")
+region = Rect2(0, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvhjb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pfh7b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xhaqe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_umr2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_psxa4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbhbd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6qwi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_08osg")
+}],
+"loop": 0,
+"name": &"activate",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fvhjb")
+}],
+"loop": 0,
+"name": &"off",
+"speed": 0.0
+}]

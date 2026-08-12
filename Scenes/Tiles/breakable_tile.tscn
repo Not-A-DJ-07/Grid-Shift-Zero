@@ -3,68 +3,75 @@
 [ext_resource type="Texture2D" uid="uid://ddjgiifubtx7" path="res://Assets/Tile Animations/GBM Breakable Anim.png" id="1_3poqv"]
 [ext_resource type="Script" uid="uid://8nig8spwvrou" path="res://Scripts/Tiles/breakable_tile.gd" id="1_6db44"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6db44"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcoa5"]
 atlas = ExtResource("1_3poqv")
-region = Rect2(0, 0, 16, 16)
+region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_sgmqx"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qmae"]
 atlas = ExtResource("1_3poqv")
-region = Rect2(16, 0, 16, 16)
+region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_2buc8"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_l1k6f"]
 atlas = ExtResource("1_3poqv")
-region = Rect2(32, 0, 16, 16)
+region = Rect2(64, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_6nvie"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqla7"]
 atlas = ExtResource("1_3poqv")
-region = Rect2(48, 0, 16, 16)
+region = Rect2(96, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rh15d"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3ing"]
 atlas = ExtResource("1_3poqv")
-region = Rect2(64, 0, 16, 16)
+region = Rect2(128, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l8jox"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_sevjc"]
 atlas = ExtResource("1_3poqv")
-region = Rect2(80, 0, 16, 16)
+region = Rect2(160, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hlxjc"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_qjh6b"]
 atlas = ExtResource("1_3poqv")
-region = Rect2(96, 0, 16, 16)
+region = Rect2(192, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_e7i0w"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_dxwqv"]
 atlas = ExtResource("1_3poqv")
-region = Rect2(112, 0, 16, 16)
+region = Rect2(224, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_npcv0"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_ohtrl"]
 atlas = ExtResource("1_3poqv")
-region = Rect2(0, 0, 16, 16)
+region = Rect2(256, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycwuw"]
+atlas = ExtResource("1_3poqv")
+region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6db44")
+"texture": SubResource("AtlasTexture_fcoa5")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_sgmqx")
+"texture": SubResource("AtlasTexture_3qmae")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2buc8")
+"texture": SubResource("AtlasTexture_l1k6f")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6nvie")
+"texture": SubResource("AtlasTexture_vqla7")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_rh15d")
+"texture": SubResource("AtlasTexture_c3ing")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_l8jox")
+"texture": SubResource("AtlasTexture_sevjc")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hlxjc")
+"texture": SubResource("AtlasTexture_qjh6b")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_e7i0w")
+"texture": SubResource("AtlasTexture_dxwqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ohtrl")
 }],
 "loop": 0,
 "name": &"break",
@@ -72,26 +79,25 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_npcv0")
+"texture": SubResource("AtlasTexture_ycwuw")
 }],
 "loop": 0,
 "name": &"default",
-"speed": 5.0
+"speed": 0.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
-size = Vector2(8, 8)
+size = Vector2(12, 12)
 
 [node name="BreakableTile" type="StaticBody2D" unique_id=379003323]
-scale = Vector2(2, 2)
 collision_layer = 6
 collision_mask = 6
 script = ExtResource("1_6db44")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1131769929]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-animation = &"break"
 autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1781871988]
+visible = false
 shape = SubResource("RectangleShape2D_yf5fn")

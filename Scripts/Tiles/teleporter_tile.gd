@@ -24,8 +24,6 @@ func _ready() -> void:
 	body_entered.connect(on_body_entered)
 	body_exited.connect(on_body_exited)
 	connected_teleporter.ready.connect(on_connected_teleporter_ready)
-	
-	
 
 
 func _input(_event: InputEvent) -> void:
@@ -53,7 +51,7 @@ func _input(_event: InputEvent) -> void:
 
 func on_body_entered(body: Node2D) -> void:
 	player = body
-	if SettingsContainer.tutorial_set == true:
+	if SettingsContainer.tutorial_set == true and can_pulse:
 		tutorial_label.visible = true
 		tutorial_label.set_tween(0.0, 1.0, 0.25)
 
@@ -68,7 +66,7 @@ func get_pulse_style() -> void:
 	if can_pulse:
 		match pulse_style:
 			Pulse.IN:
-				animated_sprite.play_backwards("pulse_out")
+				animated_sprite.play("pulse_in")
 			Pulse.OUT:
 				animated_sprite.play("pulse_out")
 

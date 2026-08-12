@@ -231,11 +231,11 @@ func _on_destroy() -> void:
 				temp2.disabled = true
 				count += 1.0
 	
-	
-	if count > 5:
-		camera.screen_shake(count / 2, 0.5)
-	elif count > 0:
-		camera.screen_shake(2.5, 0.5)
+	if camera:
+		if count > 5:
+			camera.screen_shake(count / 2, 0.5)
+		elif count > 0:
+			camera.screen_shake(2.5, 0.5)
 	count = 0
 	
 	var countdown: Timer = Timer.new()

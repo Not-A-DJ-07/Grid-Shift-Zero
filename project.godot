@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Grid Shift Zero"
-config/version="0.1.4"
+config/version="0.1.5"
 run/main_scene="uid://cl2qpmpidoyq1"
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=60
@@ -29,6 +29,7 @@ SignalBus="*uid://dpxqcxl4npix3"
 SettingsContainer="*uid://bo4x68cggcab2"
 SettingsSignalBus="*uid://nwmjwq5cbl80"
 SaveManager="*uid://ccy2ykhbcfll3"
+FilePaths="*uid://bk88biffi7oe3"
 
 [display]
 

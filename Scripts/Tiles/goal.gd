@@ -29,24 +29,23 @@ func _ready() -> void:
 func _input(_event: InputEvent) -> void:
 	# Signals level transition
 	if Input.is_action_just_pressed("interact") and has_overlapping_bodies() and can_interact:
-		print ("Finish")
 		can_interact = false
 		level_complete.emit()
 
 ## Activates the 
 ## [b]Goal[/b] [img width=32]res://Assets/Icons/Goal Tile Icon.png[/img] tile.
 func _on_trigger_complete() -> void:
-	animated_sprite.play("activated")
+	animated_sprite.play("activate")
 	can_interact = true
 
 
 func on_body_entered(_body: Node2D) -> void:
-	if SettingsContainer.tutorial_set == true:
+	if SettingsContainer.tutorial_set == true and can_interact:
 		tutorial_label.visible = true
 		tutorial_label.set_tween(0.0, 1.0, 0.25)
 
 
 func on_body_exited(_body: Node2D) -> void:
-	if SettingsContainer.tutorial_set == true:
+	if SettingsContainer.tutorial_set == true and can_interact:
 		await tutorial_label.set_tween(1.0, 0.0, 0.25)
 		tutorial_label.visible = false

@@ -8,13 +8,14 @@
 [ext_resource type="AudioStream" uid="uid://db8xrjq6s8dkv" path="res://Assets/Audio/SFX/swoosh.mp3" id="6_3smsa"]
 [ext_resource type="SpriteFrames" uid="uid://d5lbjwh81fli" path="res://Assets/Animations/Player/Player Destroy.tres" id="7_8erm5"]
 [ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="8_8erm5"]
+[ext_resource type="Texture2D" uid="uid://4efulgw2c7o0" path="res://Assets/Icons/Player Icon.png" id="9_f1ek2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cvnsp"]
-radius = 6.0
+radius = 5.5
 
 [node name="Player" type="CharacterBody2D" unique_id=989477948]
+z_index = 5
 texture_filter = 1
-scale = Vector2(2, 2)
 motion_mode = 1
 script = ExtResource("1_cvnsp")
 
@@ -63,16 +64,14 @@ bus = &"SFX"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1190800469]
 texture_filter = 1
-scale = Vector2(0.5, 0.5)
 sprite_frames = ExtResource("7_8erm5")
 autoplay = "default"
 
 [node name="TutorialLabel" type="Label" parent="AnimatedSprite2D" unique_id=1398625802]
-visible = false
 offset_left = -30.0
-offset_top = -20.0
+offset_top = -21.0
 offset_right = 90.0
-offset_bottom = -6.0
+offset_bottom = -7.0
 scale = Vector2(0.5, 0.5)
 theme_override_constants/line_spacing = 3
 theme_override_font_sizes/font_size = 16
@@ -82,92 +81,97 @@ vertical_alignment = 1
 script = ExtResource("8_8erm5")
 action_options = 1
 
+[node name="Shadow" type="Sprite2D" parent="AnimatedSprite2D" unique_id=1398885161]
+modulate = Color(0, 0, 0, 0.26666668)
+z_index = -1
+position = Vector2(-1, 1)
+texture = ExtResource("9_f1ek2")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1309357558]
+visible = false
 shape = SubResource("CircleShape2D_cvnsp")
 
 [node name="BaseRay" type="Node2D" parent="." unique_id=1385915022]
 
 [node name="Up" type="RayCast2D" parent="BaseRay" unique_id=1292091545]
-position = Vector2(0, -8)
-target_position = Vector2(0, -8)
+position = Vector2(0, -16)
+target_position = Vector2(0, -16)
 collision_mask = 7
 hit_from_inside = true
 
 [node name="Down" type="RayCast2D" parent="BaseRay" unique_id=834708584]
-position = Vector2(0, 8)
-target_position = Vector2(0, 8)
+position = Vector2(0, 16)
+target_position = Vector2(0, 16)
 collision_mask = 7
 hit_from_inside = true
 
 [node name="Left" type="RayCast2D" parent="BaseRay" unique_id=1124078508]
-position = Vector2(-8, 0)
-target_position = Vector2(-8, 0)
+position = Vector2(-16, 0)
+target_position = Vector2(-16, 0)
 collision_mask = 7
 hit_from_inside = true
 
 [node name="Right" type="RayCast2D" parent="BaseRay" unique_id=519802338]
-position = Vector2(8, 0)
-target_position = Vector2(8, 0)
+position = Vector2(16, 0)
+target_position = Vector2(16, 0)
 collision_mask = 7
 hit_from_inside = true
 
 [node name="DashRay" type="Node2D" parent="." unique_id=632962618]
 
 [node name="UpDash" type="RayCast2D" parent="DashRay" unique_id=709080623]
-position = Vector2(0, -25)
+position = Vector2(0, -49)
 enabled = false
-target_position = Vector2(0, -8)
+target_position = Vector2(0, -15)
 collision_mask = 3
 hit_from_inside = true
 
 [node name="DownDash" type="RayCast2D" parent="DashRay" unique_id=682663539]
-position = Vector2(0, 25)
+position = Vector2(0, 49)
 enabled = false
-target_position = Vector2(0, 8)
+target_position = Vector2(0, 15)
 collision_mask = 3
 hit_from_inside = true
 
 [node name="LeftDash" type="RayCast2D" parent="DashRay" unique_id=1308141872]
-position = Vector2(-25, 0)
+position = Vector2(-49, 0)
 enabled = false
-target_position = Vector2(-8, 0)
+target_position = Vector2(-15, 0)
 collision_mask = 3
 hit_from_inside = true
 
 [node name="RightDash" type="RayCast2D" parent="DashRay" unique_id=1332959258]
-position = Vector2(25, 0)
+position = Vector2(49, 0)
 enabled = false
-target_position = Vector2(8, 0)
+target_position = Vector2(15, 0)
 collision_mask = 3
 hit_from_inside = true
 
 [node name="DestroyRay" type="Node2D" parent="." unique_id=1164470210]
-rotation = 0.7853982
 
 [node name="UpLeft" type="RayCast2D" parent="DestroyRay" unique_id=783333222]
-position = Vector2(-8, 0)
-target_position = Vector2(-14.6, 0)
+position = Vector2(-12, -12)
+target_position = Vector2(-20, -20)
 collision_mask = 4
 hit_from_inside = true
 
 [node name="UpRight" type="RayCast2D" parent="DestroyRay" unique_id=1243828258]
-position = Vector2(0, -8)
-target_position = Vector2(0, -14.6)
+position = Vector2(12, -12)
+target_position = Vector2(20, -20)
 collision_mask = 4
 hit_from_inside = true
 
 [node name="DownLeft" type="RayCast2D" parent="DestroyRay" unique_id=540056859]
-position = Vector2(0, 8)
-target_position = Vector2(0, 14.6)
+position = Vector2(-12, 12)
+target_position = Vector2(-20, 20)
 collision_mask = 4
 hit_from_inside = true
 
 [node name="DownRight" type="RayCast2D" parent="DestroyRay" unique_id=37754110]
-position = Vector2(8, 0)
-target_position = Vector2(14.6, 0)
+position = Vector2(12, 12)
+target_position = Vector2(20, 20)
 collision_mask = 4
 hit_from_inside = true
 
 [connection signal="send_camera" from="." to="AbilityComponent" method="_on_player_send_camera"]
-[connection signal="move_HUD" from="AbilityComponent" to="." method="_on_ability_component_move_hud"]
 [connection signal="force_destroy_update" from="MovementComponent" to="AbilityComponent" method="_on_movement_component_force_destroy_update"]

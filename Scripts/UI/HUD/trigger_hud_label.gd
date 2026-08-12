@@ -13,10 +13,10 @@ func _ready() -> void:
 
 func set_trigger_count():
 	reset_text()
-	add_image(trigger_icon, 16, 16)
+	add_image(trigger_icon, 24, 24)
 	
 	append_text(" Triggers: ")
-	append_text("%s / %s" % [main.trig_num, main.trig_total])
+	append_text("%s/%s" % [main.trig_num, main.trig_total])
 
 
 func on_goal_enable():
@@ -25,7 +25,7 @@ func on_goal_enable():
 	reset_text()
 	add_theme_color_override("font_shadow_color", goal_color)
 	
-	add_image(goal_icon, 16, 16)
+	add_image(goal_icon, 24, 24)
 	append_text(" Get to a Goal!")
 	
 	await set_text_tween(0.0, 1.0, 0.5)

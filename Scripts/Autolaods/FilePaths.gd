@@ -1,0 +1,23 @@
+extends Node
+
+const ABILITY_TILE_ANIM_PATHS: Dictionary = {
+	"omni": "uid://knicmbreldjj",
+	"node_left": "uid://b5ttagusl8vk6",
+	"node_right": "uid://rqjbtjbak72r",
+	"node_up": "uid://deyk2bwhp0l1e",
+	"node_down": "uid://cxvonemqj2lie",
+	"axis_horz": "uid://f1miwyin71mc",
+	"axis_vert": "uid://da742juvady1k",
+	"destroy": "uid://cjec5h5h2mspk"
+}
+
+const TILE_ANIM_PATHS: Dictionary = {
+	"goal": "uid://b11gyh58qer4n",
+	"teleporter": "uid://db5b4ayyyklor",
+	"trigger": "uid://jgp3p3njshft"
+}
+
+const LEVEL_PATHS: Dictionary = {
+	"level_0": "uid://co5gv5338qkjj",
+	"level_1": "uid://dmubn3wng31eu"
+}
