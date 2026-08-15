@@ -3,12 +3,15 @@
 [ext_resource type="Script" uid="uid://rki3306iovmk" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Script" uid="uid://cvmwq6cpxm2jf" path="res://Scripts/Component Scripts/player_animation_component.gd" id="2_fkybt"]
 [ext_resource type="Script" uid="uid://d14m3f66165ub" path="res://Scripts/Component Scripts/movement_component.gd" id="3_6t5aa"]
+[ext_resource type="AudioStream" uid="uid://dtpq4jsq4cuq6" path="res://Assets/Audio/SFX/Double Beep.wav" id="3_pu2lt"]
 [ext_resource type="Script" uid="uid://d3roqu2k77oq0" path="res://Scripts/Component Scripts/ability_component.gd" id="3_vgqql"]
 [ext_resource type="AudioStream" uid="uid://del52cm22lgvh" path="res://Assets/Audio/SFX/impact.mp3" id="4_x3wgy"]
+[ext_resource type="AudioStream" uid="uid://bgbl4r1k7tskb" path="res://Assets/Audio/SFX/Charge Up.wav" id="5_pu2lt"]
 [ext_resource type="AudioStream" uid="uid://db8xrjq6s8dkv" path="res://Assets/Audio/SFX/swoosh.mp3" id="6_3smsa"]
-[ext_resource type="SpriteFrames" uid="uid://d5lbjwh81fli" path="res://Assets/Animations/Player/Player Destroy.tres" id="7_8erm5"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="7_tx1dd"]
 [ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="8_8erm5"]
 [ext_resource type="Texture2D" uid="uid://4efulgw2c7o0" path="res://Assets/Icons/Player Icon.png" id="9_f1ek2"]
+[ext_resource type="SpriteFrames" uid="uid://b8ysbty0drmgc" path="res://Assets/Animations/Player/Player Goal.tres" id="10_pu2lt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cvnsp"]
 radius = 5.5
@@ -23,6 +26,23 @@ script = ExtResource("1_cvnsp")
 script = ExtResource("2_fkybt")
 animated_sprite = NodePath("../AnimatedSprite2D")
 
+[node name="DestroyBeepSFX" type="AudioStreamPlayer" parent="AnimationComponent" unique_id=1922714858]
+stream = ExtResource("3_pu2lt")
+volume_db = -11.2
+pitch_scale = 1.5
+max_polyphony = 2
+bus = &"SFX"
+script = ExtResource("7_tx1dd")
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
+
+[node name="ActivateSFX" type="AudioStreamPlayer" parent="AnimationComponent" unique_id=1112053913]
+stream = ExtResource("5_pu2lt")
+volume_db = -8.0
+pitch_scale = 1.93
+bus = &"SFX"
+script = ExtResource("7_tx1dd")
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
+
 [node name="AbilityComponent" type="Node" parent="." unique_id=395982928 node_paths=PackedStringArray("player", "animation_component", "base_rays", "destroy_rays")]
 script = ExtResource("3_vgqql")
 player = NodePath("..")
@@ -34,7 +54,7 @@ destroy_rays = NodePath("../DestroyRay")
 stream = ExtResource("4_x3wgy")
 volume_db = -4.35
 pitch_scale = 0.57
-max_polyphony = 11
+max_polyphony = 10
 bus = &"SFX"
 
 [node name="MovementComponent" type="Node" parent="." unique_id=1803191300 node_paths=PackedStringArray("player", "anim_sprite", "base_up", "base_down", "base_left", "base_right", "dash_up", "dash_down", "dash_left", "dash_right")]
@@ -52,22 +72,30 @@ dash_right = NodePath("../DashRay/RightDash")
 
 [node name="MoveSFX" type="AudioStreamPlayer" parent="MovementComponent" unique_id=1988656524]
 stream = ExtResource("6_3smsa")
-volume_db = -15.135
-pitch_scale = 0.79
+volume_db = -32.0
+pitch_scale = 0.48
 bus = &"SFX"
+script = ExtResource("7_tx1dd")
+pitch_range_min = 0.48
+pitch_range_max = 0.65
 
-[node name="DashSFX" type="AudioStreamPlayer" parent="MovementComponent" unique_id=469526270]
+[node name="DashSFX" type="AudioStreamPlayer" parent="MovementComponent" unique_id=1968339259]
 stream = ExtResource("6_3smsa")
-volume_db = -12.625
-pitch_scale = 1.42
+volume_db = -14.668
+pitch_scale = 1.65
 bus = &"SFX"
+script = ExtResource("7_tx1dd")
+pitch_range_min = 1.5
+pitch_range_max = 1.7
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1190800469]
 texture_filter = 1
-sprite_frames = ExtResource("7_8erm5")
+sprite_frames = ExtResource("10_pu2lt")
 autoplay = "default"
 
 [node name="TutorialLabel" type="Label" parent="AnimatedSprite2D" unique_id=1398625802]
+visible = false
 offset_left = -30.0
 offset_top = -21.0
 offset_right = 90.0

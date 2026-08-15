@@ -1,20 +1,33 @@
 [gd_scene format=3 uid="uid://diqomrvrh1xqr"]
 
 [ext_resource type="Script" uid="uid://dpb3ayb4qhnd2" path="res://Scripts/Tiles/teleporter_tile.gd" id="1_2syda"]
+[ext_resource type="Shader" uid="uid://45frkjs26xb6" path="res://Assets/Shaders/parallax_palette_swap.tres" id="1_5vm4v"]
 [ext_resource type="SpriteFrames" uid="uid://db5b4ayyyklor" path="res://Assets/Animations/Tiles/Teleporter Tile.tres" id="2_pjs7m"]
+[ext_resource type="Texture2D" uid="uid://2e4b31jjqdwu" path="res://Assets/Palettes/Teleporter/Base Teleporter Palette.png" id="3_ijamo"]
 [ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="3_pjs7m"]
+[ext_resource type="AudioStream" uid="uid://c30mwotrtiq13" path="res://Assets/Audio/SFX/Snap.wav" id="4_f0bdw"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="5_gwr14"]
+[ext_resource type="AudioStream" uid="uid://c2ll2t0y2ehbh" path="res://Assets/Audio/SFX/power off.mp3" id="6_gwr14"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7sfil"]
+resource_local_to_scene = true
+shader = ExtResource("1_5vm4v")
+shader_parameter/original_palette = ExtResource("3_ijamo")
+shader_parameter/new_palette = ExtResource("3_ijamo")
+shader_parameter/colors_count = 8
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(12, 12)
 
 [node name="TeleporterTile" type="Area2D" unique_id=2012586418]
+material = SubResource("ShaderMaterial_7sfil")
 script = ExtResource("1_2syda")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=960797287]
 texture_filter = 1
 use_parent_material = true
 sprite_frames = ExtResource("2_pjs7m")
-animation = &"tile_off"
+animation = &"tile_on"
 autoplay = "tile_on"
 metadata/_aseprite_wizard_interface_config_ = {
 "animation_section": false,
@@ -39,9 +52,11 @@ metadata/_aseprite_wizard_config_ = {
 metadata/_aseprite_wizard_source_file_hash_ = "d7761cf8010e03248e2c89832a94c991"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=423108769]
+visible = false
 shape = SubResource("RectangleShape2D_yf5fn")
 
 [node name="TutorialLabel" type="Label" parent="." unique_id=1137699802]
+visible = false
 offset_left = -29.0
 offset_top = -24.0
 offset_right = 87.0
@@ -56,3 +71,20 @@ text = "Press [action]"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3_pjs7m")
+
+[node name="TeleportSFX" type="AudioStreamPlayer" parent="." unique_id=958826716]
+stream = ExtResource("4_f0bdw")
+volume_db = -6.0
+pitch_scale = 1.35
+bus = &"SFX"
+script = ExtResource("5_gwr14")
+pitch_range_min = 1.1
+pitch_range_max = 1.3
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
+
+[node name="InteractSFX" type="AudioStreamPlayer" parent="." unique_id=1515572703]
+stream = ExtResource("6_gwr14")
+volume_db = -22.0
+pitch_scale = 2.72
+script = ExtResource("5_gwr14")
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"

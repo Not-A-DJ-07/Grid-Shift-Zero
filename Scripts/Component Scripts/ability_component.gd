@@ -10,7 +10,11 @@ extends Node
 @export var destroy_rays: Node2D
 
 @onready var tutorial_label: Label = $"../AnimatedSprite2D/TutorialLabel"
+
+# Sound Effects
 @onready var destroy_sfx: AudioStreamPlayer = $DestroySFX
+
+
 var camera: Camera2D = null
 static var destroy_active: bool = false
 static var ability_active: bool = false

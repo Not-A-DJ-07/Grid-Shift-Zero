@@ -21,8 +21,9 @@ extends Node
 @export var dash_right: RayCast2D
 #endregion
 
+# Sound Effects
 @onready var move_sfx: AudioStreamPlayer = $MoveSFX
-@onready var dash_sfx: AudioStreamPlayer = $DashSFX
+@onready var dash_sfx: SFXControl = $DashSFX
 
 ## The size of a movement tile for the 
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img].
@@ -113,8 +114,10 @@ func _try_move(direction: Variant):
 	
 	## SFX
 	if tile_move == 2:
+		dash_sfx.random_pitch()
 		dash_sfx.play()
 	if tile_move == 1:
+		move_sfx.random_pitch()
 		move_sfx.play()
 	
 	_move(direction * tile_move)

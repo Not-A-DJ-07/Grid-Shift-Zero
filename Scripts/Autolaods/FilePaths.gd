@@ -21,3 +21,7 @@ const LEVEL_PATHS: Dictionary = {
 	"level_0": "uid://co5gv5338qkjj",
 	"level_1": "uid://dmubn3wng31eu"
 }
+
+const SFX_PATHS: Dictionary = {
+	
+}

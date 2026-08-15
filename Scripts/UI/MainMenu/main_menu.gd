@@ -12,6 +12,8 @@ extends Control
 @onready var quit_button: Button = $MarginContainer/HBoxContainer/VBoxContainer/ButtonControl/ButtonContainer/QuitButton
 @onready var main_menu_music: AudioStreamPlayer = $MainMenuMusic
 
+@onready var start_sfx: SFXControl = $StartSFX
+
 
 var buttons: Array
 var volume
@@ -35,6 +37,7 @@ func _ready() -> void:
 
 
 func _on_play_button_pressed() -> void:
+	start_sfx.play()
 	play.emit(-80.0)
 	var temp = get_parent().get_parent()
 	animation_player.play("start")

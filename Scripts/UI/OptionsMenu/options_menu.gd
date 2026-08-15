@@ -2,10 +2,12 @@ extends Control
 @onready var main_menu: Control = $"../MainMenu"
 @onready var pause_menu: Control = $"../PauseMenu"
 
+@onready var menu_open_sfx: SFXControl = $MenuOpenSFX
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	visibility_changed.connect(on_visibility_changed)
 
 
 func _input(_event: InputEvent) -> void:
@@ -14,6 +16,7 @@ func _input(_event: InputEvent) -> void:
 
 
 func _on_back_button_pressed() -> void:
+	#menu_open_sfx.play()
 	SettingsSignalBus.emit_set_settings_dictionary(SettingsContainer.create_storage_dictionary())
 	
 	if GameData.menu_name == "MainMenu":
@@ -25,3 +28,7 @@ func _on_back_button_pressed() -> void:
 		GameData.can_pause = true
 		visible = false
 	
+
+func on_visibility_changed() -> void:
+	if visible:
+		menu_open_sfx.play()

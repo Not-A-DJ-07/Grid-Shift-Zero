@@ -3,6 +3,8 @@ extends Control
 @onready var main_menu: Control = $"../MainMenu"
 @onready var options_menu: Control = $"../OptionsMenu"
 @onready var v_box_container: VBoxContainer = $VBoxContainer
+@onready var menu_open_sfx: SFXControl = $MenuOpenSFX
+@onready var button_sfx: SFXControl = $ButtonSFX
 
 var buttons: Array
 
@@ -24,6 +26,7 @@ func _input(event: InputEvent) -> void:
 			get_tree().paused = false
 			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 		else:
+			menu_open_sfx.play()
 			visible = true
 			get_tree().paused = true
 	
@@ -47,6 +50,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_resume_button_pressed() -> void:
+	button_sfx.random_pitch()
+	button_sfx.play()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	resume.emit(-12.0)
 	visible = false
@@ -54,6 +59,8 @@ func _on_resume_button_pressed() -> void:
 	
 
 func _on_retry_button_pressed() -> void:
+	button_sfx.random_pitch()
+	button_sfx.play()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	var temp = get_parent().get_parent()
 	visible = false
@@ -99,6 +106,8 @@ func _on_main_menu_button_pressed() -> void:
 
 
 func _on_quit_button_pressed() -> void:
+	button_sfx.random_pitch()
+	button_sfx.play()
 	get_tree().quit()
 
 
@@ -106,4 +115,5 @@ func _on_quit_button_pressed() -> void:
 
 func on_visibility_changed() -> void:
 	if visible:
+		menu_open_sfx.play()
 		$VBoxContainer/ResumeButton.grab_focus()

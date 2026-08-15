@@ -1,5 +1,7 @@
 extends RichTextLabel
 
+@onready var indicate_goal_sfx: SFXControl = $IndicateGoalSFX
+
 var main: Node2D
 var trigger_icon = preload("res://Assets/Icons/Trigger Tile Icon.png")
 var goal_icon = preload("res://Assets/Icons/Goal Tile Icon.png")
@@ -22,12 +24,12 @@ func set_trigger_count():
 func on_goal_enable():
 	await set_text_tween(1.0, 1.0, 0.25)
 	await set_text_tween(1.0, 0.0, 0.5)
+	indicate_goal_sfx.play()
 	reset_text()
 	add_theme_color_override("font_shadow_color", goal_color)
 	
 	add_image(goal_icon, 24, 24)
 	append_text(" Get to a Goal!")
-	
 	await set_text_tween(0.0, 1.0, 0.5)
 
 

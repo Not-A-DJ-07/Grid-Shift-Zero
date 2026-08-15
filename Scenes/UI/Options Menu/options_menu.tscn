@@ -9,7 +9,11 @@
 [ext_resource type="PackedScene" uid="uid://cxyxu7e3m4gia" path="res://Scenes/UI/Options Menu/hotkey_rebind_button.tscn" id="3_x3x5h"]
 [ext_resource type="Theme" uid="uid://b3l5fy81c0ldt" path="res://Assets/UI/ui_theme.tres" id="4_3tdd8"]
 [ext_resource type="PackedScene" uid="uid://c5g023r41fo5w" path="res://Scenes/UI/Options Menu/resolution_mode_button.tscn" id="4_rsasd"]
+[ext_resource type="Script" uid="uid://bom2sq28387sj" path="res://Scripts/UI/OptionsMenu/options_tab_container.gd" id="4_y6gu6"]
 [ext_resource type="PackedScene" uid="uid://s5uupc21vh27" path="res://Scenes/UI/Options Menu/audio_slider_settings.tscn" id="5_hhowl"]
+[ext_resource type="AudioStream" uid="uid://dlaxpjxf3ihd7" path="res://Assets/Audio/SFX/Menu Open.wav" id="11_atghy"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="12_x3cin"]
+[ext_resource type="AudioStream" uid="uid://b7uhkyoemaj01" path="res://Assets/Audio/SFX/Button.wav" id="14_y6gu6"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nkbuv"]
 
@@ -66,6 +70,7 @@ tab_1/title = "VIDEO"
 tab_2/title = "AUDIO"
 tab_3/title = "CONTROLS"
 tab_4/title = "CREDITS"
+script = ExtResource("4_y6gu6")
 
 [node name="Gameplay" type="Control" parent="SettingsTabContainer/TabContainer" unique_id=410769013]
 layout_mode = 2
@@ -289,5 +294,17 @@ theme_override_font_sizes/font_size = 24
 text = "SAVE & QUIT"
 flat = true
 script = ExtResource("3_s2riy")
+
+[node name="MenuOpenSFX" type="AudioStreamPlayer" parent="." unique_id=1482862411]
+stream = ExtResource("11_atghy")
+pitch_scale = 1.05
+script = ExtResource("12_x3cin")
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
+
+[node name="TabSFX" type="AudioStreamPlayer" parent="." unique_id=630824457]
+stream = ExtResource("14_y6gu6")
+volume_db = -19.2
+script = ExtResource("12_x3cin")
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
 
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

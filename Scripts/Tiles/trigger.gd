@@ -11,6 +11,7 @@ extends Area2D
 ## [b]Trigger [/b] [img width=32]res://Assets/Icons/Trigger Tile Icon.png[/img].
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var tutorial_label: Label = $TutorialLabel
+@onready var audio_stream_player: AudioStreamPlayer = $DeactivateSFX
 
 @export var tiles: Array[Node2D]
 
@@ -25,16 +26,13 @@ func _ready() -> void:
 	body_entered.connect(on_body_entered)
 	body_exited.connect(on_body_exited)
 	for tile in tiles:
-		if tile is DashTile or tile is DestroyTile:
+		if tile is DashTile or DestroyTile or TeleporterTile or TriggerTile:
 			tile.collision_shape.disabled = true
 			tile.animated_sprite.play("tile_off")
-		if tile is TeleporterTile:
-			tile.collision_shape.disabled = true
-			tile.animated_sprite.play("tile_off")
-			tile.can_pulse = false
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact") and has_overlapping_bodies():
+		audio_stream_player.play()
 		pressed.emit()
 		animated_sprite.play("deactivate")
 		# Disables interactability
@@ -47,6 +45,10 @@ func _input(_event: InputEvent) -> void:
 			
 			if tile is TeleporterTile:
 				tile.on_trigger_activate()
+			
+			if tile is TriggerTile:
+				tile.animated_sprite.play_backwards("deactivate")
+				tile.collision_shape.disabled = false
 
 func on_body_entered(_body: Node2D) -> void:
 	if SettingsContainer.tutorial_set == true:

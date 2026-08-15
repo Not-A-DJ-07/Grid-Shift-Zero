@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://v1lg2hcbuie2"
+path="res://.godot/imported/DeloSound - Space Ambient Cinematic.mp3-7f608e51be2bb6dc02561b977e0211a0.mp3str"
+
+[deps]
+
+source_file="res://Assets/Audio/Music/DeloSound - Space Ambient Cinematic.mp3"
+dest_files=["res://.godot/imported/DeloSound - Space Ambient Cinematic.mp3-7f608e51be2bb6dc02561b977e0211a0.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

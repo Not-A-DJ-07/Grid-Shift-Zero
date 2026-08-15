@@ -7,12 +7,16 @@ extends Area2D
 ## [b]Goal[/b] [img width=32]res://Assets/Icons/Goal Tile Icon.png[/img].
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var tutorial_label: Label = $TutorialLabel
+@onready var level_complete_sfx: SFXControl = $LevelCompleteSFX
 
 ## Determines if the 
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] 
 ## can interact with  
 ## [b]Goal[/b] [img width=32]res://Assets/Icons/Goal Tile Icon.png[/img].
 var can_interact := false
+
+var player: Player
+
 ## Emitted when all
 ## [b]Triggers [/b] [img width=32]res://Assets/Icons/Trigger Tile Icon.png[/img]
 ## in the current level are deactivated and 
@@ -30,6 +34,11 @@ func _input(_event: InputEvent) -> void:
 	# Signals level transition
 	if Input.is_action_just_pressed("interact") and has_overlapping_bodies() and can_interact:
 		can_interact = false
+		level_complete_sfx.play()
+		
+		player.animation_component.on_goal() # not good practice but oh well :(
+		
+		await level_complete_sfx.finished
 		level_complete.emit()
 
 ## Activates the 
@@ -39,7 +48,10 @@ func _on_trigger_complete() -> void:
 	can_interact = true
 
 
-func on_body_entered(_body: Node2D) -> void:
+func on_body_entered(body: Node2D) -> void:
+	if body is Player:
+		player = body # not good practice but oh well :(
+	
 	if SettingsContainer.tutorial_set == true and can_interact:
 		tutorial_label.visible = true
 		tutorial_label.set_tween(0.0, 1.0, 0.25)

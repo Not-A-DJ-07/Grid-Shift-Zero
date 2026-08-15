@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://ratx2t1b3f50" path="res://Scripts/Tiles/destroy_tile.gd" id="1_mhu7r"]
 [ext_resource type="SpriteFrames" uid="uid://cjec5h5h2mspk" path="res://Assets/Animations/Tiles/Destroy Tile.tres" id="2_h2q5o"]
 [ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="3_h2q5o"]
+[ext_resource type="AudioStream" uid="uid://c2ll2t0y2ehbh" path="res://Assets/Audio/SFX/power off.mp3" id="4_nbmj8"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="5_4e36u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(12, 12)
@@ -39,6 +41,7 @@ metadata/_aseprite_wizard_source_file_hash_ = "c3b05608d1bb3b8eb8660ec4cac911e8"
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="TutorialLabel" type="Label" parent="." unique_id=960575017]
+visible = false
 offset_left = -29.0
 offset_top = -24.0
 offset_right = 87.0
@@ -54,3 +57,13 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3_h2q5o")
 tile_type = 1
+
+[node name="PowerDownSFX" type="AudioStreamPlayer" parent="." unique_id=1058507051]
+stream = ExtResource("4_nbmj8")
+volume_db = -16.0
+pitch_scale = 1.26
+bus = &"SFX"
+script = ExtResource("5_4e36u")
+pitch_range_min = 1.05
+pitch_range_max = 1.3
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"

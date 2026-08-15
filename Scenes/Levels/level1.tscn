@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://pcprfb6r4uem" path="res://Scripts/UI/HUD/label.gd" id="5_ilsv2"]
 [ext_resource type="PackedScene" uid="uid://dkpwmvfy0bx6n" path="res://Scenes/Tiles/dash_tile.tscn" id="6_4f2fw"]
 [ext_resource type="PackedScene" uid="uid://oeheg12nvq4b" path="res://Scenes/Tiles/trigger_tile.tscn" id="7_20uw2"]
-[ext_resource type="AudioStream" uid="uid://7wtix3pwlqka" path="res://Assets/Audio/Music/SRCW Temp/Sand Road (CrossWorlds Remix)_ Intro.wav" id="9_hkfpk"]
+[ext_resource type="AudioStream" uid="uid://uybgonduv4lm" path="res://Assets/Audio/Music/DeloSound - Space Ambient Cinematic 2.mp3" id="9_ir7pk"]
 [ext_resource type="Script" uid="uid://3e11ptk481wx" path="res://Scripts/audio_stream_player_level.gd" id="10_ir7pk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qxrlw"]
@@ -259,12 +259,11 @@ position = Vector2(48, 80)
 position = Vector2(176, -112)
 
 [node name="Player" parent="." unique_id=989477948 instance=ExtResource("3_hkfpk")]
-z_index = 5
 position = Vector2(-240, 48)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1746693164]
 process_mode = 3
-stream = ExtResource("9_hkfpk")
+stream = ExtResource("9_ir7pk")
 volume_db = -12.0
 autoplay = true
 script = ExtResource("10_ir7pk")

@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://oeheg12nvq4b"]
 
 [ext_resource type="Script" uid="uid://cm17svkhj5qn3" path="res://Scripts/Tiles/trigger.gd" id="1_4kuf5"]
+[ext_resource type="AudioStream" uid="uid://cvn7p5hyiwf50" path="res://Assets/Audio/SFX/Electronic Whoosh.wav" id="3_binu7"]
 [ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="3_krenk"]
 
 [sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_u6qnh"]
@@ -72,18 +73,18 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_crwhl")
-}],
-"loop": 0,
-"name": &"off",
-"speed": 0.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_krenk")
 }],
 "loop": 0,
 "name": &"on",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crwhl")
+}],
+"loop": 0,
+"name": &"tile_off",
 "speed": 0.0
 }]
 
@@ -96,7 +97,7 @@ script = ExtResource("1_4kuf5")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=699531796]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_f8qi8")
-animation = &"off"
+animation = &"tile_off"
 autoplay = "on"
 metadata/_aseprite_wizard_interface_config_ = {
 "animation_section": false,
@@ -123,6 +124,7 @@ metadata/_aseprite_wizard_source_file_hash_ = "74d0e1f5a38f2e10a11f07e35e241e88"
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="TutorialLabel" type="Label" parent="." unique_id=555109484]
+visible = false
 offset_left = -29.0
 offset_top = -24.0
 offset_right = 87.0
@@ -137,3 +139,9 @@ text = "Press [action]"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3_krenk")
+
+[node name="DeactivateSFX" type="AudioStreamPlayer" parent="." unique_id=1046864622]
+stream = ExtResource("3_binu7")
+volume_db = -15.0
+pitch_scale = 0.84
+bus = &"SFX"

@@ -13,6 +13,7 @@ extends Area2D
 ## The [CollisionShape2D] for [b]Dash Tiles[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img].
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var tutorial_label: Label = $TutorialLabel
+@onready var power_down_sfx: SFXControl = $PowerDownSFX
 
 #region - Animation Preloads
 
@@ -117,6 +118,8 @@ func _ready() -> void:
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact") and has_overlapping_bodies() and Ability.ability_count < 5 and !collision_shape.disabled:
+		power_down_sfx.random_pitch()
+		power_down_sfx.play()
 		
 		get_dash.emit(dash_index, animated_sprite, collision_shape)
 		collision_shape.disabled = true

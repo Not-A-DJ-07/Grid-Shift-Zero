@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cbtimgp3407ly" path="res://Scripts/UI/PauseMenu/pause_menu.gd" id="1_rrvs5"]
 [ext_resource type="Texture2D" uid="uid://ckxh8ktvke2jf" path="res://Assets/UI/Element Border.png" id="2_oykix"]
+[ext_resource type="AudioStream" uid="uid://dlaxpjxf3ihd7" path="res://Assets/Audio/SFX/Menu Open.wav" id="5_702e2"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="6_23me3"]
 [ext_resource type="Theme" uid="uid://b3l5fy81c0ldt" path="res://Assets/UI/ui_theme.tres" id="6_qyryt"]
 [ext_resource type="Script" uid="uid://bb8tappub2xm5" path="res://Scripts/UI/ui_button.gd" id="7_23me3"]
+[ext_resource type="AudioStream" uid="uid://b7uhkyoemaj01" path="res://Assets/Audio/SFX/Button.wav" id="7_qyryt"]
 
 [node name="PauseMenu" type="Control" unique_id=2046125329]
 process_mode = 3
@@ -134,6 +137,19 @@ theme_override_font_sizes/font_size = 32
 text = "SAVE & QUIT"
 flat = true
 script = ExtResource("7_23me3")
+
+[node name="MenuOpenSFX" type="AudioStreamPlayer" parent="." unique_id=141263475]
+stream = ExtResource("5_702e2")
+pitch_scale = 0.87
+script = ExtResource("6_23me3")
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
+
+[node name="ButtonSFX" type="AudioStreamPlayer" parent="." unique_id=1646424831]
+stream = ExtResource("7_qyryt")
+script = ExtResource("6_23me3")
+pitch_range_min = 1.1
+pitch_range_max = 1.25
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
 
 [connection signal="pressed" from="VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]

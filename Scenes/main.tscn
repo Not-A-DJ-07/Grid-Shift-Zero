@@ -5,9 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://54vpanoxt2qd" path="res://Scenes/UI/ability_hud.tscn" id="3_8gbba"]
 [ext_resource type="Theme" uid="uid://b3l5fy81c0ldt" path="res://Assets/UI/ui_theme.tres" id="3_344ge"]
 [ext_resource type="PackedScene" uid="uid://lra5n11in1bp" path="res://Scenes/UI/Options Menu/options_menu.tscn" id="5_6bp64"]
+[ext_resource type="AudioStream" uid="uid://drqua0e8xcv0l" path="res://Assets/Audio/SFX/Indicate Goal.mp3" id="5_hptm8"]
 [ext_resource type="PackedScene" uid="uid://uu4o8lnjnqv7" path="res://Scenes/UI/main_menu.tscn" id="6_6bp64"]
 [ext_resource type="PackedScene" uid="uid://djj1dm8dey835" path="res://Scenes/UI/pause_menu.tscn" id="6_21xkr"]
-[ext_resource type="AudioStream" uid="uid://cvmeptsac4f3e" path="res://Assets/Audio/Music/SRCW Temp/Rainbow Garden_ Intro.wav" id="8_344ge"]
+[ext_resource type="AudioStream" uid="uid://v1lg2hcbuie2" path="res://Assets/Audio/Music/DeloSound - Space Ambient Cinematic.mp3" id="6_344ge"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="6_d1ilt"]
 
 [node name="Main" type="Node2D" unique_id=1239379319]
 texture_filter = 1
@@ -37,6 +39,12 @@ horizontal_alignment = 2
 vertical_alignment = 1
 script = ExtResource("3_6bp64")
 
+[node name="IndicateGoalSFX" type="AudioStreamPlayer" parent="HUD/TriggerHUDLabel" unique_id=166249126]
+stream = ExtResource("5_hptm8")
+bus = &"SFX"
+script = ExtResource("6_d1ilt")
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
+
 [node name="Fade" type="ColorRect" parent="HUD" unique_id=1414381486]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 8
@@ -60,7 +68,7 @@ metadata/_edit_use_anchors_ = true
 [node name="MainMenu" parent="Menus" unique_id=480635041 instance=ExtResource("6_6bp64")]
 
 [node name="MainMenuMusic" type="AudioStreamPlayer" parent="Menus/MainMenu" unique_id=1469436403]
-stream = ExtResource("8_344ge")
+stream = ExtResource("6_344ge")
 volume_db = -12.0
 bus = &"Music"
 

@@ -8,6 +8,7 @@ extends Area2D
 ## The [CollisionShape2D] for [b]Dash Tiles[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img].
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var tutorial_label: Label = $TutorialLabel
+@onready var power_down_sfx: SFXControl = $PowerDownSFX
 
 signal get_destroy(ability_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D)
 
@@ -22,6 +23,9 @@ func _input(_event: InputEvent) -> void:
 		
 		get_destroy.emit(7, animated_sprite, collision_shape)
 		collision_shape.disabled = true
+		
+		power_down_sfx.random_pitch()
+		power_down_sfx.play()
 		
 		animated_sprite.play("tile_disable")
 		await animated_sprite.animation_finished
