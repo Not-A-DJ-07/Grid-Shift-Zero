@@ -253,6 +253,57 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="ScrollContainer" type="ScrollContainer" parent="SettingsTabContainer/TabContainer/Credits/MarginContainer" unique_id=1394784861]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsTabContainer/TabContainer/Credits/MarginContainer/ScrollContainer" unique_id=981039784]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="Label" type="Label" parent="SettingsTabContainer/TabContainer/Credits/MarginContainer/ScrollContainer/VBoxContainer" unique_id=378938443]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Scripting: Me
+Level Designer: Me
+Visuals: Me
+
+Special Thanks:
+DapperAlpac for design feedback
+YukiPixels for BoldPixel font on itch.io
+Pixabay Creators for Music and Sound Effects
+
+And a massive thanks to YOU (yes you reading this) for playing!
+
+
+"
+horizontal_alignment = 1
+
+[node name="Title1" type="Label" parent="SettingsTabContainer/TabContainer/Credits/MarginContainer/ScrollContainer/VBoxContainer" unique_id=2085740803]
+layout_mode = 2
+theme_override_constants/line_spacing = -4
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_outline_size = 1
+theme_override_font_sizes/font_size = 48
+text = "GRID SHIFT"
+horizontal_alignment = 1
+
+[node name="Title2" type="Label" parent="SettingsTabContainer/TabContainer/Credits/MarginContainer/ScrollContainer/VBoxContainer" unique_id=832674947]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_outline_size = 3
+theme_override_font_sizes/font_size = 48
+text = "ZERO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="TitleBKG" type="NinePatchRect" parent="." unique_id=1986109585]
 layout_mode = 0
 offset_left = 216.0
@@ -298,12 +349,14 @@ script = ExtResource("3_s2riy")
 [node name="MenuOpenSFX" type="AudioStreamPlayer" parent="." unique_id=1482862411]
 stream = ExtResource("11_atghy")
 pitch_scale = 1.05
+bus = &"SFX"
 script = ExtResource("12_x3cin")
 metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
 
 [node name="TabSFX" type="AudioStreamPlayer" parent="." unique_id=630824457]
 stream = ExtResource("14_y6gu6")
-volume_db = -19.2
+volume_db = -14.5
+bus = &"SFX"
 script = ExtResource("12_x3cin")
 metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
 

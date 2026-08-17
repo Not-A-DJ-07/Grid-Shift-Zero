@@ -86,5 +86,6 @@ metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
 stream = ExtResource("6_gwr14")
 volume_db = -22.0
 pitch_scale = 2.72
+bus = &"SFX"
 script = ExtResource("5_gwr14")
 metadata/_custom_type_script = "uid://dhu4mdqo2mj88"

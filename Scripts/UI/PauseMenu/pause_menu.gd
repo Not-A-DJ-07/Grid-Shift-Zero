@@ -50,8 +50,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_resume_button_pressed() -> void:
-	button_sfx.random_pitch()
-	button_sfx.play()
+	button_sound()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	resume.emit(-12.0)
 	visible = false
@@ -59,8 +58,7 @@ func _on_resume_button_pressed() -> void:
 	
 
 func _on_retry_button_pressed() -> void:
-	button_sfx.random_pitch()
-	button_sfx.play()
+	button_sound()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	var temp = get_parent().get_parent()
 	visible = false
@@ -81,6 +79,7 @@ func _on_options_button_pressed() -> void:
 
 
 func _on_main_menu_button_pressed() -> void:
+	button_sound()
 	scene_change.emit(-80.0)
 	
 	var main = get_parent().get_parent()
@@ -90,7 +89,9 @@ func _on_main_menu_button_pressed() -> void:
 	var level = main.get_node_or_null("LevelRoot")
 	var hud = main.get_node("HUD").get_node("Ability HUD")
 	var hud_text = $"../../HUD/TriggerHUDLabel"
+	var module_icons = $"../../HUD/ModuleHUDLabel"
 	
+	module_icons.visible = false
 	hud_text.visible = false
 	hud.visible = false
 	if start and level:
@@ -111,6 +112,9 @@ func _on_quit_button_pressed() -> void:
 	get_tree().quit()
 
 
+func button_sound() -> void:
+	button_sfx.random_pitch()
+	button_sfx.play()
 
 
 func on_visibility_changed() -> void:

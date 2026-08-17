@@ -74,6 +74,7 @@ dash_right = NodePath("../DashRay/RightDash")
 stream = ExtResource("6_3smsa")
 volume_db = -32.0
 pitch_scale = 0.48
+max_polyphony = 3
 bus = &"SFX"
 script = ExtResource("7_tx1dd")
 pitch_range_min = 0.48

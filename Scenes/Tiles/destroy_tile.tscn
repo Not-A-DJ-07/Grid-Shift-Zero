@@ -17,7 +17,7 @@ script = ExtResource("1_mhu7r")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1175012669]
 texture_filter = 1
 sprite_frames = ExtResource("2_h2q5o")
-animation = &"tile_off"
+animation = &"tile_on"
 autoplay = "tile_on"
 metadata/_aseprite_wizard_interface_config_ = {
 "pending_changes": {}

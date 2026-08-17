@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://djj1dm8dey835" path="res://Scenes/UI/pause_menu.tscn" id="6_21xkr"]
 [ext_resource type="AudioStream" uid="uid://v1lg2hcbuie2" path="res://Assets/Audio/Music/DeloSound - Space Ambient Cinematic.mp3" id="6_344ge"]
 [ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="6_d1ilt"]
+[ext_resource type="Script" uid="uid://jisx3i3k8g0v" path="res://Scripts/UI/HUD/module_hud_label.gd" id="7_d1ilt"]
+[ext_resource type="PackedScene" uid="uid://dyco3d15lnc2w" path="res://Scenes/UI/result_screen.tscn" id="12_6iyac"]
 
 [node name="Main" type="Node2D" unique_id=1239379319]
 texture_filter = 1
@@ -45,6 +47,19 @@ bus = &"SFX"
 script = ExtResource("6_d1ilt")
 metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
 
+[node name="ModuleHUDLabel" type="RichTextLabel" parent="HUD" unique_id=1637427992]
+visible = false
+offset_left = 376.0
+offset_top = 328.0
+offset_right = 640.0
+offset_bottom = 360.0
+pivot_offset = Vector2(8, 8)
+text = "Peekaboo!"
+fit_content = true
+horizontal_alignment = 2
+vertical_alignment = 1
+script = ExtResource("7_d1ilt")
+
 [node name="Fade" type="ColorRect" parent="HUD" unique_id=1414381486]
 modulate = Color(1, 1, 1, 0)
 anchors_preset = 8
@@ -70,10 +85,14 @@ metadata/_edit_use_anchors_ = true
 [node name="MainMenuMusic" type="AudioStreamPlayer" parent="Menus/MainMenu" unique_id=1469436403]
 stream = ExtResource("6_344ge")
 volume_db = -12.0
+autoplay = true
 bus = &"Music"
 
 [node name="OptionsMenu" parent="Menus" unique_id=1415493929 instance=ExtResource("5_6bp64")]
 visible = false
 
 [node name="PauseMenu" parent="Menus" unique_id=1472296288 instance=ExtResource("6_21xkr")]
+visible = false
+
+[node name="ResultScreen" parent="Menus" unique_id=159736585 instance=ExtResource("12_6iyac")]
 visible = false

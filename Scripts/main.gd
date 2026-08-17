@@ -12,11 +12,14 @@ extends Node2D
 ## The [b]Ability HUD[/b] [img width=93]res://Assets/Icons/Ability HUD Icon.png[/img].
 @onready var ability_hud: Node2D = $"HUD/Ability HUD"
 @onready var trigger_hud_label: RichTextLabel = $HUD/TriggerHUDLabel
+@onready var module_hud_label: RichTextLabel = $HUD/ModuleHUDLabel
+@onready var result_screen: Control = $Menus/ResultScreen
+
 
 ## Represents the current level number.
 var level: int = 0
 ## The maximum number of levels in the project.
-const MAX_LEVEL: int = 2
+const MAX_LEVEL: int = 1
 ## Holds the LevelRoot Node for the current scene.
 var current_level_root: Node = null
 ## Holds the current level's 
@@ -37,17 +40,14 @@ var trig_total: int = 0
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img].
 var trig_num: int = 0
 
+# Module Variables
+var module_total = 0
+var module_count = 0
+
+
 func _ready() -> void:
 	# Enable HUD + transitions
 	hud.visible = true
-	#fade.modulate.a = 1.0
-	#current_level_root = get_node("LevelRoot")
-	
-	# Connect Player and disable movement
-	#player = current_level_root.get_node_or_null("Player")
-	#player.movement.can_move = false
-	
-	#await _load_level(level, true)
 	
 
 # ----------------------
@@ -83,6 +83,7 @@ func _load_level(level_number: int, first_load: bool) -> void:
 		player.ability_component._reset_ability()
 		ability_hud.visible = true
 		trigger_hud_label.visible = true
+		module_hud_label.visible = true
 		await _fade(0.0)
 		
 		
@@ -93,6 +94,7 @@ func _load_level(level_number: int, first_load: bool) -> void:
 ## Finds necessary nodes and connects signals when called.
 func _setup_level(level_root: Node) -> void:
 	trigger_hud_label.reset_text()
+	module_hud_label.reset_text()
 	# Connect Player
 	player = level_root.get_node_or_null("Player")
 	if player:
@@ -123,16 +125,24 @@ func _setup_level(level_root: Node) -> void:
 		for breakable_tile in breakable_tiles.get_children():
 			pass
 	
-	
 	# Connect Trigger Tiles
 	var trigger_tiles = level_root.get_node_or_null("Trigger Tiles")
+	trig_total = 0
+	trig_num = 0
 	if trigger_tiles:
-		trig_total = 0
-		trig_num = 0
 		for trigger_tile in trigger_tiles.get_children():
 			trig_total += 1
 			trigger_tile.pressed.connect(_on_trigger_pressed)
 	trigger_hud_label.set_trigger_count()
+	
+	var modules = level_root.get_node_or_null("Modules")
+	module_total = 0
+	module_count = 0
+	if modules:
+		for module in modules.get_children():
+			module_total += 1
+			module.module_collected.connect(on_module_collected)
+	module_hud_label.collected_module()
 
 
 # ----------------------
@@ -145,6 +155,8 @@ func _setup_level(level_root: Node) -> void:
 func _on_level_complete() -> void:
 	level += 1
 	player.movement.can_move = false
+	GameData.can_pause = false
+	result_screen.visible = true
 	if level < MAX_LEVEL:
 		await _load_level(level, false)
 
@@ -171,6 +183,12 @@ func _on_trigger_pressed() -> void:
 			for goal in goal_tiles.get_children():
 				goal._on_trigger_complete()
 		trigger_hud_label.on_goal_enable()
+
+
+func on_module_collected() -> void:
+	module_count += 1
+	module_hud_label.collected_module()
+
 
 
 # ----------------------

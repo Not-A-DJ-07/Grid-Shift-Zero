@@ -14,7 +14,6 @@ extends Area2D
 ## can interact with  
 ## [b]Goal[/b] [img width=32]res://Assets/Icons/Goal Tile Icon.png[/img].
 var can_interact := false
-
 var player: Player
 
 ## Emitted when all

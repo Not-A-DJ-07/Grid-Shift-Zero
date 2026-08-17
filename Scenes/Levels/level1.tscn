@@ -266,6 +266,7 @@ process_mode = 3
 stream = ExtResource("9_ir7pk")
 volume_db = -12.0
 autoplay = true
+bus = &"Music"
 script = ExtResource("10_ir7pk")
 
 [connection signal="level_complete" from="Goal" to="Label" method="_on_goal_level_complete"]

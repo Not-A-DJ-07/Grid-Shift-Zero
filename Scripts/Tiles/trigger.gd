@@ -26,9 +26,11 @@ func _ready() -> void:
 	body_entered.connect(on_body_entered)
 	body_exited.connect(on_body_exited)
 	for tile in tiles:
-		if tile is DashTile or DestroyTile or TeleporterTile or TriggerTile:
+		if tile is DashTile or tile is DestroyTile or tile is TeleporterTile or tile is TriggerTile:
 			tile.collision_shape.disabled = true
 			tile.animated_sprite.play("tile_off")
+		if tile is CameraZone:
+			tile.monitoring = false
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact") and has_overlapping_bodies():
@@ -49,6 +51,9 @@ func _input(_event: InputEvent) -> void:
 			if tile is TriggerTile:
 				tile.animated_sprite.play_backwards("deactivate")
 				tile.collision_shape.disabled = false
+			
+			if tile is CameraZone:
+				tile.monitoring = true
 
 func on_body_entered(_body: Node2D) -> void:
 	if SettingsContainer.tutorial_set == true:

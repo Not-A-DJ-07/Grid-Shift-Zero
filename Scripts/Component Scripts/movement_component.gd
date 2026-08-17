@@ -32,12 +32,13 @@ var TILE_SIZE: Vector2 = Vector2(32, 32)
 var sprite_node_pos_tween: Tween
 ## Used to enable/disable 
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] movement.
-var can_move = false
+var can_move = true
 ## Determines the number of tiles the 
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] will move.[br][br]
 ## Increased to [code]2[/code] for a 
 ## [b]Dash[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img].
 var tile_move: int = 1
+var dash_distance: int = 2
 
 var input_stack: Array[String] = []
 
@@ -74,6 +75,7 @@ func get_input_direction():
 				return Vector2.RIGHT
 	return Vector2.ZERO
 
+# Old function (keeping in case of issues with AI-assisted code)
 #func get_input_direction():
 #	if Input.is_action_pressed("move_up"):
 #		return Vector2.UP
@@ -107,13 +109,13 @@ func _try_move(direction: Variant):
 	if dash_ray.enabled:
 		dash_ray.force_raycast_update()
 	if dash_ray.enabled and !dash_ray.is_colliding():
-		tile_move = 2
+		tile_move = dash_distance
 		#player.ability_component._reset_ability()
 	elif !base_ray.is_colliding():
 		tile_move = 1
 	
 	## SFX
-	if tile_move == 2:
+	if tile_move == dash_distance:
 		dash_sfx.random_pitch()
 		dash_sfx.play()
 	if tile_move == 1:
@@ -139,7 +141,7 @@ func _move(dir: Vector2):
 	sprite_node_pos_tween.tween_property(
 		anim_sprite, #player
 		"global_position",
-		player.global_position, 0.185 #player.global_position + (dir * TILE_SIZE)
+		player.global_position, 0.185
 	).set_trans(Tween.TRANS_SINE)
 	#await sprite_node_pos_tween.finished
 	#player.can_move = true

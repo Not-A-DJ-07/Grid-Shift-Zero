@@ -1,0 +1,102 @@
+extends Control
+
+
+@onready var button_sfx: SFXControl = $ButtonSFX
+@onready var module_hud_label: RichTextLabel = $VBoxContainer/ModuleHUDLabel
+@onready var v_box_container: VBoxContainer = $VBoxContainer
+
+var buttons: Array
+
+signal scene_change(volume: float)
+
+
+func _ready() -> void:
+	visibility_changed.connect(on_visibility_changed)
+	
+	for button in v_box_container.get_children():
+		if button is Button:
+			buttons.append(button)
+
+func _input(event: InputEvent) -> void:
+	if visible:
+		if event is InputEventMouseMotion and not event.relative.is_zero_approx():
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			#v_box_container.grab_focus()
+			
+			for button in buttons:
+				button.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_ENABLED
+				if button.has_focus():
+					v_box_container.grab_focus()
+			
+			
+		
+		if Input.is_action_just_pressed("ui_up") or Input.is_action_just_pressed("ui_down") \
+		or Input.is_action_just_pressed("ui_right") or Input.is_action_just_pressed("ui_left"):
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+			for button in buttons:
+				button.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+
+
+func on_retry_button_pressed() -> void:
+	button_sound()
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	var main = get_node("/root/Main")
+	visible = false
+	get_tree().paused = false
+	
+	scene_change.emit(-80.0)
+	await main._load_level(0, false) # Hardcoded, fix later PLEASE
+	
+
+
+func on_main_menu_button_pressed() -> void:
+	scene_change.emit(-80.0)
+	
+	var main = get_node("/root/Main")
+	
+	var start = main.get_node_or_null("Menus")
+	start = start.get_node_or_null("MainMenu")
+	var level = main.get_node_or_null("LevelRoot")
+	var hud = main.get_node("HUD").get_node("Ability HUD")
+	var hud_text = $"../../HUD/TriggerHUDLabel"
+	var module_icons = $"../../HUD/ModuleHUDLabel"
+	
+	module_icons.visible = false
+	hud_text.visible = false
+	hud.visible = false
+	if start and level:
+		visible = false
+		get_tree().paused = false
+		level.queue_free()
+		
+		# Change in the future to allow for save data (loading most recent level)
+		main.level = 0
+		
+		start.visible = true
+	GameData.can_pause = false
+
+
+func on_quit_button_pressed() -> void:
+	button_sound()
+	get_tree().quit()
+	
+
+func button_sound() -> void:
+	button_sfx.random_pitch()
+	button_sfx.play()
+
+
+func on_visibility_changed() -> void:
+	var main = get_node("/root/Main")
+	var hud = main.get_node("HUD").get_node("Ability HUD")
+	var hud_text = $"../../HUD/TriggerHUDLabel"
+	var module_icons = $"../../HUD/ModuleHUDLabel"
+	
+	module_icons.visible = false
+	hud_text.visible = false
+	hud.visible = false
+	
+	module_hud_label.collected_module()
+	module_hud_label.set_text_tween(0.0, 1.0, 1.0)
+	if visible:
+		$VBoxContainer/RetryButton.grab_focus()

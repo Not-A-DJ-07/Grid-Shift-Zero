@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bo8se2k1c8tcw" path="res://Scripts/UI/HUD/ability_hud.gd" id="1_gy1yh"]
 [ext_resource type="SpriteFrames" uid="uid://cgwc510rg6nal" path="res://Assets/Animations/HUD/Slot 5.tres" id="2_86xey"]
+[ext_resource type="Texture2D" uid="uid://chgreruaiaqoi" path="res://Assets/Icons/Ability HUD Icon.png" id="2_y30nv"]
 [ext_resource type="SpriteFrames" uid="uid://vyp4vtijijh2" path="res://Assets/Animations/HUD/Slot 4.tres" id="3_s25dq"]
 [ext_resource type="SpriteFrames" uid="uid://cxe08gkd4dvbn" path="res://Assets/Animations/HUD/Slot 3.tres" id="4_m2cro"]
 [ext_resource type="SpriteFrames" uid="uid://eax0gu4wob67" path="res://Assets/Animations/HUD/Slot 2.tres" id="5_ivylx"]
@@ -162,6 +163,11 @@ animations = [{
 
 [node name="Ability HUD" type="Node2D" unique_id=480161033]
 script = ExtResource("1_gy1yh")
+
+[node name="HUD Shadow" type="Sprite2D" parent="." unique_id=2009905284]
+modulate = Color(0, 0, 0, 0.6431373)
+position = Vector2(1, 1)
+texture = ExtResource("2_y30nv")
 
 [node name="Belt" type="AnimatedSprite2D" parent="." unique_id=1055967742]
 texture_filter = 1

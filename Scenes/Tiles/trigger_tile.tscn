@@ -97,7 +97,7 @@ script = ExtResource("1_4kuf5")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=699531796]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_f8qi8")
-animation = &"tile_off"
+animation = &"on"
 autoplay = "on"
 metadata/_aseprite_wizard_interface_config_ = {
 "animation_section": false,

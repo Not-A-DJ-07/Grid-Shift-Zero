@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://dyco3d15lnc2w"]
+
+[ext_resource type="Texture2D" uid="uid://ckxh8ktvke2jf" path="res://Assets/UI/Element Border.png" id="1_1oqlq"]
+[ext_resource type="Script" uid="uid://c3kdfer001ikc" path="res://Scripts/UI/result_screen.gd" id="1_7afx0"]
+[ext_resource type="Script" uid="uid://jisx3i3k8g0v" path="res://Scripts/UI/HUD/module_hud_label.gd" id="2_b7rxe"]
+[ext_resource type="Theme" uid="uid://b3l5fy81c0ldt" path="res://Assets/UI/ui_theme.tres" id="4_bl10s"]
+[ext_resource type="Script" uid="uid://bb8tappub2xm5" path="res://Scripts/UI/ui_button.gd" id="5_6hnuc"]
+[ext_resource type="AudioStream" uid="uid://b7uhkyoemaj01" path="res://Assets/Audio/SFX/Button.wav" id="6_6hnuc"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="7_alolv"]
+
+[node name="ResultScreen" type="Control" unique_id=159736585]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7afx0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=155904997]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7529412)
+
+[node name="TitleBKG" type="NinePatchRect" parent="." unique_id=1935121158]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 32.0
+offset_right = 423.0
+offset_bottom = 81.0
+texture = ExtResource("1_1oqlq")
+region_rect = Rect2(4, 4, 24, 24)
+patch_margin_left = 11
+patch_margin_top = 11
+patch_margin_right = 11
+patch_margin_bottom = 11
+
+[node name="Results" type="Label" parent="TitleBKG" unique_id=2050317872]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 2.0
+offset_bottom = 44.0
+grow_horizontal = 2
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 3
+theme_override_constants/shadow_outline_size = 1
+theme_override_font_sizes/font_size = 48
+text = "RESULTS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonBackground" type="NinePatchRect" parent="." unique_id=1702191788]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 112.0
+offset_right = 512.0
+offset_bottom = 320.0
+texture = ExtResource("1_1oqlq")
+region_rect = Rect2(4, 4, 24, 24)
+patch_margin_left = 11
+patch_margin_top = 11
+patch_margin_right = 11
+patch_margin_bottom = 11
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=441607738]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 128.0
+offset_right = 464.0
+offset_bottom = 304.0
+focus_mode = 2
+theme_override_constants/separation = -6
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=133807031]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Modules Collected:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ModuleHUDLabel" type="RichTextLabel" parent="VBoxContainer" unique_id=311305332]
+custom_minimum_size = Vector2(0, 64)
+custom_maximum_size = Vector2(-1, 64)
+layout_mode = 2
+text = "Peekaboo!"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_b7rxe")
+
+[node name="RetryButton" type="Button" parent="VBoxContainer" unique_id=177650093]
+custom_minimum_size = Vector2(208, 36)
+layout_mode = 2
+focus_neighbor_top = NodePath("../QuitButton")
+focus_neighbor_bottom = NodePath("../MainMenuButton")
+theme = ExtResource("4_bl10s")
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "RETRY"
+flat = true
+script = ExtResource("5_6hnuc")
+
+[node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=45527290]
+custom_minimum_size = Vector2(208, 36)
+layout_mode = 2
+focus_neighbor_top = NodePath("../RetryButton")
+focus_neighbor_bottom = NodePath("../QuitButton")
+theme = ExtResource("4_bl10s")
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "MAIN MENU"
+flat = true
+script = ExtResource("5_6hnuc")
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=395482122]
+custom_minimum_size = Vector2(208, 36)
+layout_mode = 2
+focus_neighbor_top = NodePath("../MainMenuButton")
+focus_neighbor_bottom = NodePath("../RetryButton")
+theme = ExtResource("4_bl10s")
+theme_override_colors/font_focus_color = Color(0.85490197, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.36862746, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.85490197, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.85490197, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "QUIT"
+flat = true
+script = ExtResource("5_6hnuc")
+
+[node name="ButtonSFX" type="AudioStreamPlayer" parent="." unique_id=1489193212]
+stream = ExtResource("6_6hnuc")
+bus = &"SFX"
+script = ExtResource("7_alolv")
+pitch_range_min = 1.1
+pitch_range_max = 1.25
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
+
+[connection signal="pressed" from="VBoxContainer/RetryButton" to="." method="on_retry_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MainMenuButton" to="." method="on_main_menu_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="on_quit_button_pressed"]

@@ -29,7 +29,7 @@ func on_goal_enable():
 	add_theme_color_override("font_shadow_color", goal_color)
 	
 	add_image(goal_icon, 24, 24)
-	append_text(" Get to a Goal!")
+	append_text(" Get to the Goal!")
 	await set_text_tween(0.0, 1.0, 0.5)
 
 

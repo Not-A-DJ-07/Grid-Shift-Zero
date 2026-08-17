@@ -23,7 +23,7 @@ enum Pulse {IN, OUT}
 var player: Player
 var can_interact: bool = true
 var alt_palette = preload("res://Assets/Palettes/Teleporter/Alt Teleporter Palette.png")
-@export var current_camera_zone: CameraZone
+
 
 # Experimenting with teleport beam
 var beam_color = Color("d4baf5")
@@ -42,6 +42,7 @@ func _ready() -> void:
 			mat.set_shader_parameter("new_palette", alt_palette)
 	
 	if teleport_target is TeleporterTile:
+		get_pulse_style()
 		teleport_target.teleporter_enabled.connect(on_teleporter_enabled)
 	
 	body_entered.connect(on_body_entered)
@@ -51,7 +52,6 @@ func _ready() -> void:
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact") and has_overlapping_bodies() and !collision_shape.disabled and can_interact:
-		spawn_beam()
 		teleport_player()
 
 
@@ -59,6 +59,7 @@ func teleport_player() -> void:
 	if teleport_target is TeleporterTile and teleport_target.collision_shape.disabled:
 		return
 	else:
+		spawn_beam()
 		can_interact = false
 		interact_sfx.play()
 		player.movement.can_move = false

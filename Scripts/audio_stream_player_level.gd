@@ -12,6 +12,7 @@ func _ready() -> void:
 	
 	
 	var pause_menu = get_parent().get_parent().get_node_or_null("Menus").get_node_or_null("PauseMenu")
+	
 	if pause_menu:
 		pause_menu.scene_change.connect(on_volume_change)
 		pause_menu.resume.connect(on_volume_change)

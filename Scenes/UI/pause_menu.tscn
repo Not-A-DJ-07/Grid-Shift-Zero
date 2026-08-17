@@ -134,18 +134,20 @@ theme_override_colors/font_hover_color = Color(0.85490197, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.85490197, 0, 0, 1)
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 32
-text = "SAVE & QUIT"
+text = "QUIT"
 flat = true
 script = ExtResource("7_23me3")
 
 [node name="MenuOpenSFX" type="AudioStreamPlayer" parent="." unique_id=141263475]
 stream = ExtResource("5_702e2")
 pitch_scale = 0.87
+bus = &"SFX"
 script = ExtResource("6_23me3")
 metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
 
 [node name="ButtonSFX" type="AudioStreamPlayer" parent="." unique_id=1646424831]
 stream = ExtResource("7_qyryt")
+bus = &"SFX"
 script = ExtResource("6_23me3")
 pitch_range_min = 1.1
 pitch_range_max = 1.25

@@ -42,7 +42,7 @@ func _on_play_button_pressed() -> void:
 	var temp = get_parent().get_parent()
 	animation_player.play("start")
 	create_tween().tween_property(main_menu_music, "volume_db", -80, 0.5)
-	#main_menu_music.stop()
+	
 	
 	#Add animations instead
 	await temp._load_level(temp.level, false)
