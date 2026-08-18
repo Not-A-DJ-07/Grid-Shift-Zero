@@ -703,9 +703,8 @@ position = Vector2(208, -208)
 dash_type = 1
 node_direction = 2
 
-[node name="2C - NodeL2" parent="Dash Tiles" unique_id=563749408 instance=ExtResource("7_pca0e")]
-position = Vector2(560, -208)
-dash_type = 1
+[node name="2C - Omni" parent="Dash Tiles" unique_id=563749408 instance=ExtResource("7_pca0e")]
+position = Vector2(400, -144)
 node_direction = 2
 
 [node name="2C - NodeD" parent="Dash Tiles" unique_id=1090850202 instance=ExtResource("7_pca0e")]
@@ -776,17 +775,18 @@ position = Vector2(-336, -368)
 tiles = [NodePath("../../Dash Tiles/2A - NodeR")]
 
 [node name="Trigger - 2C" parent="Trigger Tiles" unique_id=1550444082 node_paths=PackedStringArray("tiles") instance=ExtResource("7_lrtd2")]
-position = Vector2(528, -208)
-tiles = [NodePath("../../Dash Tiles/2A - NodeD"), NodePath("../../Dash Tiles/2C - NodeL2"), NodePath("../../Dash Tiles/2C - NodeL"), NodePath("../../Destroy Tiles/Destroy - 3A")]
+position = Vector2(432, -304)
+tiles = [NodePath("../../Dash Tiles/2C - Omni"), NodePath("../../Dash Tiles/2C - NodeL"), NodePath("../../Dash Tiles/2C - NodeD")]
 
 [node name="Trigger - 3B" parent="Trigger Tiles" unique_id=1974256518 instance=ExtResource("7_lrtd2")]
 position = Vector2(144, 112)
 
 [node name="Trigger - 3C" parent="Trigger Tiles" unique_id=953068911 node_paths=PackedStringArray("tiles") instance=ExtResource("7_lrtd2")]
 position = Vector2(-80, -16)
-tiles = [NodePath("../../Camera Zones/CZ Finish - Section 4A"), NodePath("../../Dash Tiles/4F - NodeL")]
+tiles = [NodePath("../../Camera Zones/CZ Finish - Section 4A"), NodePath("../../Dash Tiles/4F - NodeL"), NodePath("../../Destroy Tiles/Destroy - 3A")]
 
 [node name="Camera Zones" type="Node2D" parent="." unique_id=1553261350]
+visible = false
 
 [node name="CZ Start - Section 1A" type="Area2D" parent="Camera Zones" unique_id=152586052 node_paths=PackedStringArray("camera_2d")]
 position = Vector2(-592, -336)
@@ -910,10 +910,20 @@ position = Vector2(144, -80)
 [node name="Module3" parent="Modules" unique_id=1331865072 instance=ExtResource("19_k384x")]
 position = Vector2(464, -16)
 
-[node name="Label" type="Label" parent="." unique_id=1192891362]
+[node name="Surprise Text" type="Label" parent="." unique_id=1192891362]
 offset_left = 336.0
 offset_top = 16.0
 offset_right = 464.0
 offset_bottom = 32.0
 text = "SURPRISE!"
 horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=723368134]
+visible = false
+offset_left = 476.0
+offset_top = -282.0
+offset_right = 590.0
+offset_bottom = -234.0
+text = "You can hold more than 1 ability!"
+horizontal_alignment = 1
+autowrap_mode = 3
