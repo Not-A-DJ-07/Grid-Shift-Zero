@@ -668,7 +668,7 @@ script = ExtResource("12_k6i3c")
 position = Vector2(-592, -336)
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
-position_smoothing_speed = 10.0
+position_smoothing_speed = 6.0
 script = ExtResource("2_mxadp")
 
 [node name="Player" parent="." unique_id=989477948 instance=ExtResource("3_v84nj")]

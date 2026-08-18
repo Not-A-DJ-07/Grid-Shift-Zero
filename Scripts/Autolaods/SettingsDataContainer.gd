@@ -32,7 +32,7 @@ func create_storage_dictionary() -> Dictionary:
 func create_keybinds_dictionary() -> Dictionary:
 	# Consider altering here for having multiple keybinds
 	# Note if it doesn't work, typecast as a Dictionary
-	var keybinds_container_dict = {
+	var keybinds_container_dict: Dictionary = {
 		keybind_resource.MOVE_UP : keybind_resource.move_up_key,
 		keybind_resource.MOVE_UP_AUX : keybind_resource.move_up_aux_key,
 		keybind_resource.MOVE_DOWN : keybind_resource.move_down_key,
@@ -46,7 +46,6 @@ func create_keybinds_dictionary() -> Dictionary:
 		keybind_resource.ABILITY : keybind_resource.ability_key,
 		keybind_resource.ABILITY_AUX : keybind_resource.ability_aux_key
 	}
-	
 	return keybinds_container_dict
 
 

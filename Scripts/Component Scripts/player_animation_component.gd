@@ -3,7 +3,6 @@ extends Node
 
 @export var animated_sprite: AnimatedSprite2D
 
-@onready var destroy_beep_sfx: SFXControl = $DestroyBeepSFX
 @onready var activate_sfx: SFXControl = $ActivateSFX
 
 var default_activate_volume
@@ -66,7 +65,6 @@ func _dash():
 func _destroy():
 	# Animation Control
 	animated_sprite.play("activate")
-	destroy_beep_sfx.play()
 	await animated_sprite.animation_finished
 
 func on_goal() -> void:

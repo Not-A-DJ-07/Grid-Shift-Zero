@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="7_tx1dd"]
 [ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="8_8erm5"]
 [ext_resource type="Texture2D" uid="uid://4efulgw2c7o0" path="res://Assets/Icons/Player Icon.png" id="9_f1ek2"]
-[ext_resource type="SpriteFrames" uid="uid://b8ysbty0drmgc" path="res://Assets/Animations/Player/Player Goal.tres" id="10_pu2lt"]
+[ext_resource type="SpriteFrames" uid="uid://d5lbjwh81fli" path="res://Assets/Animations/Player/Player Destroy.tres" id="10_pu2lt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_cvnsp"]
 radius = 5.5
@@ -25,15 +25,6 @@ script = ExtResource("1_cvnsp")
 [node name="AnimationComponent" type="Node" parent="." unique_id=1393268986 node_paths=PackedStringArray("animated_sprite")]
 script = ExtResource("2_fkybt")
 animated_sprite = NodePath("../AnimatedSprite2D")
-
-[node name="DestroyBeepSFX" type="AudioStreamPlayer" parent="AnimationComponent" unique_id=1922714858]
-stream = ExtResource("3_pu2lt")
-volume_db = -11.2
-pitch_scale = 1.5
-max_polyphony = 2
-bus = &"SFX"
-script = ExtResource("7_tx1dd")
-metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
 
 [node name="ActivateSFX" type="AudioStreamPlayer" parent="AnimationComponent" unique_id=1112053913]
 stream = ExtResource("5_pu2lt")
@@ -56,6 +47,15 @@ volume_db = -4.35
 pitch_scale = 0.57
 max_polyphony = 10
 bus = &"SFX"
+
+[node name="DestroyBeepSFX" type="AudioStreamPlayer" parent="AbilityComponent" unique_id=1922714858]
+stream = ExtResource("3_pu2lt")
+volume_db = -11.2
+pitch_scale = 1.6
+max_polyphony = 2
+bus = &"SFX"
+script = ExtResource("7_tx1dd")
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
 
 [node name="MovementComponent" type="Node" parent="." unique_id=1803191300 node_paths=PackedStringArray("player", "anim_sprite", "base_up", "base_down", "base_left", "base_right", "dash_up", "dash_down", "dash_left", "dash_right")]
 script = ExtResource("3_6t5aa")

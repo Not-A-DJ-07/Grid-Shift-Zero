@@ -10,6 +10,7 @@ extends Node
 @export var destroy_rays: Node2D
 
 @onready var tutorial_label: Label = $"../AnimatedSprite2D/TutorialLabel"
+@onready var destroy_beep_sfx: SFXControl = $DestroyBeepSFX
 
 # Sound Effects
 @onready var destroy_sfx: AudioStreamPlayer = $DestroySFX
@@ -201,6 +202,11 @@ func _on_destroy() -> void:
 		
 		count += 1
 	
+	
+	if active > 0:
+		destroy_beep_sfx.play()
+	
+	
 	await animation_component._destroy()
 	if active > 5:
 		destroy_sfx.pitch_scale = 0.47
@@ -234,6 +240,8 @@ func _on_destroy() -> void:
 				temp1.play("break")
 				temp2.disabled = true
 				count += 1.0
+	
+	
 	
 	if camera:
 		if count > 5:
