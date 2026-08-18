@@ -22,11 +22,13 @@ visible = false
 
 [node name="Ability HUD" parent="HUD" unique_id=480161033 instance=ExtResource("3_8gbba")]
 visible = false
+modulate = Color(1, 1, 1, 0.8980392)
 position = Vector2(64, 27.000002)
 scale = Vector2(1.25, 1.25)
 
 [node name="TriggerHUDLabel" type="RichTextLabel" parent="HUD" unique_id=887779237]
 visible = false
+modulate = Color(1, 1, 1, 0.8980392)
 offset_left = 336.0
 offset_right = 636.0
 offset_bottom = 42.0
