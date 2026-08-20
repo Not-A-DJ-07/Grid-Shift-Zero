@@ -1,0 +1,82 @@
+[gd_scene format=4 uid="uid://dqiggrvwkidwt"]
+
+[ext_resource type="Shader" uid="uid://45frkjs26xb6" path="res://Assets/Shaders/parallax_palette_swap.tres" id="1_job45"]
+[ext_resource type="Texture2D" uid="uid://cggyrf8nahxjw" path="res://Assets/Palettes/Parallax/Stripe Parallax Grey.png" id="2_y5wxr"]
+[ext_resource type="Texture2D" uid="uid://co7s4y8lu3qed" path="res://Assets/Palettes/Parallax/Stripe Parallax Default.png" id="3_np8ms"]
+[ext_resource type="Texture2D" uid="uid://ci6h6xjurduat" path="res://Assets/UI/Stripe Parallax.png" id="4_jiyln"]
+[ext_resource type="Texture2D" uid="uid://wx4ixlctcksx" path="res://Assets/Palettes/Grid Border/Grid Border Grey.png" id="5_jiyln"]
+[ext_resource type="TileSet" uid="uid://c8c1jfa2r57km" path="res://Assets/TileSets/Grid TileSet.tres" id="5_y5wxr"]
+[ext_resource type="Texture2D" uid="uid://branb17vwnfi3" path="res://Assets/Palettes/Grid Border/Grid Border Purple.png" id="6_pwhrq"]
+[ext_resource type="AudioStream" uid="uid://uybgonduv4lm" path="res://Assets/Audio/Music/DeloSound - Space Ambient Cinematic 2.mp3" id="8_pwhrq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
+shader = ExtResource("1_job45")
+shader_parameter/original_palette = ExtResource("3_np8ms")
+shader_parameter/new_palette = ExtResource("2_y5wxr")
+shader_parameter/colors_count = 5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y5wxr"]
+shader = ExtResource("1_job45")
+shader_parameter/original_palette = ExtResource("6_pwhrq")
+shader_parameter/new_palette = ExtResource("5_jiyln")
+shader_parameter/colors_count = 6
+
+[node name="LevelRoot" type="Node2D" unique_id=1287932567]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=989223208]
+z_index = -10
+offset_left = -880.0
+offset_top = -592.0
+offset_right = 864.0
+offset_bottom = 848.0
+color = Color(0.04, 0.04, 0.04, 1)
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=104513067]
+modulate = Color(1, 1, 1, 0.88235295)
+repeat_size = Vector2(160, 160)
+autoscroll = Vector2(-5, 5)
+repeat_times = 10
+ignore_camera_scroll = true
+
+[node name="StripeParallax" type="Sprite2D" parent="Parallax2D" unique_id=1629240478]
+texture_filter = 1
+material = SubResource("ShaderMaterial_g4v7s")
+position = Vector2(0, 128)
+texture = ExtResource("4_jiyln")
+flip_h = true
+metadata/_aseprite_wizard_interface_config_ = {
+"layer_section": true,
+"output_section": false,
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"convert_fps_field": 60.0,
+"convert_ms_field": 16.0,
+"convert_to_fps": false,
+"embed_tex": true,
+"i_mode": 1,
+"keep_anim_length": false,
+"layers": ["Stripes Dark"],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"player": "",
+"scale": "1.0",
+"slice": "",
+"source": "C:/Users/jacks/Documents/Aseprite/GBM/Parallax Test.aseprite",
+"source_uid": -1
+}
+metadata/_aseprite_wizard_source_file_hash_ = "ecf7e36709a7c374560f3029e7c2ea78"
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1898964195]
+material = SubResource("ShaderMaterial_y5wxr")
+tile_map_data = PackedByteArray("AAD7//7/AQAKAAYAAAD8//7/AQAKAAYAAAD8////AQAKAAYAAAD7////AQAKAAYAAAD6////AQACAAEAAAD6//7/AQACAAEAAAD6//3/AQACAAEAAAD7//3/AQAKAAYAAAD8//3/AQAKAAYAAAD9//7/AQAKAAYAAAD9////AQAKAAYAAAD9//3/AQAKAAYAAAD+//7/AQAKAAYAAAD+////AQAKAAYAAAD+//3/AQAKAAYAAAD///7/AQAKAAYAAAD/////AQAKAAYAAAD///3/AQAKAAYAAAAAAP7/AQAKAAYAAAAAAP//AQAKAAYAAAAAAP3/AQAKAAYAAAABAP7/AQAKAAYAAAABAP//AQAKAAYAAAABAP3/AQAKAAYAAAACAP7/AQAKAAYAAAACAP//AQAKAAYAAAACAP3/AQAKAAYAAAADAP7/AQAKAAYAAAADAP//AQAKAAYAAAADAP3/AQAKAAYAAAAEAP7/AQAKAAYAAAAEAP//AQAKAAYAAAAEAP3/AQAKAAYAAAAEAAAAAQAKAAYAAAADAAAAAQAKAAYAAAACAAAAAQAKAAYAAAAFAP//AQAAAAEAAAAFAAAAAQAAAAEAAAAFAP7/AQAAAAEAAAAFAAEAAQAAAAEAAAAEAAEAAQAKAAYAAAADAAEAAQAKAAYAAAAFAAIAAQAAAAEAAAAEAAIAAQAKAAYAAAADAAIAAQAKAAYAAAAFAAMAAQAFAAEAAAAEAAMAAQABAAAAAAADAAMAAQABAAAAAAACAAMAAQABAAAAAAACAAIAAQAKAAYAAAACAAEAAQAKAAYAAAABAAMAAQABAAAAAAABAAIAAQAKAAYAAAABAAEAAQAKAAYAAAAAAAMAAQABAAAAAAAAAAIAAQAKAAYAAAAAAAEAAQAKAAYAAAD//wMAAQABAAAAAAD//wIAAQAKAAYAAAD//wEAAQAKAAYAAAD+/wIAAQAKAAYAAAD+/wEAAQAKAAYAAAD+/wAAAQAKAAYAAAD//wAAAQAKAAYAAAAAAAAAAQAKAAYAAAD9/wIAAQAKAAYAAAD9/wEAAQAKAAYAAAD9/wAAAQAKAAYAAAD8/wEAAQAKAAYAAAD8/wAAAQAKAAYAAAD7/wAAAQAKAAYAAAD6/wAAAQACAAEAAAD7/wEAAQAKAAYAAAD6/wEAAQACAAEAAAD8/wIAAQAKAAYAAAD7/wIAAQAKAAYAAAD6/wIAAQACAAEAAAD8/wMAAQABAAAAAAD7/wMAAQABAAAAAAD6/wMAAQAEAAEAAAD+/wMAAQABAAAAAAD9/wMAAQABAAAAAAABAAAAAQAKAAYAAAAFAP3/AQAAAAEAAAD6//z/AQAEAAAAAAD7//z/AQABAAIAAAD8//z/AQABAAIAAAD9//z/AQABAAIAAAD+//z/AQABAAIAAAD///z/AQABAAIAAAAAAPz/AQABAAIAAAABAPz/AQABAAIAAAACAPz/AQABAAIAAAADAPz/AQABAAIAAAAEAPz/AQABAAIAAAAFAPz/AQAFAAAAAAA=")
+tile_set = ExtResource("5_y5wxr")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1698479293]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1116043537]
+stream = ExtResource("8_pwhrq")
+volume_db = -12.0
+autoplay = true
