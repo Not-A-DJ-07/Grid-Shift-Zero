@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://2e4b31jjqdwu" path="res://Assets/Palettes/Teleporter/Base Teleporter Palette.png" id="3_ijamo"]
 [ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="3_pjs7m"]
 [ext_resource type="AudioStream" uid="uid://c30mwotrtiq13" path="res://Assets/Audio/SFX/Snap.wav" id="4_f0bdw"]
-[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="5_gwr14"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="5_gwr14"]
 [ext_resource type="AudioStream" uid="uid://c2ll2t0y2ehbh" path="res://Assets/Audio/SFX/power off.mp3" id="6_gwr14"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7sfil"]

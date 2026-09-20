@@ -45,7 +45,7 @@ func _on_play_button_pressed() -> void:
 	
 	
 	#Add animations instead
-	await temp._load_level(temp.level, false)
+	await temp._load_level(FilePaths.LEVEL_PATHS.level_select, false)
 	Input.mouse_mode = Input.MouseMode.MOUSE_MODE_HIDDEN
 	visible = false
 	animation_player.play("RESET")

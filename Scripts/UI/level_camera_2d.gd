@@ -12,6 +12,9 @@ var noise = FastNoiseLite.new()
 
 
 
+func _ready() -> void:
+	EventBus.on_level_selected.connect(change_position_smoothing)
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -36,3 +39,7 @@ func screen_shake(intensity: int, time: float):
 	shake_intensity = intensity
 	active_shake_time = time
 	shake_time = 0.0
+
+
+func change_position_smoothing(state: bool):
+	position_smoothing_enabled = state

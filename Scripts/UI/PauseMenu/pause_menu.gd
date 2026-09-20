@@ -13,10 +13,13 @@ signal resume
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	visibility_changed.connect(on_visibility_changed)
-	visible = false
+	
 	
 	for button in v_box_container.get_children():
 		buttons.append(button)
+	
+	await get_tree().process_frame
+	visible = false
 
 
 func _input(event: InputEvent) -> void:
@@ -60,12 +63,12 @@ func _on_resume_button_pressed() -> void:
 func _on_retry_button_pressed() -> void:
 	button_sound()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	var temp = get_parent().get_parent()
+	var main = get_parent().get_parent()
 	visible = false
 	get_tree().paused = false
 	
 	scene_change.emit(-80.0)
-	await temp._load_level(temp.level, false)
+	await main._load_level(main.current_level_uid, false)
 	
 	#get_tree().reload_current_scene()
 
@@ -111,6 +114,15 @@ func _on_quit_button_pressed() -> void:
 	button_sfx.play()
 	get_tree().quit()
 
+func _on_level_select_button_pressed() -> void:
+	if GameData.current_level != FilePaths.LEVEL_PATHS.level_select:
+		var main = get_parent().get_parent()
+		button_sfx.random_pitch()
+		button_sfx.play()
+		visible = false
+		_on_resume_button_pressed()
+		await main._load_level(FilePaths.LEVEL_PATHS.level_select, false)
+
 
 func button_sound() -> void:
 	button_sfx.random_pitch()
@@ -119,5 +131,10 @@ func button_sound() -> void:
 
 func on_visibility_changed() -> void:
 	if visible:
+		if GameData.current_level == FilePaths.LEVEL_PATHS.level_select:
+			$VBoxContainer/LevelSelectButton.disabled = true
+		else:
+			$VBoxContainer/LevelSelectButton.disabled = false
+		
 		menu_open_sfx.play()
 		$VBoxContainer/ResumeButton.grab_focus()

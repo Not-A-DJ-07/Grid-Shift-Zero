@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://d180yi8tm6ard" path="res://Scripts/UI/MainMenu/version_number.gd" id="7_gih0s"]
 [ext_resource type="Texture2D" uid="uid://t0xtewuk68ui" path="res://Assets/Icons/GSZ Icon.png" id="7_k33u3"]
 [ext_resource type="AudioStream" uid="uid://dpy1oggxvj0by" path="res://Assets/Audio/SFX/Start Game.mp3" id="9_wqme5"]
-[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="10_jewm6"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="10_jewm6"]
 
 [sub_resource type="Animation" id="Animation_2ybwg"]
 length = 0.001

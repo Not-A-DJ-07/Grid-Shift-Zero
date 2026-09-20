@@ -12,7 +12,7 @@
 [ext_resource type="Script" uid="uid://bom2sq28387sj" path="res://Scripts/UI/OptionsMenu/options_tab_container.gd" id="4_y6gu6"]
 [ext_resource type="PackedScene" uid="uid://s5uupc21vh27" path="res://Scenes/UI/Options Menu/audio_slider_settings.tscn" id="5_hhowl"]
 [ext_resource type="AudioStream" uid="uid://dlaxpjxf3ihd7" path="res://Assets/Audio/SFX/Menu Open.wav" id="11_atghy"]
-[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="12_x3cin"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="12_x3cin"]
 [ext_resource type="AudioStream" uid="uid://b7uhkyoemaj01" path="res://Assets/Audio/SFX/Button.wav" id="14_y6gu6"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nkbuv"]

@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://d1pv5d77gaeyi" path="res://Assets/Collectables/Module Spritesheet.png" id="1_wopnj"]
 [ext_resource type="Texture2D" uid="uid://chaousl1b350k" path="res://Assets/Palettes/Modules/Default Module Palette.png" id="2_fn82n"]
 [ext_resource type="AudioStream" uid="uid://by4bnahhctt0n" path="res://Assets/Audio/SFX/Obtain.wav" id="5_hxuuw"]
-[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="6_cs4ri"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="6_cs4ri"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_t7nap"]
 shader = ExtResource("1_srv2l")

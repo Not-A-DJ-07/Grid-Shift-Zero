@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c2l1lupnid1hk" path="res://Scripts/Tiles/goal.gd" id="1_r86j0"]
 [ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="3_fvhjb"]
 [ext_resource type="AudioStream" uid="uid://chi3r3bprdd24" path="res://Assets/Audio/SFX/Level Complete.wav" id="3_pfh7b"]
-[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="4_xhaqe"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="4_xhaqe"]
 
 [sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_jhrm7"]
 _data = PackedByteArray("AAADAAUAAAABAAAAYAAAAGAAAAA0AgAAUklGRiwCAABXRUJQVlA4TCACAAAvX8AXEDdAFmAyiF19YeQPloaiRlKYKzQN+LfIGyIBEhof/D/QaHP+AwDwf9nYTVNOAa4DunEb9dxlBN7FgJ0DCd5z6AMKM28PgkT//w8RSfc+poj+T0D4/JvzPRxhvoZwaubnBTa+Lcw3zbzIwXeE8aox0bzYZhE+t/Yym5hofpNza21MFj63lmYTE80Wbq21mC3nMcYkFh4c5zbGmIQ1bpEowzKkUsTArUWijGFWzmMqRcAax4yuNqZShFeGmAGADEls5xYzgH1NPR6TAODVrAwZt2RI4slwkPjgmV34asYbristdvbRw0lZxwxgX1e5N5EA4JpEKZ0hK5yEiWqNcw8ZAParBKXLcVamjH2tdZVEETBRjdkxJFEgXGutMUMB9rXGJBYmShkahl2tMYmBhxhThiOLZT3EmDIM05ooi2kqRWCZ1kRZLJhKEZhUDVMpApO+nL5MtV6WqeabYg0hbKr9EkIxP4QFN8UefoVPzfj8PrYw9ppxoYPvCPXaOzX12UKWjW8L1ULZQ7bDApzFwdnDs4cEDhKXODjDk+GZ4BGXuFSN4FJNIZjyEk+vbyI9fj8qmbpvlt+k6+HZw29G4iHX7OEMB2cPe5jEQ+KZxEEFngIP4ChwwVJVW7dX9UuvqA+hV429ooeFi/Eh/Jdt6vs5onvVTq37vNjGt0X3HR0+QAghvM1TCK+/G90P1f3MavcNav+ile5DWK70w+88")
@@ -98,8 +98,10 @@ script = ExtResource("1_r86j0")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2070507367]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_buqgl")
-animation = &"off"
+animation = &"activate"
 autoplay = "off"
+frame = 7
+frame_progress = 1.0
 metadata/_aseprite_wizard_interface_config_ = {
 "animation_section": false,
 "layer_section": true,

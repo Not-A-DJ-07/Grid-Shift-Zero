@@ -6,7 +6,7 @@
 [ext_resource type="Theme" uid="uid://b3l5fy81c0ldt" path="res://Assets/UI/ui_theme.tres" id="4_bl10s"]
 [ext_resource type="Script" uid="uid://bb8tappub2xm5" path="res://Scripts/UI/ui_button.gd" id="5_6hnuc"]
 [ext_resource type="AudioStream" uid="uid://b7uhkyoemaj01" path="res://Assets/Audio/SFX/Button.wav" id="6_6hnuc"]
-[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="7_alolv"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="7_alolv"]
 
 [node name="ResultScreen" type="Control" unique_id=159736585]
 layout_mode = 3
@@ -62,7 +62,7 @@ layout_mode = 0
 offset_left = 128.0
 offset_top = 112.0
 offset_right = 512.0
-offset_bottom = 320.0
+offset_bottom = 342.0
 texture = ExtResource("1_1oqlq")
 region_rect = Rect2(4, 4, 24, 24)
 patch_margin_left = 11
@@ -90,14 +90,13 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 64)
 custom_maximum_size = Vector2(-1, 64)
 layout_mode = 2
-text = "Peekaboo!"
+text = "Module Icons Appear Here"
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("2_b7rxe")
 
 [node name="RetryButton" type="Button" parent="VBoxContainer" unique_id=177650093]
-custom_minimum_size = Vector2(208, 36)
 layout_mode = 2
 focus_neighbor_top = NodePath("../QuitButton")
 focus_neighbor_bottom = NodePath("../MainMenuButton")
@@ -109,7 +108,6 @@ flat = true
 script = ExtResource("5_6hnuc")
 
 [node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=45527290]
-custom_minimum_size = Vector2(208, 36)
 layout_mode = 2
 focus_neighbor_top = NodePath("../RetryButton")
 focus_neighbor_bottom = NodePath("../QuitButton")
@@ -120,10 +118,20 @@ text = "MAIN MENU"
 flat = true
 script = ExtResource("5_6hnuc")
 
-[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=395482122]
-custom_minimum_size = Vector2(208, 36)
+[node name="LevelSelectButton" type="Button" parent="VBoxContainer" unique_id=1614047151]
 layout_mode = 2
 focus_neighbor_top = NodePath("../MainMenuButton")
+focus_neighbor_bottom = NodePath("../QuitButton")
+theme = ExtResource("4_bl10s")
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 32
+text = "LEVEL SELECT"
+flat = true
+script = ExtResource("5_6hnuc")
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=395482122]
+layout_mode = 2
+focus_neighbor_top = NodePath("../LevelSelectButton")
 focus_neighbor_bottom = NodePath("../RetryButton")
 theme = ExtResource("4_bl10s")
 theme_override_colors/font_focus_color = Color(0.85490197, 0, 0, 1)
@@ -146,4 +154,5 @@ metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
 
 [connection signal="pressed" from="VBoxContainer/RetryButton" to="." method="on_retry_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/MainMenuButton" to="." method="on_main_menu_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/LevelSelectButton" to="." method="_on_level_select_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="on_quit_button_pressed"]

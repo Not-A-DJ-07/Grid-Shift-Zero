@@ -19,7 +19,10 @@ extends Node2D
 ## Represents the current level number.
 var level: int = 0
 ## The maximum number of levels in the project.
-const MAX_LEVEL: int = 1
+#const MAX_LEVEL: int = 1
+
+var current_level_uid: String = FilePaths.LEVEL_PATHS.level_select
+
 ## Holds the LevelRoot Node for the current scene.
 var current_level_root: Node = null
 ## Holds the current level's 
@@ -59,37 +62,42 @@ func _ready() -> void:
 ## | - Runs [method _setup_level][br]| - Resets 
 ## [b]Ability HUD[/b] [img width=93]res://Assets/Icons/Ability HUD Icon.png[/img] 
 ## with [method AbilityController._reset]
-func _load_level(level_number: int, first_load: bool) -> void:
+func _load_level(level_uid: String, first_load: bool) -> void:
+	GameData.current_level = level_uid
 	GameData.can_pause = false
 	# Fade out
 	if !first_load:
 		await _fade(1.0)
 		
 	
+	
 	if current_level_root:
 		current_level_root.queue_free()
 	
+	current_level_uid = level_uid
 	
 	# Change level
-	if level_number < MAX_LEVEL:
-		var level_path = "res://Scenes/Levels/level%s.tscn" % level_number
-		current_level_root = load(level_path).instantiate()
-		add_child(current_level_root)
-		#current_level_root.name = "LevelRoot"
-		_setup_level(current_level_root)
-		
-		
-		ability_hud._reset()
-		player.ability_component._reset_ability()
-		ability_hud.visible = true
-		trigger_hud_label.visible = true
-		module_hud_label.visible = true
-		await _fade(0.0)
-		
-		
-		current_level_root.name = "LevelRoot"
-		player.movement.can_move = true
-		GameData.can_pause = true
+	#if level_number < MAX_LEVEL:
+	#var level_path = "res://Scenes/Levels/level%s.tscn" % level_number
+	var level_path = level_uid
+	current_level_root = load(level_path).instantiate()
+	add_child(current_level_root)
+	#current_level_root.name = "LevelRoot"
+	_setup_level(current_level_root)
+	EventBus.emit_on_level_selected(false) # disable position smoothing
+	
+	ability_hud._reset()
+	player.ability_component._reset_ability()
+	ability_hud.visible = true
+	trigger_hud_label.visible = true
+	module_hud_label.visible = true
+	await _fade(0.0)
+	
+	EventBus.emit_on_level_selected(true) # Re-enable position smoothing
+	
+	current_level_root.name = "LevelRoot"
+	player.movement.can_move = true
+	GameData.can_pause = true
 
 ## Finds necessary nodes and connects signals when called.
 func _setup_level(level_root: Node) -> void:
@@ -133,7 +141,8 @@ func _setup_level(level_root: Node) -> void:
 		for trigger_tile in trigger_tiles.get_children():
 			trig_total += 1
 			trigger_tile.pressed.connect(_on_trigger_pressed)
-	trigger_hud_label.set_trigger_count()
+	if trig_total > 0:
+		trigger_hud_label.set_trigger_count()
 	
 	var modules = level_root.get_node_or_null("Modules")
 	module_total = 0
@@ -152,13 +161,13 @@ func _setup_level(level_root: Node) -> void:
 ## [b]Called when the current level is complete.[/b][br][br] Increases [member level], disables 
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] movement, 
 ## and calls [method _load_level]
-func _on_level_complete() -> void:
-	level += 1
+func _on_level_complete(_level_uid: String) -> void:
+	#level += 1
 	player.movement.can_move = false
 	GameData.can_pause = false
 	result_screen.visible = true
-	if level < MAX_LEVEL:
-		await _load_level(level, false)
+	#if level < MAX_LEVEL:
+	#await _load_level(level_uid, false)
 
 ## A function triggered by [signal DashTile.get_dash] and [signal DestroyTile.get_destroy].
 func _on_get_ability(ability_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D) -> void:

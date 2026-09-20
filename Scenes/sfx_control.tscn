@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dbq5qrsmncuw1"]
 
-[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="1_lt3lu"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="1_lt3lu"]
 
 [node name="SFXControl" type="AudioStreamPlayer" unique_id=518141415]
 bus = &"SFX"

@@ -11,9 +11,9 @@
 [ext_resource type="AudioStream" uid="uid://bbuluuo0smya2" path="res://Assets/Audio/Music/DeloSound - Dark Ambient Dremscape.mp3" id="7_7sfil"]
 [ext_resource type="PackedScene" uid="uid://oeheg12nvq4b" path="res://Scenes/Tiles/trigger_tile.tscn" id="7_lrtd2"]
 [ext_resource type="PackedScene" uid="uid://dkpwmvfy0bx6n" path="res://Scenes/Tiles/dash_tile.tscn" id="7_pca0e"]
-[ext_resource type="Script" uid="uid://3e11ptk481wx" path="res://Scripts/audio_stream_player_level.gd" id="12_k6i3c"]
+[ext_resource type="Script" uid="uid://3e11ptk481wx" path="res://Scripts/Mechanics/audio_stream_player_level.gd" id="12_k6i3c"]
 [ext_resource type="PackedScene" uid="uid://diqomrvrh1xqr" path="res://Scenes/Tiles/teleporter_tile.tscn" id="13_do22p"]
-[ext_resource type="Script" uid="uid://blfdj4isfqvrj" path="res://Scripts/camera_zone.gd" id="13_lgedr"]
+[ext_resource type="Script" uid="uid://blfdj4isfqvrj" path="res://Scripts/Mechanics/camera_zone.gd" id="13_lgedr"]
 [ext_resource type="Texture2D" uid="uid://2e4b31jjqdwu" path="res://Assets/Palettes/Teleporter/Base Teleporter Palette.png" id="14_7sfil"]
 [ext_resource type="PackedScene" uid="uid://ukvxxbgcgvkn" path="res://Scenes/Tiles/breakable_tile.tscn" id="14_sqxoh"]
 [ext_resource type="PackedScene" uid="uid://dhgms0ud3v8f0" path="res://Scenes/Tiles/destroy_tile.tscn" id="17_7sfil"]
@@ -117,6 +117,7 @@ position = Vector2(-688, -336)
 
 [node name="Goal" parent="Goal Tiles" unique_id=662721093 instance=ExtResource("2_y4o00")]
 position = Vector2(-592, -16)
+next_level = "level_select"
 
 [node name="Dash Tiles" type="Node2D" parent="." unique_id=2057851306]
 

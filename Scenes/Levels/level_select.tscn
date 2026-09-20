@@ -8,6 +8,11 @@
 [ext_resource type="TileSet" uid="uid://c8c1jfa2r57km" path="res://Assets/TileSets/Grid TileSet.tres" id="5_y5wxr"]
 [ext_resource type="Texture2D" uid="uid://branb17vwnfi3" path="res://Assets/Palettes/Grid Border/Grid Border Purple.png" id="6_pwhrq"]
 [ext_resource type="AudioStream" uid="uid://uybgonduv4lm" path="res://Assets/Audio/Music/DeloSound - Space Ambient Cinematic 2.mp3" id="8_pwhrq"]
+[ext_resource type="Script" uid="uid://3e11ptk481wx" path="res://Scripts/Mechanics/audio_stream_player_level.gd" id="9_ekop8"]
+[ext_resource type="PackedScene" uid="uid://bpgu2c005k26a" path="res://Scenes/player.tscn" id="10_6lakx"]
+[ext_resource type="PackedScene" uid="uid://c43ldjcnqqoc1" path="res://Scenes/Tiles/level_tile.tscn" id="11_0pqps"]
+[ext_resource type="Texture2D" uid="uid://bpftlmbgcd81n" path="res://Assets/Palettes/Level Tile/Red Level Tile.png" id="12_0pqps"]
+[ext_resource type="Texture2D" uid="uid://qg3eweuqd7hw" path="res://Assets/Palettes/Level Tile/Default Level Tile.png" id="13_3pvuk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
 shader = ExtResource("1_job45")
@@ -20,6 +25,12 @@ shader = ExtResource("1_job45")
 shader_parameter/original_palette = ExtResource("6_pwhrq")
 shader_parameter/new_palette = ExtResource("5_jiyln")
 shader_parameter/colors_count = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8il11"]
+shader = ExtResource("1_job45")
+shader_parameter/original_palette = ExtResource("13_3pvuk")
+shader_parameter/new_palette = ExtResource("12_0pqps")
+shader_parameter/colors_count = 8
 
 [node name="LevelRoot" type="Node2D" unique_id=1287932567]
 
@@ -74,9 +85,27 @@ material = SubResource("ShaderMaterial_y5wxr")
 tile_map_data = PackedByteArray("AAD7//7/AQAKAAYAAAD8//7/AQAKAAYAAAD8////AQAKAAYAAAD7////AQAKAAYAAAD6////AQACAAEAAAD6//7/AQACAAEAAAD6//3/AQACAAEAAAD7//3/AQAKAAYAAAD8//3/AQAKAAYAAAD9//7/AQAKAAYAAAD9////AQAKAAYAAAD9//3/AQAKAAYAAAD+//7/AQAKAAYAAAD+////AQAKAAYAAAD+//3/AQAKAAYAAAD///7/AQAKAAYAAAD/////AQAKAAYAAAD///3/AQAKAAYAAAAAAP7/AQAKAAYAAAAAAP//AQAKAAYAAAAAAP3/AQAKAAYAAAABAP7/AQAKAAYAAAABAP//AQAKAAYAAAABAP3/AQAKAAYAAAACAP7/AQAKAAYAAAACAP//AQAKAAYAAAACAP3/AQAKAAYAAAADAP7/AQAKAAYAAAADAP//AQAKAAYAAAADAP3/AQAKAAYAAAAEAP7/AQAKAAYAAAAEAP//AQAKAAYAAAAEAP3/AQAKAAYAAAAEAAAAAQAKAAYAAAADAAAAAQAKAAYAAAACAAAAAQAKAAYAAAAFAP//AQAAAAEAAAAFAAAAAQAAAAEAAAAFAP7/AQAAAAEAAAAFAAEAAQAAAAEAAAAEAAEAAQAKAAYAAAADAAEAAQAKAAYAAAAFAAIAAQAAAAEAAAAEAAIAAQAKAAYAAAADAAIAAQAKAAYAAAAFAAMAAQAFAAEAAAAEAAMAAQABAAAAAAADAAMAAQABAAAAAAACAAMAAQABAAAAAAACAAIAAQAKAAYAAAACAAEAAQAKAAYAAAABAAMAAQABAAAAAAABAAIAAQAKAAYAAAABAAEAAQAKAAYAAAAAAAMAAQABAAAAAAAAAAIAAQAKAAYAAAAAAAEAAQAKAAYAAAD//wMAAQABAAAAAAD//wIAAQAKAAYAAAD//wEAAQAKAAYAAAD+/wIAAQAKAAYAAAD+/wEAAQAKAAYAAAD+/wAAAQAKAAYAAAD//wAAAQAKAAYAAAAAAAAAAQAKAAYAAAD9/wIAAQAKAAYAAAD9/wEAAQAKAAYAAAD9/wAAAQAKAAYAAAD8/wEAAQAKAAYAAAD8/wAAAQAKAAYAAAD7/wAAAQAKAAYAAAD6/wAAAQACAAEAAAD7/wEAAQAKAAYAAAD6/wEAAQACAAEAAAD8/wIAAQAKAAYAAAD7/wIAAQAKAAYAAAD6/wIAAQACAAEAAAD8/wMAAQABAAAAAAD7/wMAAQABAAAAAAD6/wMAAQAEAAEAAAD+/wMAAQABAAAAAAD9/wMAAQABAAAAAAABAAAAAQAKAAYAAAAFAP3/AQAAAAEAAAD6//z/AQAEAAAAAAD7//z/AQABAAIAAAD8//z/AQABAAIAAAD9//z/AQABAAIAAAD+//z/AQABAAIAAAD///z/AQABAAIAAAAAAPz/AQABAAIAAAABAPz/AQABAAIAAAACAPz/AQABAAIAAAADAPz/AQABAAIAAAAEAPz/AQABAAIAAAAFAPz/AQAFAAAAAAA=")
 tile_set = ExtResource("5_y5wxr")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1698479293]
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1116043537]
 stream = ExtResource("8_pwhrq")
 volume_db = -12.0
 autoplay = true
+script = ExtResource("9_ekop8")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1698479293]
+zoom = Vector2(1.5, 1.5)
+
+[node name="Player" parent="." unique_id=989477948 instance=ExtResource("10_6lakx")]
+position = Vector2(80, -16)
+
+[node name="Level Tiles" type="Node2D" parent="." unique_id=1184161716]
+
+[node name="Level0" parent="Level Tiles" unique_id=1528491586 instance=ExtResource("11_0pqps")]
+position = Vector2(-80, -16)
+level_key = "level_0"
+label_suffix = "0"
+
+[node name="Level1" parent="Level Tiles" unique_id=2028599389 instance=ExtResource("11_0pqps")]
+material = SubResource("ShaderMaterial_8il11")
+position = Vector2(16, -16)
+level_key = "level_1"
+label_suffix = "WIP"

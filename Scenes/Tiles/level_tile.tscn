@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://c43ldjcnqqoc1"]
+
+[ext_resource type="Script" uid="uid://dmgbxkgo3l4dx" path="res://Scripts/Tiles/level_tile.gd" id="1_2vicj"]
+[ext_resource type="SpriteFrames" uid="uid://oxcp1uy8l1p5" path="res://Assets/Animations/Tiles/Level Tile.tres" id="1_7b3x8"]
+[ext_resource type="Shader" uid="uid://45frkjs26xb6" path="res://Assets/Shaders/parallax_palette_swap.tres" id="1_rs7i6"]
+[ext_resource type="Texture2D" uid="uid://qg3eweuqd7hw" path="res://Assets/Palettes/Level Tile/Default Level Tile.png" id="2_cqr4v"]
+[ext_resource type="Script" uid="uid://c1ltcr5y8u2wf" path="res://Scripts/UI/level_label.gd" id="3_1xdxm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wt4xe"]
+shader = ExtResource("1_rs7i6")
+shader_parameter/original_palette = ExtResource("2_cqr4v")
+shader_parameter/new_palette = ExtResource("2_cqr4v")
+shader_parameter/colors_count = 8
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h7ncb"]
+size = Vector2(12, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(96, 96)
+
+[node name="LevelTile" type="Area2D" unique_id=1528491586]
+material = SubResource("ShaderMaterial_wt4xe")
+script = ExtResource("1_2vicj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=353772773]
+texture_filter = 1
+use_parent_material = true
+sprite_frames = ExtResource("1_7b3x8")
+animation = &"tile_on"
+autoplay = "tile_off"
+metadata/_aseprite_wizard_interface_config_ = {
+"layer_section": false,
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "C:/Users/jacks/Documents/Aseprite/Grid Shift Zero/Revamped Tile Animations/Level Tile.aseprite",
+"source_uid": -1
+}
+metadata/_aseprite_wizard_source_file_hash_ = "0bc7f13d8fba5b831a21017de75a9c0b"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1796210634]
+shape = SubResource("RectangleShape2D_h7ncb")
+
+[node name="AnimationTriggerZone" type="Area2D" parent="." unique_id=1076014291]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimationTriggerZone" unique_id=1795519966]
+visible = false
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="LevelLabel" type="Label" parent="." unique_id=901830880]
+visible = false
+offset_left = -29.0
+offset_top = -24.0
+offset_right = 87.0
+offset_bottom = -10.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/line_spacing = 3
+theme_override_font_sizes/font_size = 16
+text = "Level [ ]"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_1xdxm")

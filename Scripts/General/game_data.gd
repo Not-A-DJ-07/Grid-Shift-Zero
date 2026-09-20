@@ -6,3 +6,4 @@ extends RefCounted
 static var can_pause: bool = false
 static var menu_name: String = ""
 static var options_focus: String = ""
+static var current_level: String = ""

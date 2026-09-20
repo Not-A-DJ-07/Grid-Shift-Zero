@@ -4,7 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://cjec5h5h2mspk" path="res://Assets/Animations/Tiles/Destroy Tile.tres" id="2_h2q5o"]
 [ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="3_h2q5o"]
 [ext_resource type="AudioStream" uid="uid://c2ll2t0y2ehbh" path="res://Assets/Audio/SFX/power off.mp3" id="4_nbmj8"]
-[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="5_4e36u"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="5_4e36u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(12, 12)

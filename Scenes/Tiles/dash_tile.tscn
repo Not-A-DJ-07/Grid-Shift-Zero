@@ -4,7 +4,7 @@
 [ext_resource type="SpriteFrames" uid="uid://knicmbreldjj" path="res://Assets/Animations/Tiles/Dash Tiles/Omni Dash Tile.tres" id="2_h78i5"]
 [ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="3_h78i5"]
 [ext_resource type="AudioStream" uid="uid://c2ll2t0y2ehbh" path="res://Assets/Audio/SFX/power off.mp3" id="4_ivjfw"]
-[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/sfx_control.gd" id="5_paxrb"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="5_paxrb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
 size = Vector2(12, 12)

@@ -17,6 +17,7 @@ enum Tiles {DASH, DESTROY, TRIGGER, GOAL, TELEPORTER}
 var tile_name: String
 
 
+
 func _validate_property(property: Dictionary) -> void:
 	if property.name == "action_options" and text_mode != Mode.KEY:
 		property.usage &= ~PROPERTY_USAGE_EDITOR

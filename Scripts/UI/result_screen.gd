@@ -6,12 +6,14 @@ extends Control
 @onready var v_box_container: VBoxContainer = $VBoxContainer
 
 var buttons: Array
+var main: Node2D
 
 signal scene_change(volume: float)
 
 
 func _ready() -> void:
 	visibility_changed.connect(on_visibility_changed)
+	main = get_node("/root/Main")
 	
 	for button in v_box_container.get_children():
 		if button is Button:
@@ -40,7 +42,7 @@ func _input(event: InputEvent) -> void:
 func on_retry_button_pressed() -> void:
 	button_sound()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	var main = get_node("/root/Main")
+	#var main = get_node("/root/Main")
 	visible = false
 	get_tree().paused = false
 	
@@ -52,7 +54,7 @@ func on_retry_button_pressed() -> void:
 func on_main_menu_button_pressed() -> void:
 	scene_change.emit(-80.0)
 	
-	var main = get_node("/root/Main")
+	#var main = get_node("/root/Main")
 	
 	var start = main.get_node_or_null("Menus")
 	start = start.get_node_or_null("MainMenu")
@@ -76,6 +78,11 @@ func on_main_menu_button_pressed() -> void:
 	GameData.can_pause = false
 
 
+func _on_level_select_button_pressed() -> void:
+	visible = false
+	await main._load_level(FilePaths.LEVEL_PATHS.level_select, false)
+
+
 func on_quit_button_pressed() -> void:
 	button_sound()
 	get_tree().quit()
@@ -87,7 +94,7 @@ func button_sound() -> void:
 
 
 func on_visibility_changed() -> void:
-	var main = get_node("/root/Main")
+	#var main = get_node("/root/Main")
 	var hud = main.get_node("HUD").get_node("Ability HUD")
 	var hud_text = $"../../HUD/TriggerHUDLabel"
 	var module_icons = $"../../HUD/ModuleHUDLabel"

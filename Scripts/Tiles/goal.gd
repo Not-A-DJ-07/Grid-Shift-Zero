@@ -16,15 +16,25 @@ extends Area2D
 var can_interact := false
 var player: Player
 
+
+@export var level_list = FilePaths.LEVEL_PATHS
+@export var next_level: String
+var level_uid: String
+
 ## Emitted when all
 ## [b]Triggers [/b] [img width=32]res://Assets/Icons/Trigger Tile Icon.png[/img]
 ## in the current level are deactivated and 
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] 
 ## interacts with [b]Goal[/b] [img width=32]res://Assets/Icons/Goal Tile Icon.png[/img].
-signal level_complete
+signal level_complete(level_path: String)
 
 
 func _ready() -> void:
+	if level_list.has(next_level):
+		level_uid = level_list[next_level]
+	else:
+		level_uid = FilePaths.LEVEL_PATHS.level_select
+	
 	# Connect signals
 	body_entered.connect(on_body_entered)
 	body_exited.connect(on_body_exited)
@@ -38,7 +48,7 @@ func _input(_event: InputEvent) -> void:
 		player.animation_component.on_goal() # not good practice but oh well :(
 		
 		await level_complete_sfx.finished
-		level_complete.emit()
+		level_complete.emit(level_uid) # Potentially remove the level_uid pass
 
 ## Activates the 
 ## [b]Goal[/b] [img width=32]res://Assets/Icons/Goal Tile Icon.png[/img] tile.
