@@ -30,6 +30,8 @@ func _ready() -> void:
 	if text_mode == Mode.KEY and not Engine.is_editor_hint(): # Tool mode check
 		action_match()
 		var key = SettingsContainer.get_keybind(action_name).as_text()
+		if " - Physical" in key:
+			key = key.replace(" - Physical", "")
 		text = "Press " + key
 	elif text_mode == Mode.TILE:
 		tile_match()

@@ -1,5 +1,7 @@
 extends Button
 
+@export var pivot_x: bool = true
+@export var pivot_y: bool = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,9 +17,12 @@ func _ready() -> void:
 func set_pivot() -> void:
 	custom_minimum_size = size
 	#custom_maximum_size = size # Can be useful if menu stlye changes to left aligned
-	print(name, " | ", custom_minimum_size)
-	print(name, " Size | ", size)
-	pivot_offset = size / 2
+	if pivot_x:
+		pivot_offset.x = size.x / 2
+	if pivot_y:
+		pivot_offset.y = size.y / 2
+	
+	#pivot_offset = size / 2
 
 func _tween_scale(new_size: Vector2) -> void:
 	create_tween().tween_property(self, "scale", new_size, 0.1)

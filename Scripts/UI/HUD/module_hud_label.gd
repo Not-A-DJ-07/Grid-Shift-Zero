@@ -8,6 +8,7 @@ var empty_icon = preload("res://Assets/Collectables/Module Empty.png")
 func _ready() -> void:
 	#main = get_parent().get_parent()
 	main = get_node("/root/Main")
+	EventBus.on_module_collected.connect(collected_module)
 
 
 func collected_module():

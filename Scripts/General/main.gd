@@ -12,7 +12,7 @@ extends Node2D
 ## The [b]Ability HUD[/b] [img width=93]res://Assets/Icons/Ability HUD Icon.png[/img].
 @onready var ability_hud: Node2D = $"HUD/Ability HUD"
 @onready var trigger_hud_label: RichTextLabel = $HUD/TriggerHUDLabel
-@onready var module_hud_label: RichTextLabel = $HUD/ModuleHUDLabel
+@onready var module_hud_label: RichTextLabel = $Menus/PauseMenu/ModuleHUDLabel
 @onready var result_screen: Control = $Menus/ResultScreen
 
 
@@ -51,7 +51,9 @@ var module_count = 0
 func _ready() -> void:
 	# Enable HUD + transitions
 	hud.visible = true
-	
+	EventBus.on_module_collected.connect(on_module_collected)
+	#SaveLoad.save_game()
+	SettingsSignalBus.emit_set_settings_dictionary(SettingsContainer.create_storage_dictionary())
 
 # ----------------------
 # LEVEL MANAGEMENT
@@ -69,7 +71,8 @@ func _load_level(level_uid: String, first_load: bool) -> void:
 	if !first_load:
 		await _fade(1.0)
 		
-	
+	if level_uid != FilePaths.LEVEL_PATHS.level_select: 
+		SaveLoad.save_data.current_level = level_uid
 	
 	if current_level_root:
 		current_level_root.queue_free()
@@ -98,11 +101,26 @@ func _load_level(level_uid: String, first_load: bool) -> void:
 	current_level_root.name = "LevelRoot"
 	player.movement.can_move = true
 	GameData.can_pause = true
+	SaveLoad.save_game()
 
 ## Finds necessary nodes and connects signals when called.
 func _setup_level(level_root: Node) -> void:
 	trigger_hud_label.reset_text()
 	module_hud_label.reset_text()
+	
+	# Connect Modules
+	var modules = level_root.get_node_or_null("Modules")
+	var temp_mod = module_count
+	module_total = 0
+	module_count = 0 # find a new place to reset this variable
+	if modules:
+		for module in modules.get_children():
+			module_total += 1
+			module.module_collected.connect(on_module_collected)
+		if temp_mod > 0:
+			module_count = temp_mod
+	module_hud_label.collected_module()
+	
 	# Connect Player
 	player = level_root.get_node_or_null("Player")
 	if player:
@@ -127,11 +145,6 @@ func _setup_level(level_root: Node) -> void:
 		for destroy_tile in destroy_tiles.get_children():
 			destroy_tile.get_destroy.connect(_on_get_ability)
 	
-	# Connect Breakable Tiles --- DELETE LATER
-	var breakable_tiles = level_root.get_node_or_null("Breakable Tiles")
-	if breakable_tiles:
-		for breakable_tile in breakable_tiles.get_children():
-			pass
 	
 	# Connect Trigger Tiles
 	var trigger_tiles = level_root.get_node_or_null("Trigger Tiles")
@@ -144,14 +157,7 @@ func _setup_level(level_root: Node) -> void:
 	if trig_total > 0:
 		trigger_hud_label.set_trigger_count()
 	
-	var modules = level_root.get_node_or_null("Modules")
-	module_total = 0
-	module_count = 0
-	if modules:
-		for module in modules.get_children():
-			module_total += 1
-			module.module_collected.connect(on_module_collected)
-	module_hud_label.collected_module()
+	
 
 
 # ----------------------
@@ -162,7 +168,6 @@ func _setup_level(level_root: Node) -> void:
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] movement, 
 ## and calls [method _load_level]
 func _on_level_complete(_level_uid: String) -> void:
-	#level += 1
 	player.movement.can_move = false
 	GameData.can_pause = false
 	result_screen.visible = true
@@ -196,6 +201,7 @@ func _on_trigger_pressed() -> void:
 
 func on_module_collected() -> void:
 	module_count += 1
+	print("MODULE COLLECTED")
 	module_hud_label.collected_module()
 
 

@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ci6h6xjurduat" path="res://Assets/UI/Stripe Parallax.png" id="4_jiyln"]
 [ext_resource type="Texture2D" uid="uid://wx4ixlctcksx" path="res://Assets/Palettes/Grid Border/Grid Border Grey.png" id="5_jiyln"]
 [ext_resource type="TileSet" uid="uid://c8c1jfa2r57km" path="res://Assets/TileSets/Grid TileSet.tres" id="5_y5wxr"]
-[ext_resource type="Texture2D" uid="uid://branb17vwnfi3" path="res://Assets/Palettes/Grid Border/Grid Border Purple.png" id="6_pwhrq"]
+[ext_resource type="Texture2D" uid="uid://branb17vwnfi3" path="res://Assets/Palettes/Grid Border/Grid Border.png" id="6_pwhrq"]
 [ext_resource type="AudioStream" uid="uid://uybgonduv4lm" path="res://Assets/Audio/Music/DeloSound - Space Ambient Cinematic 2.mp3" id="8_pwhrq"]
 [ext_resource type="Script" uid="uid://3e11ptk481wx" path="res://Scripts/Mechanics/audio_stream_player_level.gd" id="9_ekop8"]
 [ext_resource type="PackedScene" uid="uid://bpgu2c005k26a" path="res://Scenes/player.tscn" id="10_6lakx"]
@@ -86,6 +86,7 @@ tile_map_data = PackedByteArray("AAD7//7/AQAKAAYAAAD8//7/AQAKAAYAAAD8////AQAKAAY
 tile_set = ExtResource("5_y5wxr")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1116043537]
+process_mode = 3
 stream = ExtResource("8_pwhrq")
 volume_db = -12.0
 autoplay = true

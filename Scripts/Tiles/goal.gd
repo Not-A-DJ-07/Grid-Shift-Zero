@@ -55,6 +55,7 @@ func _input(_event: InputEvent) -> void:
 func _on_trigger_complete() -> void:
 	animated_sprite.play("activate")
 	can_interact = true
+	EventBus.emit_on_goal_activated()
 
 
 func on_body_entered(body: Node2D) -> void:

@@ -85,6 +85,8 @@ func _on_main_menu_button_pressed() -> void:
 	button_sound()
 	scene_change.emit(-80.0)
 	
+	SaveLoad.save_game()
+	
 	var main = get_parent().get_parent()
 	
 	var start = main.get_node_or_null("Menus")
@@ -112,16 +114,22 @@ func _on_main_menu_button_pressed() -> void:
 func _on_quit_button_pressed() -> void:
 	button_sfx.random_pitch()
 	button_sfx.play()
+	SaveLoad.save_game()
 	get_tree().quit()
 
 func _on_level_select_button_pressed() -> void:
 	if GameData.current_level != FilePaths.LEVEL_PATHS.level_select:
+		SaveLoad.save_game()
 		var main = get_parent().get_parent()
 		button_sfx.random_pitch()
 		button_sfx.play()
 		visible = false
 		_on_resume_button_pressed()
 		await main._load_level(FilePaths.LEVEL_PATHS.level_select, false)
+
+func _on_save_button_pressed() -> void:
+	SaveLoad.save_game()
+
 
 
 func button_sound() -> void:

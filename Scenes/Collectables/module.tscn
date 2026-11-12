@@ -89,7 +89,6 @@ use_parent_material = true
 scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
-frame_progress = 0.13548324
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1067862899]
 shape = SubResource("RectangleShape2D_yf5fn")

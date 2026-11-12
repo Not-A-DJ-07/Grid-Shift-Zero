@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://branb17vwnfi3"
-path="res://.godot/imported/Grid Border Purple.png-cbdf4649503246d9d5f5b2cbf909959c.ctex"
+path="res://.godot/imported/Grid Border.png-84b01f569078872b9f5530c0abdfba76.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Palettes/Grid Border/Grid Border Purple.png"
-dest_files=["res://.godot/imported/Grid Border Purple.png-cbdf4649503246d9d5f5b2cbf909959c.ctex"]
+source_file="res://Assets/Palettes/Grid Border/Grid Border.png"
+dest_files=["res://.godot/imported/Grid Border.png-84b01f569078872b9f5530c0abdfba76.ctex"]
 
 [params]
 

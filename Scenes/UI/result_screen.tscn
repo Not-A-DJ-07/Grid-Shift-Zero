@@ -110,7 +110,7 @@ script = ExtResource("5_6hnuc")
 [node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=45527290]
 layout_mode = 2
 focus_neighbor_top = NodePath("../RetryButton")
-focus_neighbor_bottom = NodePath("../QuitButton")
+focus_neighbor_bottom = NodePath("../LevelSelectButton")
 theme = ExtResource("4_bl10s")
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 32

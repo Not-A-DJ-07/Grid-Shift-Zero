@@ -47,7 +47,7 @@ func on_retry_button_pressed() -> void:
 	get_tree().paused = false
 	
 	scene_change.emit(-80.0)
-	await main._load_level(0, false) # Hardcoded, fix later PLEASE
+	await main._load_level(main.current_level_uid, false) # Hardcoded, fix later PLEASE
 	
 
 
@@ -97,7 +97,7 @@ func on_visibility_changed() -> void:
 	#var main = get_node("/root/Main")
 	var hud = main.get_node("HUD").get_node("Ability HUD")
 	var hud_text = $"../../HUD/TriggerHUDLabel"
-	var module_icons = $"../../HUD/ModuleHUDLabel"
+	var module_icons = $"../PauseMenu/ModuleHUDLabel"
 	
 	module_icons.visible = false
 	hud_text.visible = false

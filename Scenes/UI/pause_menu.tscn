@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://djj1dm8dey835"]
 
 [ext_resource type="Script" uid="uid://cbtimgp3407ly" path="res://Scripts/UI/PauseMenu/pause_menu.gd" id="1_rrvs5"]
-[ext_resource type="Texture2D" uid="uid://ckxh8ktvke2jf" path="res://Assets/UI/Element Border.png" id="2_oykix"]
 [ext_resource type="AudioStream" uid="uid://dlaxpjxf3ihd7" path="res://Assets/Audio/SFX/Menu Open.wav" id="5_702e2"]
 [ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="6_23me3"]
 [ext_resource type="Theme" uid="uid://b3l5fy81c0ldt" path="res://Assets/UI/ui_theme.tres" id="6_qyryt"]
@@ -24,25 +23,12 @@ offset_right = 640.0
 offset_bottom = 360.0
 color = Color(0, 0, 0, 0.7529412)
 
-[node name="ButtonBKG" type="NinePatchRect" parent="." unique_id=438434681]
+[node name="Paused" type="Label" parent="." unique_id=2126919729]
 layout_mode = 0
-offset_left = 228.0
-offset_top = 29.0
+offset_left = 232.0
+offset_top = 24.0
 offset_right = 408.0
-offset_bottom = 78.0
-texture = ExtResource("2_oykix")
-region_rect = Rect2(4, 4, 24, 24)
-patch_margin_left = 11
-patch_margin_top = 11
-patch_margin_right = 11
-patch_margin_bottom = 11
-
-[node name="Paused" type="Label" parent="ButtonBKG" unique_id=2126919729]
-layout_mode = 0
-offset_left = 4.0
-offset_top = -5.0
-offset_right = 180.0
-offset_bottom = 51.0
+offset_bottom = 80.0
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 3
 theme_override_constants/outline_size = 3
@@ -52,24 +38,11 @@ text = "PAUSED"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ButtonBackground" type="NinePatchRect" parent="." unique_id=1987710633]
-layout_mode = 0
-offset_left = 182.0
-offset_top = 104.0
-offset_right = 458.0
-offset_bottom = 338.0
-texture = ExtResource("2_oykix")
-region_rect = Rect2(4, 4, 24, 24)
-patch_margin_left = 11
-patch_margin_top = 11
-patch_margin_right = 11
-patch_margin_bottom = 11
-
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1649238169]
 layout_mode = 0
-offset_left = 190.0
+offset_left = 32.0
 offset_top = 112.0
-offset_right = 450.0
+offset_right = 176.0
 offset_bottom = 333.0
 focus_mode = 2
 theme_override_constants/separation = 1
@@ -80,32 +53,51 @@ focus_neighbor_top = NodePath("../QuitButton")
 focus_neighbor_bottom = NodePath("../RetryButton")
 theme = ExtResource("6_qyryt")
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 text = "RESUME"
 flat = true
+alignment = 0
 script = ExtResource("7_23me3")
+pivot_x = false
 
 [node name="RetryButton" type="Button" parent="VBoxContainer" unique_id=124578730]
 layout_mode = 2
 focus_neighbor_top = NodePath("../ResumeButton")
+focus_neighbor_bottom = NodePath("../SaveButton")
+theme = ExtResource("6_qyryt")
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "RETRY"
+flat = true
+alignment = 0
+script = ExtResource("7_23me3")
+pivot_x = false
+
+[node name="SaveButton" type="Button" parent="VBoxContainer" unique_id=1401962144]
+layout_mode = 2
+focus_neighbor_top = NodePath("../RetryButton")
 focus_neighbor_bottom = NodePath("../OptionsButton")
 theme = ExtResource("6_qyryt")
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 32
-text = "RETRY"
+theme_override_font_sizes/font_size = 24
+text = "MANUAL SAVE"
 flat = true
+alignment = 0
 script = ExtResource("7_23me3")
+pivot_x = false
 
 [node name="OptionsButton" type="Button" parent="VBoxContainer" unique_id=611562735]
 layout_mode = 2
-focus_neighbor_top = NodePath("../RetryButton")
+focus_neighbor_top = NodePath("../SaveButton")
 focus_neighbor_bottom = NodePath("../MainMenuButton")
 theme = ExtResource("6_qyryt")
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 text = "OPTIONS"
 flat = true
+alignment = 0
 script = ExtResource("7_23me3")
+pivot_x = false
 
 [node name="MainMenuButton" type="Button" parent="VBoxContainer" unique_id=89946264]
 layout_mode = 2
@@ -113,10 +105,12 @@ focus_neighbor_top = NodePath("../OptionsButton")
 focus_neighbor_bottom = NodePath("../LevelSelectButton")
 theme = ExtResource("6_qyryt")
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 text = "MAIN MENU"
 flat = true
+alignment = 0
 script = ExtResource("7_23me3")
+pivot_x = false
 
 [node name="LevelSelectButton" type="Button" parent="VBoxContainer" unique_id=1408222738]
 layout_mode = 2
@@ -124,10 +118,12 @@ focus_neighbor_top = NodePath("../MainMenuButton")
 focus_neighbor_bottom = NodePath("../QuitButton")
 theme = ExtResource("6_qyryt")
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 24
 text = "LEVEL SELECT"
 flat = true
+alignment = 0
 script = ExtResource("7_23me3")
+pivot_x = false
 
 [node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1302231681]
 layout_mode = 2
@@ -139,10 +135,12 @@ theme_override_colors/font_pressed_color = Color(0.36862746, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0.85490197, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.85490197, 0, 0, 1)
 theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 32
-text = "QUIT"
+theme_override_font_sizes/font_size = 24
+text = "SAVE & QUIT"
 flat = true
+alignment = 0
 script = ExtResource("7_23me3")
+pivot_x = false
 
 [node name="MenuOpenSFX" type="AudioStreamPlayer" parent="." unique_id=141263475]
 stream = ExtResource("5_702e2")
@@ -161,6 +159,7 @@ metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
 
 [connection signal="pressed" from="VBoxContainer/ResumeButton" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/LevelSelectButton" to="." method="_on_level_select_button_pressed"]

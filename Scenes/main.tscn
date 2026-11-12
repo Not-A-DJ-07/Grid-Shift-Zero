@@ -22,7 +22,7 @@ visible = false
 
 [node name="Ability HUD" parent="HUD" unique_id=480161033 instance=ExtResource("3_8gbba")]
 visible = false
-modulate = Color(1, 1, 1, 0.8980392)
+modulate = Color(1, 1, 1, 0.9411765)
 position = Vector2(64, 27.000002)
 scale = Vector2(1.25, 1.25)
 
@@ -48,19 +48,6 @@ stream = ExtResource("5_hptm8")
 bus = &"SFX"
 script = ExtResource("6_d1ilt")
 metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
-
-[node name="ModuleHUDLabel" type="RichTextLabel" parent="HUD" unique_id=1637427992]
-visible = false
-offset_left = 376.0
-offset_top = 328.0
-offset_right = 640.0
-offset_bottom = 360.0
-pivot_offset = Vector2(8, 8)
-text = "Peekaboo!"
-fit_content = true
-horizontal_alignment = 2
-vertical_alignment = 1
-script = ExtResource("7_d1ilt")
 
 [node name="Fade" type="ColorRect" parent="HUD" unique_id=1414381486]
 modulate = Color(1, 1, 1, 0)
@@ -95,6 +82,20 @@ visible = false
 
 [node name="PauseMenu" parent="Menus" unique_id=1472296288 instance=ExtResource("6_21xkr")]
 visible = false
+
+[node name="ModuleHUDLabel" type="RichTextLabel" parent="Menus/PauseMenu" unique_id=1637427992]
+visible = false
+layout_mode = 0
+offset_left = 367.0
+offset_top = 321.0
+offset_right = 631.0
+offset_bottom = 353.0
+pivot_offset = Vector2(8, 8)
+text = "Peekaboo!"
+fit_content = true
+horizontal_alignment = 2
+vertical_alignment = 1
+script = ExtResource("7_d1ilt")
 
 [node name="ResultScreen" parent="Menus" unique_id=159736585 instance=ExtResource("12_6iyac")]
 visible = false
