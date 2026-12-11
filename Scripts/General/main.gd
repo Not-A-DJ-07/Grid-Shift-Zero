@@ -16,8 +16,6 @@ extends Node2D
 @onready var result_screen: Control = $Menus/ResultScreen
 
 
-## Represents the current level number.
-var level: int = 0
 ## The maximum number of levels in the project.
 #const MAX_LEVEL: int = 1
 
@@ -80,12 +78,10 @@ func _load_level(level_uid: String, first_load: bool) -> void:
 	current_level_uid = level_uid
 	
 	# Change level
-	#if level_number < MAX_LEVEL:
-	#var level_path = "res://Scenes/Levels/level%s.tscn" % level_number
-	var level_path = level_uid
-	current_level_root = load(level_path).instantiate()
+	current_level_root = load(current_level_uid).instantiate()
+	
 	add_child(current_level_root)
-	#current_level_root.name = "LevelRoot"
+	
 	_setup_level(current_level_root)
 	EventBus.emit_on_level_selected(false) # disable position smoothing
 	
@@ -167,12 +163,13 @@ func _setup_level(level_root: Node) -> void:
 ## [b]Called when the current level is complete.[/b][br][br] Increases [member level], disables 
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] movement, 
 ## and calls [method _load_level]
-func _on_level_complete(_level_uid: String) -> void:
+func _on_level_complete(level_uid: String) -> void:
 	player.movement.can_move = false
 	GameData.can_pause = false
 	result_screen.visible = true
-	#if level < MAX_LEVEL:
-	#await _load_level(level_uid, false)
+	
+	if !SaveLoad.save_data["completed_levels"].has(level_uid) and level_uid != FilePaths.LEVEL_PATHS.level_select:
+		SaveLoad.save_data.completed_levels.append(level_uid)
 
 ## A function triggered by [signal DashTile.get_dash] and [signal DestroyTile.get_destroy].
 func _on_get_ability(ability_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D) -> void:
@@ -201,7 +198,6 @@ func _on_trigger_pressed() -> void:
 
 func on_module_collected() -> void:
 	module_count += 1
-	print("MODULE COLLECTED")
 	module_hud_label.collected_module()
 
 

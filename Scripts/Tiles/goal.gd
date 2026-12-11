@@ -18,7 +18,7 @@ var player: Player
 
 
 @export var level_list = FilePaths.LEVEL_PATHS
-@export var next_level: String
+@export var current_level: String
 var level_uid: String
 
 ## Emitted when all
@@ -30,8 +30,8 @@ signal level_complete(level_path: String)
 
 
 func _ready() -> void:
-	if level_list.has(next_level):
-		level_uid = level_list[next_level]
+	if level_list.has(current_level):
+		level_uid = level_list[current_level]
 	else:
 		level_uid = FilePaths.LEVEL_PATHS.level_select
 	
@@ -49,6 +49,8 @@ func _input(_event: InputEvent) -> void:
 		
 		await level_complete_sfx.finished
 		level_complete.emit(level_uid) # Potentially remove the level_uid pass
+		if SaveLoad.save_data["in_progress_levels"].has(level_uid):
+			SaveLoad.save_data["in_progress_levels"].erase(level_uid)
 
 ## Activates the 
 ## [b]Goal[/b] [img width=32]res://Assets/Icons/Goal Tile Icon.png[/img] tile.

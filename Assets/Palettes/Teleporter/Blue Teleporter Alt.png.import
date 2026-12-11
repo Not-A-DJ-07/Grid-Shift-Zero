@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brcsalk653ngm"
-path="res://.godot/imported/Alt Teleporter Palette.png-c7ec58b3bc5178cdf51da30512b563a7.ctex"
+uid="uid://veq2wm48kirb"
+path="res://.godot/imported/Blue Teleporter Alt.png-ea9b4d5162e3197948b7204f928694f8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Palettes/Teleporter/Alt Teleporter Palette.png"
-dest_files=["res://.godot/imported/Alt Teleporter Palette.png-c7ec58b3bc5178cdf51da30512b563a7.ctex"]
+source_file="res://Assets/Palettes/Teleporter/Blue Teleporter Alt.png"
+dest_files=["res://.godot/imported/Blue Teleporter Alt.png-ea9b4d5162e3197948b7204f928694f8.ctex"]
 
 [params]
 

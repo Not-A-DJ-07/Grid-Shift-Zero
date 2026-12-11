@@ -342,7 +342,7 @@ offset_bottom = 358.0
 theme = ExtResource("4_3tdd8")
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 24
-text = "SAVE & QUIT"
+text = "SAVE & EXIT"
 flat = true
 script = ExtResource("3_s2riy")
 

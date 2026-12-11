@@ -20,16 +20,17 @@ func _ready() -> void:
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("interact") and has_overlapping_bodies() and Ability.ability_count < 5 and !collision_shape.disabled:
+		power_down_sfx.random_pitch()
+		power_down_sfx.play()
 		
 		get_destroy.emit(7, animated_sprite, collision_shape)
 		collision_shape.disabled = true
 		
-		power_down_sfx.random_pitch()
-		power_down_sfx.play()
-		
 		animated_sprite.play("tile_disable")
 		await animated_sprite.animation_finished
 
+
+#region - Tutorial Label
 func on_body_entered(_body: Node2D) -> void:
 	if SettingsContainer.tutorial_set == true:
 		tutorial_label.visible = true
@@ -40,3 +41,4 @@ func on_body_exited(_body: Node2D) -> void:
 	if SettingsContainer.tutorial_set == true:
 		await tutorial_label.set_tween(1.0, 0.0, 0.25)
 		tutorial_label.visible = false
+#endregion

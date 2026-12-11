@@ -60,7 +60,7 @@ func _on_resume_button_pressed() -> void:
 	get_tree().paused = false
 	
 
-func _on_retry_button_pressed() -> void:
+func _on_restart_level_button_pressed() -> void:
 	button_sound()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	var main = get_parent().get_parent()
@@ -94,9 +94,9 @@ func _on_main_menu_button_pressed() -> void:
 	var level = main.get_node_or_null("LevelRoot")
 	var hud = main.get_node("HUD").get_node("Ability HUD")
 	var hud_text = $"../../HUD/TriggerHUDLabel"
-	var module_icons = $"../../HUD/ModuleHUDLabel"
+	#var module_icons = $"../../HUD/ModuleHUDLabel"
 	
-	module_icons.visible = false
+	#module_icons.visible = false
 	hud_text.visible = false
 	hud.visible = false
 	if start and level:
@@ -104,8 +104,6 @@ func _on_main_menu_button_pressed() -> void:
 		get_tree().paused = false
 		level.queue_free()
 		
-		# Change in the future to allow for save data (loading most recent level)
-		main.level = 0
 		
 		start.visible = true
 	GameData.can_pause = false

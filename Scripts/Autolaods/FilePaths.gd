@@ -19,10 +19,21 @@ const TILE_ANIM_PATHS: Dictionary = {
 
 const LEVEL_PATHS: Dictionary = {
 	"level_select": "uid://dqiggrvwkidwt",
-	"level_0": "uid://co5gv5338qkjj",
-	"level_1": "uid://dmubn3wng31eu"
+	"level_1": "uid://co5gv5338qkjj",
+	"level_2": "uid://dmubn3wng31eu"
 }
 
 const SFX_PATHS: Dictionary = {
 	
+}
+
+const TP_PALETTE_PATHS: Dictionary = {
+	"purple_base": "res://Assets/Palettes/Teleporter/Purple Teleporter Base.png",
+	"purple_alt": "res://Assets/Palettes/Teleporter/Purple Teleporter Alt.png",
+	"blue_base": "res://Assets/Palettes/Teleporter/Blue Teleporter Base.png",
+	"blue_alt": "res://Assets/Palettes/Teleporter/Blue Teleporter Alt.png",
+	"red_base": "res://Assets/Palettes/Teleporter/Red Teleporter Base.png",
+	"red_alt": "res://Assets/Palettes/Teleporter/Red Teleporter Alt.png",
+	"green_base": "res://Assets/Palettes/Teleporter/Green Teleporter Base.png",
+	"green_alt": "res://Assets/Palettes/Teleporter/Green Teleporter Alt.png"
 }

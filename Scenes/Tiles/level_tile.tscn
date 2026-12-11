@@ -5,6 +5,8 @@
 [ext_resource type="Shader" uid="uid://45frkjs26xb6" path="res://Assets/Shaders/parallax_palette_swap.tres" id="1_rs7i6"]
 [ext_resource type="Texture2D" uid="uid://qg3eweuqd7hw" path="res://Assets/Palettes/Level Tile/Default Level Tile.png" id="2_cqr4v"]
 [ext_resource type="Script" uid="uid://c1ltcr5y8u2wf" path="res://Scripts/UI/level_label.gd" id="3_1xdxm"]
+[ext_resource type="AudioStream" uid="uid://c3161r4wxnoct" path="res://Assets/Audio/SFX/Digital Click.mp3" id="6_5yeah"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="7_rfihq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wt4xe"]
 shader = ExtResource("1_rs7i6")
@@ -51,9 +53,9 @@ metadata/_aseprite_wizard_source_file_hash_ = "0bc7f13d8fba5b831a21017de75a9c0b"
 shape = SubResource("RectangleShape2D_h7ncb")
 
 [node name="AnimationTriggerZone" type="Area2D" parent="." unique_id=1076014291]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AnimationTriggerZone" unique_id=1795519966]
-visible = false
 shape = SubResource("RectangleShape2D_g4v7s")
 
 [node name="LevelLabel" type="Label" parent="." unique_id=901830880]
@@ -72,3 +74,14 @@ text = "Level [ ]"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("3_1xdxm")
+
+[node name="InteractSFX" type="AudioStreamPlayer" parent="." unique_id=1337826159]
+stream = ExtResource("6_5yeah")
+volume_db = -15.41
+pitch_scale = 0.77
+max_polyphony = 4
+bus = &"SFX"
+script = ExtResource("7_rfihq")
+pitch_range_min = 0.65
+pitch_range_max = 0.78
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"

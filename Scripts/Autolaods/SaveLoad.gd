@@ -4,8 +4,25 @@ const SAVE_PATH: String = "user://GameSave.save"
 
 var save_data: Dictionary = {
 	"current_level": "",
-	"current_checkpoint": "",
-	"collected_modules": []
+	"collected_modules": [],
+	"in_progress_levels": [],
+	"completed_levels": [],
+	"level_data": {
+		"level_select": {
+			"level_select_saved_pos": Vector2(-112.0, -112.0)
+		},
+		"level_1": {
+			"level_1_saved_pos": Vector2(-688.0, -336.0),
+			"current_checkpoint": Vector2(0, 0),
+			"triggers": [],
+			"breakables": []
+		},
+		"level_2": {
+			"level_2_saved_pos": Vector2(-944.0, -240.0),
+			"current_checkpoint": ""
+		}
+	}
+	
 	
 }
 
@@ -19,8 +36,6 @@ func save_game() -> void:
 	var json_data_string = JSON.stringify(save_data)
 	
 	file.store_line(json_data_string)
-	#print("Saved!")
-	#print(save_data)
 	EventBus.emit_on_game_saved()
 
 

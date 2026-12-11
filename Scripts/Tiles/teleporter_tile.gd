@@ -1,3 +1,4 @@
+@tool
 @icon("uid://dwhq8ad6wqa70")
 class_name TeleporterTile
 extends Area2D
@@ -20,9 +21,15 @@ enum Pulse {IN, OUT}
 @export var pulse_style: Pulse = Pulse.OUT
 #@export var can_pulse: bool = false
 
+enum Colors {PURPLE, RED, BLUE, GREEN}
+@export var teleport_color: Colors:
+	set(value):
+		teleport_color = value
+		notify_property_list_changed()
+
 var player: Player
 var can_interact: bool = true
-var alt_palette = preload("res://Assets/Palettes/Teleporter/Alt Teleporter Palette.png")
+var alt_palette = preload("res://Assets/Palettes/Teleporter/Purple Teleporter Alt.png")
 
 
 # Experimenting with teleport beam
@@ -30,18 +37,28 @@ var beam_color = Color("d4baf5")
 var beam_duration: float = 0.5
 var beam_width: float = 20.0
 
+# Experimenting with palette swapping with code
+var mat = material as ShaderMaterial
+var base_palettes = [
+	FilePaths.TP_PALETTE_PATHS.purple_base, 
+	FilePaths.TP_PALETTE_PATHS.blue_base, 
+	FilePaths.TP_PALETTE_PATHS.red_base,
+	FilePaths.TP_PALETTE_PATHS.green_base
+	]
+
 
 signal teleporter_enabled
 
 
+
 func _ready() -> void:
+	set_teleport_colors()
 	if teleport_target is not TeleporterTile:
 		get_pulse_style()
-		var mat = material as ShaderMaterial
+		#var mat = material as ShaderMaterial
 		if mat:
 			mat.set_shader_parameter("new_palette", alt_palette)
-	
-	if teleport_target is TeleporterTile:
+	else:
 		get_pulse_style()
 		teleport_target.teleporter_enabled.connect(on_teleporter_enabled)
 	
@@ -56,7 +73,7 @@ func _input(_event: InputEvent) -> void:
 
 
 func teleport_player() -> void:
-	if teleport_target is TeleporterTile and teleport_target.collision_shape.disabled:
+	if teleport_target is TeleporterTile and teleport_target.collision_shape.disabled or !teleport_target:
 		return
 	else:
 		spawn_beam()
@@ -98,14 +115,33 @@ func get_pulse_style() -> void:
 		Pulse.OUT:
 			animated_sprite.play("pulse_out")
 
+func set_teleport_colors() -> void:
+	match teleport_color:
+		Colors.PURPLE:
+			beam_color = Color("d4baf5")
+			tutorial_label.add_theme_color_override("font_color", Color("7e40cf"))
+			mat.set_shader_parameter("new_palette", load(base_palettes[0]))
+		Colors.BLUE:
+			beam_color = Color("7ccfff")
+			tutorial_label.add_theme_color_override("font_color", Color("008ee0"))
+			mat.set_shader_parameter("new_palette", load(base_palettes[1]))
+		Colors.RED:
+			beam_color = Color("ff8d8d")
+			tutorial_label.add_theme_color_override("font_color", Color("c10000"))
+			mat.set_shader_parameter("new_palette", load(base_palettes[2]))
+		Colors.GREEN:
+			beam_color = Color("84ff7c")
+			tutorial_label.add_theme_color_override("font_color", Color("27a011"))
+			mat.set_shader_parameter("new_palette", load(base_palettes[3]))
+
+
 func spawn_beam() -> void:
 	var beam = Line2D.new()
 	beam.width = beam_width
 	beam.default_color = beam_color
 	beam.begin_cap_mode = Line2D.LINE_CAP_ROUND
 	beam.end_cap_mode = Line2D.LINE_CAP_ROUND
-	beam.z_index = -1
-	
+	beam.z_index = 10
 	
 	#beam.add_point(to_local(global_position))
 	#beam.add_point(to_local(teleport_target.global_position))

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpftlmbgcd81n"
-path="res://.godot/imported/Red Level Tile.png-7420131d21ce2a0650dad85c2e05e12c.ctex"
+uid="uid://in53xb8p72pa"
+path="res://.godot/imported/Red Teleporter Alt.png-ff65de1f556fc92adeb847a53a3d3e04.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Palettes/Level Tile/Red Level Tile.png"
-dest_files=["res://.godot/imported/Red Level Tile.png-7420131d21ce2a0650dad85c2e05e12c.ctex"]
+source_file="res://Assets/Palettes/Teleporter/Red Teleporter Alt.png"
+dest_files=["res://.godot/imported/Red Teleporter Alt.png-ff65de1f556fc92adeb847a53a3d3e04.ctex"]
 
 [params]
 

@@ -37,6 +37,7 @@ func _ready() -> void:
 
 
 func _on_play_button_pressed() -> void:
+	play_button.disabled = true
 	start_sfx.play()
 	play.emit(-80.0)
 	var temp = get_parent().get_parent()
@@ -49,7 +50,7 @@ func _on_play_button_pressed() -> void:
 	Input.mouse_mode = Input.MouseMode.MOUSE_MODE_HIDDEN
 	visible = false
 	animation_player.play("RESET")
-	
+	play_button.disabled = false
 
 func _on_options_button_pressed() -> void:
 	if options_menu:

@@ -54,7 +54,7 @@ func _power_up():
 
 func _dash():
 	# Animation control
-	if animated_sprite.sprite_frames != DESTROY:
+	if animated_sprite.sprite_frames != DESTROY and animated_sprite.sprite_frames != GOAL:
 		animated_sprite.play("activate_start")
 		await animated_sprite.animation_finished
 		if animated_sprite.animation != "activate_start":
