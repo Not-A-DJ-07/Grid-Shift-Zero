@@ -14,19 +14,33 @@ func _ready() -> void:
 	load_keybinds()
 
 
+#func load_keybinds() -> void:
+#	var aux_action_name = action_name + "_aux"
+#	
+#	var keybind = SettingsContainer.get_keybind(action_name)
+#	var aux_keybind = SettingsContainer.get_keybind(aux_action_name)
+#	
+#	_rebind_action_key(SettingsContainer.get_keybind(action_name), 0)
+#	_rebind_action_key(SettingsContainer.get_keybind(aux_action_name), 1)
+#	
+#	if SettingsContainer.loaded_data == {}:
+#		_set_text_for_event(keybind, 0)
+#		_set_text_for_event(aux_keybind, 1)
+	
+
 func load_keybinds() -> void:
 	var aux_action_name = action_name + "_aux"
-	
+
 	var keybind = SettingsContainer.get_keybind(action_name)
 	var aux_keybind = SettingsContainer.get_keybind(aux_action_name)
-	
-	_rebind_action_key(SettingsContainer.get_keybind(action_name), 0)
-	_rebind_action_key(SettingsContainer.get_keybind(aux_action_name), 1)
-	
-	if SettingsContainer.loaded_data == {}:
-		_set_text_for_event(keybind, 0)
-		_set_text_for_event(aux_keybind, 1)
-	
+
+	# Rebuild the InputMap action using both keybinds.
+	#InputMap.action_erase_events(action_name)
+	#InputMap.action_add_event(action_name, keybind)
+	#InputMap.action_add_event(action_name, aux_keybind)
+
+	_set_text_for_event(keybind, 0)
+	_set_text_for_event(aux_keybind, 1)
 
 
 func _set_action_name() -> void:
@@ -66,18 +80,37 @@ func _set_text_for_key(button: int):
 	elif button == 1:
 		button_2.text = "%s" % action_keycode
 
+
+#func _set_text_for_event(event: InputEvent, button: int):
+#	var action_keycode = ""
+#	#if event is InputEventKey:
+#	action_keycode = OS.get_keycode_string(event.keycode)
+#	
+#	if action_keycode == null:
+#		action_keycode = "test"
+#	
+#	if button == 0:
+#		button_1.text = "%s" % action_keycode
+#	elif button == 1:
+#		button_2.text = "%s" % action_keycode
+
+
 func _set_text_for_event(event: InputEvent, button: int):
 	var action_keycode = ""
-	#if event is InputEventKey:
-	action_keycode = OS.get_keycode_string(event.keycode)
-	
-	if action_keycode == null:
-		action_keycode = "test"
-	
+
+	if event is InputEventKey:
+		#if event.physical_keycode != 0:
+		action_keycode = OS.get_keycode_string(event.physical_keycode)
+		#else:
+		#	action_keycode = OS.get_keycode_string(event.keycode)
+
+	if action_keycode == "":
+		action_keycode = "Unassigned"
+
 	if button == 0:
-		button_1.text = "%s" % action_keycode
+		button_1.text = action_keycode
 	elif button == 1:
-		button_2.text = "%s" % action_keycode
+		button_2.text = action_keycode
 
 
 func _on_button_1_toggled(toggled_on: bool) -> void:
