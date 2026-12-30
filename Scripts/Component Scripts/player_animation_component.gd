@@ -4,6 +4,7 @@ extends Node
 @export var animated_sprite: AnimatedSprite2D
 
 @onready var activate_sfx: SFXControl = $ActivateSFX
+@onready var discard_sfx: SFXControl = $DiscardSFX
 
 var default_activate_volume
 
@@ -70,6 +71,18 @@ func _destroy():
 func on_goal() -> void:
 	animated_sprite.sprite_frames = GOAL
 	animated_sprite.play("get_goal")
+
+
+func _discard():
+	discard_sfx.play()
+	animated_sprite.play("discard_ability")
+	await animated_sprite.animation_finished
+	
+	if Ability.ability_count > 0:
+		_set_indicate_anim()
+	else:
+		animated_sprite.play("default")
+
 
 func _reset():
 	if activate_sfx.playing:

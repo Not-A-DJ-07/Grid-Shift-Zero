@@ -32,8 +32,8 @@ func _ready() -> void:
 		if tile is CameraZone:
 			tile.monitoring = false
 
-func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("interact") and has_overlapping_bodies():
+func _input(event: InputEvent) -> void:
+	if has_overlapping_bodies() and event.is_action_pressed("interact"):
 		audio_stream_player.play()
 		pressed.emit()
 		animated_sprite.play("deactivate")

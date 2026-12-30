@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://uu4o8lnjnqv7"]
 
 [ext_resource type="Script" uid="uid://nli7vsulv2wt" path="res://Scripts/UI/MainMenu/main_menu.gd" id="1_2ybwg"]
-[ext_resource type="Texture2D" uid="uid://ci6h6xjurduat" path="res://Assets/UI/Stripe Parallax.png" id="2_k33u3"]
+[ext_resource type="Texture2D" uid="uid://ci6h6xjurduat" path="res://Assets/Parallax/Stripe Parallax.png" id="2_k33u3"]
 [ext_resource type="Theme" uid="uid://b3l5fy81c0ldt" path="res://Assets/UI/ui_theme.tres" id="2_lrjdf"]
 [ext_resource type="Script" uid="uid://bb8tappub2xm5" path="res://Scripts/UI/ui_button.gd" id="3_lrjdf"]
 [ext_resource type="Texture2D" uid="uid://ckxh8ktvke2jf" path="res://Assets/UI/Element Border.png" id="4_2ybwg"]
@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://t0xtewuk68ui" path="res://Assets/Icons/GSZ Icon.png" id="7_k33u3"]
 [ext_resource type="AudioStream" uid="uid://dpy1oggxvj0by" path="res://Assets/Audio/SFX/Start Game.mp3" id="9_wqme5"]
 [ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="10_jewm6"]
+[ext_resource type="PackedScene" uid="uid://diynp7bf7s0yx" path="res://Scenes/UI/quit_dialog.tscn" id="11_jewm6"]
+[ext_resource type="AudioStream" uid="uid://b7uhkyoemaj01" path="res://Assets/Audio/SFX/Button.wav" id="12_cejvf"]
 
 [sub_resource type="Gradient" id="Gradient_wqme5"]
 colors = PackedColorArray(0, 0.5568628, 0.8784314, 1, 0, 0, 0, 1)
@@ -129,7 +131,7 @@ tracks/8/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [8]
+"values": [6]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -170,7 +172,7 @@ tracks/11/keys = {
 
 [sub_resource type="Animation" id="Animation_gih0s"]
 resource_name = "open"
-length = 3.0333333
+length = 1.5333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -274,10 +276,10 @@ tracks/8/path = NodePath("../MarginContainer/HBoxContainer/PlayButtonControl/Pla
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
-"times": PackedFloat32Array(0.3, 0.31),
+"times": PackedFloat32Array(0.3, 0.35110497),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [0, null]
+"values": [0, 6]
 }
 tracks/9/type = "value"
 tracks/9/imported = false
@@ -318,7 +320,7 @@ tracks/11/keys = {
 
 [sub_resource type="Animation" id="Animation_3kyvb"]
 resource_name = "play"
-length = 1.4666667
+length = 1.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -478,6 +480,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_mode = 2
+focus_behavior_recursive = 2
 mouse_filter = 2
 script = ExtResource("1_2ybwg")
 
@@ -556,7 +560,7 @@ layout_mode = 2
 layout_mode = 1
 offset_left = 475.0
 offset_top = 322.0
-offset_right = 614.9995
+offset_right = 614.9989
 offset_bottom = 338.0
 theme_override_colors/font_shadow_color = Color(0.09, 0.09, 0.09, 0.7294118)
 theme_override_constants/outline_size = 2
@@ -648,8 +652,8 @@ layout_mode = 2
 [node name="ButtonContainer" type="BoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer/ButtonControl" unique_id=417893158]
 layout_mode = 0
 offset_top = 122.0
-offset_right = 328.0011
-offset_bottom = 315.00073
+offset_right = 328.00098
+offset_bottom = 315.00098
 theme_override_constants/separation = 0
 vertical = true
 
@@ -714,7 +718,7 @@ focus_neighbor_bottom = NodePath("../../VBoxContainer/ButtonControl/ButtonContai
 mouse_behavior_recursive = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("2_lrjdf")
-theme_override_constants/outline_size = 8
+theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 64
 text = "PLAY"
 flat = true
@@ -742,6 +746,19 @@ bus = &"SFX"
 script = ExtResource("10_jewm6")
 metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
 
+[node name="QuitDialog" parent="." unique_id=85433688 instance=ExtResource("11_jewm6")]
+visible = false
+layout_mode = 1
+
+[node name="ButtonSFX" type="AudioStreamPlayer" parent="." unique_id=1718598524]
+stream = ExtResource("12_cejvf")
+bus = &"SFX"
+script = ExtResource("10_jewm6")
+pitch_range_min = 1.1
+pitch_range_max = 1.25
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
+
+[connection signal="focus_entered" from="." to="." method="_on_focus_entered"]
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/ButtonControl/ButtonContainer/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="MarginContainer/HBoxContainer/VBoxContainer/ButtonControl/ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]

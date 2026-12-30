@@ -4,6 +4,8 @@ extends Control
 @onready var button_sfx: SFXControl = $ButtonSFX
 @onready var module_hud_label: RichTextLabel = $VBoxContainer/ModuleHUDLabel
 @onready var v_box_container: VBoxContainer = $VBoxContainer
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var quit_dialog: Control = $QuitDialog
 
 var buttons: Array
 var main: Node2D
@@ -18,6 +20,7 @@ func _ready() -> void:
 	for button in v_box_container.get_children():
 		if button is Button:
 			buttons.append(button)
+	animation_player.play("results_screen")
 
 func _input(event: InputEvent) -> void:
 	if visible:
@@ -53,8 +56,8 @@ func on_retry_button_pressed() -> void:
 
 func on_main_menu_button_pressed() -> void:
 	scene_change.emit(-80.0)
-	
-	#var main = get_node("/root/Main")
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	button_sound()
 	
 	var start = main.get_node_or_null("Menus")
 	start = start.get_node_or_null("MainMenu")
@@ -77,13 +80,15 @@ func on_main_menu_button_pressed() -> void:
 
 
 func _on_level_select_button_pressed() -> void:
+	button_sound()
 	visible = false
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	await main._load_level(FilePaths.LEVEL_PATHS.level_select, false)
 
 
 func on_quit_button_pressed() -> void:
 	button_sound()
-	get_tree().quit()
+	quit_dialog.visible = true
 	
 
 func button_sound() -> void:
@@ -102,7 +107,11 @@ func on_visibility_changed() -> void:
 	hud.visible = false
 	
 	module_hud_label.collected_module()
-	module_hud_label.set_text_tween(0.0, 1.0, 1.0)
+	#module_hud_label.set_text_tween(0.0, 1.0, 0.5)
 	if visible:
 		$VBoxContainer/RetryButton.grab_focus()
 	
+
+
+func _on_focus_entered() -> void:
+	$VBoxContainer/QuitButton.grab_focus()

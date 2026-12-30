@@ -12,7 +12,10 @@ extends Control
 @onready var quit_button: Button = $MarginContainer/HBoxContainer/VBoxContainer/ButtonControl/ButtonContainer/QuitButton
 @onready var main_menu_music: AudioStreamPlayer = $MainMenuMusic
 
+@onready var button_sfx: SFXControl = $ButtonSFX
+
 @onready var start_sfx: SFXControl = $StartSFX
+@onready var quit_dialog: Control = $QuitDialog
 
 
 var buttons: Array
@@ -61,7 +64,9 @@ func _on_options_button_pressed() -> void:
 	
 
 func _on_quit_button_pressed() -> void:
-	get_tree().quit()
+	button_sfx.random_pitch()
+	button_sfx.play()
+	quit_dialog.visible = true
 
 
 
@@ -104,3 +109,7 @@ func _on_visibility_changed() -> void:
 
 func _on_timer_timeout() -> void:
 	main_menu_music.play()
+
+
+func _on_focus_entered() -> void:
+	quit_button.grab_focus()

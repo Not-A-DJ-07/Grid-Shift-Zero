@@ -126,7 +126,7 @@ func _try_move(direction: Variant):
 	
 	
 	if tile_move > 1:
-		player.ability_component._reset_player()
+		player.ability_component._reset_player(false)
 		tile_move = 1
 
 ## Updates the [b]Player's[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img]

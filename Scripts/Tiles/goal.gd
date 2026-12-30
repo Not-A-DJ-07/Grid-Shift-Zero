@@ -43,14 +43,18 @@ func _input(_event: InputEvent) -> void:
 	# Signals level transition
 	if Input.is_action_just_pressed("interact") and has_overlapping_bodies() and can_interact:
 		can_interact = false
+		
 		level_complete_sfx.play()
-		
 		player.animation_component.on_goal() # not good practice but oh well :(
-		
 		await level_complete_sfx.finished
+		
 		level_complete.emit(level_uid) # Potentially remove the level_uid pass
+		
 		if SaveLoad.save_data["in_progress_levels"].has(level_uid):
 			SaveLoad.save_data["in_progress_levels"].erase(level_uid)
+		
+		if !SaveLoad.save_data["completed_levels"].has(level_uid) and level_uid != FilePaths.LEVEL_PATHS.level_select:
+			SaveLoad.save_data.completed_levels.append(level_uid)
 
 ## Activates the 
 ## [b]Goal[/b] [img width=32]res://Assets/Icons/Goal Tile Icon.png[/img] tile.

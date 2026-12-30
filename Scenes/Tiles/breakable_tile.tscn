@@ -39,6 +39,18 @@ region = Rect2(224, 0, 32, 32)
 atlas = ExtResource("1_3poqv")
 region = Rect2(256, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_g23c3"]
+atlas = ExtResource("1_3poqv")
+region = Rect2(288, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6tus"]
+atlas = ExtResource("1_3poqv")
+region = Rect2(320, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8kh6"]
+atlas = ExtResource("1_3poqv")
+region = Rect2(352, 0, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_ycwuw"]
 atlas = ExtResource("1_3poqv")
 region = Rect2(0, 0, 32, 32)
@@ -67,15 +79,24 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qjh6b")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_dxwqv")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ohtrl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g23c3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6tus")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8kh6")
 }],
 "loop": 0,
 "name": &"break",
-"speed": 18.0
+"speed": 24.0
 }, {
 "frames": [{
 "duration": 1.0,

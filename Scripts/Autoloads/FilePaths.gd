@@ -18,6 +18,7 @@ const TILE_ANIM_PATHS: Dictionary = {
 }
 
 const LEVEL_PATHS: Dictionary = {
+	"level_test": "uid://bssyf7ytj31nl",
 	"level_select": "uid://dqiggrvwkidwt",
 	"level_1": "uid://co5gv5338qkjj",
 	"level_2": "uid://dmubn3wng31eu"

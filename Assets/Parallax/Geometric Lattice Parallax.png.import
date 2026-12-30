@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2x02caxxhv1x"
-path="res://.godot/imported/Lines Parallax.png-bfb8a4682ddea9574b92e1334db70d26.ctex"
+uid="uid://dop75w8wxe1jd"
+path="res://.godot/imported/Geometric Lattice Parallax.png-530eaaa733158da128c4c01d789d0be5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/Lines Parallax.png"
-dest_files=["res://.godot/imported/Lines Parallax.png-bfb8a4682ddea9574b92e1334db70d26.ctex"]
+source_file="res://Assets/Parallax/Geometric Lattice Parallax.png"
+dest_files=["res://.godot/imported/Geometric Lattice Parallax.png-530eaaa733158da128c4c01d789d0be5.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

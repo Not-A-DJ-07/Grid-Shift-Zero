@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://diynp7bf7s0yx"]
+
+[ext_resource type="Script" uid="uid://dw4fllthln8n1" path="res://Scripts/UI/quit_dialog.gd" id="1_4y8py"]
+[ext_resource type="Texture2D" uid="uid://ckxh8ktvke2jf" path="res://Assets/UI/Element Border.png" id="1_cd2tu"]
+[ext_resource type="AudioStream" uid="uid://b7uhkyoemaj01" path="res://Assets/Audio/SFX/Button.wav" id="2_i3k4x"]
+[ext_resource type="Script" uid="uid://bb8tappub2xm5" path="res://Scripts/UI/ui_button.gd" id="3_4y8py"]
+[ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="3_pmxki"]
+
+[node name="QuitDialog" type="Control" unique_id=85433688]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4y8py")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1328512921]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.35686275)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=2079677169]
+layout_mode = 1
+offset_left = 192.0
+offset_top = 128.0
+offset_right = 448.0
+offset_bottom = 240.0
+texture = ExtResource("1_cd2tu")
+region_rect = Rect2(4, 4, 24, 24)
+patch_margin_left = 11
+patch_margin_top = 11
+patch_margin_right = 11
+patch_margin_bottom = 11
+
+[node name="Yes" type="Button" parent="." unique_id=872925503]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 192.0
+offset_right = 304.0
+offset_bottom = 228.0
+focus_neighbor_left = NodePath("../No")
+focus_neighbor_right = NodePath("../No")
+theme_override_sounds/pressed_sound = ExtResource("2_i3k4x")
+theme_override_font_sizes/font_size = 32
+text = "Yes"
+flat = true
+script = ExtResource("3_4y8py")
+
+[node name="No" type="Button" parent="." unique_id=1116364327]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 192.0
+offset_right = 416.0
+offset_bottom = 228.0
+focus_neighbor_left = NodePath("../Yes")
+focus_neighbor_right = NodePath("../Yes")
+theme_override_sounds/pressed_sound = ExtResource("2_i3k4x")
+theme_override_font_sizes/font_size = 32
+text = "No"
+flat = true
+script = ExtResource("3_4y8py")
+
+[node name="Quit Game" type="Label" parent="." unique_id=489855554]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 144.0
+offset_right = 400.0
+offset_bottom = 172.0
+pivot_offset_ratio = Vector2(0.5, 0)
+theme_override_font_sizes/font_size = 32
+text = "Quit Game"
+horizontal_alignment = 1
+
+[node name="Are You Sure" type="Label" parent="." unique_id=527673209]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 176.0
+offset_right = 400.0
+offset_bottom = 192.0
+theme_override_colors/font_shadow_color = Color(0, 0.5573334, 0.88, 0)
+text = "Are You Sure?"
+horizontal_alignment = 1
+
+[node name="ButtonSFX" type="AudioStreamPlayer" parent="." unique_id=1918175557]
+stream = ExtResource("2_i3k4x")
+bus = &"SFX"
+script = ExtResource("3_pmxki")
+pitch_range_min = 1.1
+pitch_range_max = 1.25
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="pressed" from="Yes" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="No" to="." method="_on_no_pressed"]

@@ -7,6 +7,8 @@ extends Area2D
 
 @onready var collected_sfx: SFXControl = $CollectedSFX
 
+var can_collect: bool = true
+
 signal module_collected()
 
 func _ready() -> void:
@@ -17,11 +19,11 @@ func _ready() -> void:
 
 
 func on_body_entered(body: Node2D) -> void:
-	if body is Player:
+	if body is Player and can_collect:
+		can_collect = false
 		play_one_shot()
 		collected_sfx.play()
 		create_tween().tween_property($AnimatedSprite2D, "self_modulate", Color(0.0, 0.0, 0.0, 0.0), 0.35)
-		set_deferred("monitoring", true)
 		module_collected.emit()
 		# Save the collected module
 		if !SaveLoad.save_data["collected_modules"].has(item_id):

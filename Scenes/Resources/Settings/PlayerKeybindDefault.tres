@@ -9,7 +9,18 @@ device = -1
 keycode = 32
 unicode = 32
 
-[sub_resource type="InputEventKey" id="InputEventKey_nj2m5"]
+[sub_resource type="InputEventKey" id="InputEventKey_mgnqi"]
+device = -1
+keycode = 4194326
+
+[sub_resource type="InputEventKey" id="InputEventKey_2mksk"]
+device = -1
+keycode = 81
+unicode = 113
+
+[sub_resource type="InputEventKey" id="InputEventKey_qrvof"]
+device = -1
+keycode = 4194325
 
 [sub_resource type="InputEventKey" id="InputEventKey_u2eck"]
 device = -1
@@ -63,7 +74,9 @@ DEFAULT_MOVE_LEFT_AUX_KEY = SubResource("InputEventKey_msqig")
 DEFAULT_MOVE_RIGHT_KEY = SubResource("InputEventKey_7npc3")
 DEFAULT_MOVE_RIGHT_AUX_KEY = SubResource("InputEventKey_i2snd")
 DEFAULT_INTERACT_KEY = SubResource("InputEventKey_u2eck")
-DEFAULT_INTERACT_AUX_KEY = SubResource("InputEventKey_nj2m5")
+DEFAULT_INTERACT_AUX_KEY = SubResource("InputEventKey_qrvof")
 DEFAULT_ABILITY_KEY = SubResource("InputEventKey_8qmkw")
 DEFAULT_ABILITY_AUX_KEY = SubResource("InputEventKey_fr14p")
+DEFAULT_DISCARD_ABILITY_KEY = SubResource("InputEventKey_2mksk")
+DEFAULT_DISCARD_ABILITY_AUX_KEY = SubResource("InputEventKey_mgnqi")
 metadata/_custom_type_script = "uid://cqthxmqadcssl"

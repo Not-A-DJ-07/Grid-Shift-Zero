@@ -1,6 +1,7 @@
 class_name PlayerKeybindResource
 extends Resource
 
+# Constants
 const MOVE_UP: String = "move_up"
 const MOVE_UP_AUX: String = "move_up_aux"
 
@@ -19,7 +20,10 @@ const INTERACT_AUX: String = "interact_aux"
 const ABILITY: String = "ability"
 const ABILITY_AUX: String = "ability_aux"
 
+const DISCARD_ABILITY: String = "discard_ability"
+const DISCARD_ABILITY_AUX: String = "discard_ability_aux"
 
+# Default Keys
 @export var DEFAULT_MOVE_UP_KEY = InputEventKey.new()
 @export var DEFAULT_MOVE_UP_AUX_KEY = InputEventKey.new()
 
@@ -38,7 +42,10 @@ const ABILITY_AUX: String = "ability_aux"
 @export var DEFAULT_ABILITY_KEY = InputEventKey.new()
 @export var DEFAULT_ABILITY_AUX_KEY = InputEventKey.new()
 
+@export var DEFAULT_DISCARD_ABILITY_KEY = InputEventKey.new()
+@export var DEFAULT_DISCARD_ABILITY_AUX_KEY = InputEventKey.new()
 
+# Keybinds
 var move_up_key = InputEventKey.new()
 var move_up_aux_key = InputEventKey.new()
 
@@ -56,3 +63,6 @@ var interact_aux_key = InputEventKey.new()
 
 var ability_key = InputEventKey.new()
 var ability_aux_key = InputEventKey.new()
+
+var discard_ability_key = InputEventKey.new()
+var discard_ability_aux_key = InputEventKey.new()

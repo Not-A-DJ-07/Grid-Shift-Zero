@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://d3roqu2k77oq0" path="res://Scripts/Component Scripts/ability_component.gd" id="3_vgqql"]
 [ext_resource type="AudioStream" uid="uid://del52cm22lgvh" path="res://Assets/Audio/SFX/impact.mp3" id="4_x3wgy"]
 [ext_resource type="AudioStream" uid="uid://bgbl4r1k7tskb" path="res://Assets/Audio/SFX/Charge Up.wav" id="5_pu2lt"]
+[ext_resource type="AudioStream" uid="uid://b2k83m7ptmt4g" path="res://Assets/Audio/SFX/Discard.mp3" id="5_ukyrk"]
 [ext_resource type="AudioStream" uid="uid://db8xrjq6s8dkv" path="res://Assets/Audio/SFX/swoosh.mp3" id="6_3smsa"]
 [ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="7_tx1dd"]
 [ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="8_8erm5"]
@@ -30,6 +31,14 @@ animated_sprite = NodePath("../AnimatedSprite2D")
 stream = ExtResource("5_pu2lt")
 volume_db = -8.0
 pitch_scale = 1.93
+bus = &"SFX"
+script = ExtResource("7_tx1dd")
+metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
+
+[node name="DiscardSFX" type="AudioStreamPlayer" parent="AnimationComponent" unique_id=2008186565]
+stream = ExtResource("5_ukyrk")
+volume_db = -16.0
+pitch_scale = 0.74
 bus = &"SFX"
 script = ExtResource("7_tx1dd")
 metadata/_custom_type_script = "uid://dhu4mdqo2mj88"
@@ -96,6 +105,7 @@ sprite_frames = ExtResource("10_pu2lt")
 autoplay = "default"
 
 [node name="TutorialLabel" type="Label" parent="AnimatedSprite2D" unique_id=1398625802]
+process_mode = 3
 visible = false
 offset_left = -30.0
 offset_top = -21.0
@@ -203,4 +213,5 @@ collision_mask = 4
 hit_from_inside = true
 
 [connection signal="send_camera" from="." to="AbilityComponent" method="_on_player_send_camera"]
+[connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
 [connection signal="force_destroy_update" from="MovementComponent" to="AbilityComponent" method="_on_movement_component_force_destroy_update"]

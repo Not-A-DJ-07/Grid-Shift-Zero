@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://lra5n11in1bp"]
 
 [ext_resource type="Script" uid="uid://b7wspkhrtdpd7" path="res://Scripts/UI/OptionsMenu/options_menu.gd" id="1_caj0f"]
-[ext_resource type="Texture2D" uid="uid://ckxh8ktvke2jf" path="res://Assets/UI/Element Border.png" id="2_fn00r"]
 [ext_resource type="PackedScene" uid="uid://cq7kwu06egph8" path="res://Scenes/UI/Options Menu/tutorial_toggle_button.tscn" id="3_7miso"]
 [ext_resource type="PackedScene" uid="uid://brt7jmlk6tmra" path="res://Scenes/UI/Options Menu/window_mode_button.tscn" id="3_bn5gf"]
 [ext_resource type="Script" uid="uid://ldcbi4wing6l" path="res://Scripts/UI/OptionsMenu/settings_tab_container.gd" id="3_nj2m5"]
@@ -16,6 +15,8 @@
 [ext_resource type="AudioStream" uid="uid://b7uhkyoemaj01" path="res://Assets/Audio/SFX/Button.wav" id="14_y6gu6"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nkbuv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y6gu6"]
 
 [node name="OptionsMenu" type="Control" unique_id=51104958]
 process_mode = 3
@@ -230,6 +231,10 @@ action_name = "interact"
 layout_mode = 2
 action_name = "ability"
 
+[node name="HotkeyRebindButton7" parent="SettingsTabContainer/TabContainer/Controls/MarginContainer/ScrollContainer/VBoxContainer" unique_id=418881662 instance=ExtResource("3_x3x5h")]
+layout_mode = 2
+action_name = "discard_ability"
+
 [node name="HSeparator2" type="HSeparator" parent="SettingsTabContainer/TabContainer/Controls/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1229583320]
 layout_mode = 2
 theme_override_constants/separation = 0
@@ -265,16 +270,38 @@ theme_override_constants/separation = 1
 [node name="Label" type="Label" parent="SettingsTabContainer/TabContainer/Credits/MarginContainer/ScrollContainer/VBoxContainer" unique_id=378938443]
 layout_mode = 2
 size_flags_vertical = 3
-text = "Scripting: Me
-Level Designer: Me
-Visuals: Me
+theme_override_colors/font_shadow_color = Color(0, 0.5573334, 0.88, 0)
+text = "Scripting: DJ Hurley
+Level Design: DJ Hurley
+Sprites and Animations: DJ Hurley
+"
+horizontal_alignment = 1
 
-Special Thanks:
-DapperAlpac for design feedback
+[node name="Label2" type="Label" parent="SettingsTabContainer/TabContainer/Credits/MarginContainer/ScrollContainer/VBoxContainer" unique_id=899271326]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "Special Thanks:"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="Label3" type="Label" parent="SettingsTabContainer/TabContainer/Credits/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1345023741]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_shadow_color = Color(0, 0.5573334, 0.88, 0)
+text = "DapperAlpac for design feedback
 YukiPixels for BoldPixel font on itch.io
-Pixabay Creators for Music and Sound Effects
+Pixabay Creators for Music and Sound Effects"
+horizontal_alignment = 1
 
-And a massive thanks to YOU (yes you reading this) for playing!
+[node name="Label4" type="Label" parent="SettingsTabContainer/TabContainer/Credits/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1136242630]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_shadow_color = Color(0, 0.5573334, 0.88, 0)
+text = "
+And a massive thanks to YOU for playtesting!
 
 
 "
@@ -304,26 +331,17 @@ text = "ZERO"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TitleBKG" type="NinePatchRect" parent="." unique_id=1986109585]
-layout_mode = 0
-offset_left = 216.0
-offset_top = 18.0
-offset_right = 421.0
-offset_bottom = 64.0
-pivot_offset = Vector2(144, 32)
-texture = ExtResource("2_fn00r")
-region_rect = Rect2(4, 4, 24, 24)
-patch_margin_left = 11
-patch_margin_top = 11
-patch_margin_right = 11
-patch_margin_bottom = 11
+[node name="HSeparator" type="HSeparator" parent="SettingsTabContainer/TabContainer/Credits/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1355571980]
+layout_mode = 2
+theme_override_constants/separation = 72
+theme_override_styles/separator = SubResource("StyleBoxEmpty_y6gu6")
 
-[node name="OptionsText" type="Label" parent="TitleBKG" unique_id=279998165]
+[node name="OptionsText" type="Label" parent="." unique_id=279998165]
 layout_mode = 0
-offset_left = 8.0
-offset_top = 1.0
-offset_right = 200.0
-offset_bottom = 43.0
+offset_left = 224.0
+offset_top = 19.0
+offset_right = 416.0
+offset_bottom = 61.0
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 3
 theme_override_constants/outline_size = 3
@@ -340,6 +358,7 @@ offset_top = 328.0
 offset_right = 400.0
 offset_bottom = 358.0
 theme = ExtResource("4_3tdd8")
+theme_override_sounds/pressed_sound = ExtResource("14_y6gu6")
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 24
 text = "SAVE & EXIT"

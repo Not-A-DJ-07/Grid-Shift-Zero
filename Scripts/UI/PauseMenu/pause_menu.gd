@@ -5,6 +5,8 @@ extends Control
 @onready var v_box_container: VBoxContainer = $VBoxContainer
 @onready var menu_open_sfx: SFXControl = $MenuOpenSFX
 @onready var button_sfx: SFXControl = $ButtonSFX
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var quit_dialog: Control = $QuitDialog
 
 var buttons: Array
 
@@ -23,7 +25,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("pause") and GameData.can_pause:
+	if Input.is_action_just_pressed("pause") and GameData.can_pause and quit_dialog.visible == false:
 		if get_tree().paused:
 			visible = false
 			get_tree().paused = false
@@ -32,6 +34,8 @@ func _input(event: InputEvent) -> void:
 			menu_open_sfx.play()
 			visible = true
 			get_tree().paused = true
+			animation_player.play("open_pause")
+			await animation_player.animation_finished
 	
 	if visible:
 		if event is InputEventMouseMotion and not event.relative.is_zero_approx():
@@ -110,17 +114,15 @@ func _on_main_menu_button_pressed() -> void:
 
 
 func _on_quit_button_pressed() -> void:
-	button_sfx.random_pitch()
-	button_sfx.play()
+	button_sound()
 	SaveLoad.save_game()
-	get_tree().quit()
+	quit_dialog.visible = true
 
 func _on_level_select_button_pressed() -> void:
 	if GameData.current_level != FilePaths.LEVEL_PATHS.level_select:
 		SaveLoad.save_game()
 		var main = get_parent().get_parent()
-		button_sfx.random_pitch()
-		button_sfx.play()
+		button_sound()
 		visible = false
 		_on_resume_button_pressed()
 		await main._load_level(FilePaths.LEVEL_PATHS.level_select, false)
@@ -144,3 +146,7 @@ func on_visibility_changed() -> void:
 		
 		menu_open_sfx.play()
 		$VBoxContainer/ResumeButton.grab_focus()
+
+
+func _on_focus_entered() -> void:
+	$VBoxContainer/QuitButton.grab_focus()

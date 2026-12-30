@@ -46,6 +46,42 @@ region = Rect2(32, 96, 32, 32)
 atlas = ExtResource("1_th0ie")
 region = Rect2(0, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_00y7d"]
+atlas = ExtResource("1_th0ie")
+region = Rect2(0, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfk1y"]
+atlas = ExtResource("1_th0ie")
+region = Rect2(32, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eomob"]
+atlas = ExtResource("1_th0ie")
+region = Rect2(64, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hjas"]
+atlas = ExtResource("1_th0ie")
+region = Rect2(96, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pb4tr"]
+atlas = ExtResource("1_th0ie")
+region = Rect2(128, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w6jgw"]
+atlas = ExtResource("1_th0ie")
+region = Rect2(160, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p81l4"]
+atlas = ExtResource("1_th0ie")
+region = Rect2(192, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_um626"]
+atlas = ExtResource("1_th0ie")
+region = Rect2(224, 192, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kj0qt"]
+atlas = ExtResource("1_th0ie")
+region = Rect2(256, 192, 32, 32)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_f2yt0"]
 atlas = ExtResource("1_th0ie")
 region = Rect2(0, 32, 32, 32)
@@ -156,6 +192,38 @@ animations = [{
 "loop": 0,
 "name": &"default",
 "speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00y7d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfk1y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eomob")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hjas")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pb4tr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w6jgw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p81l4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_um626")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kj0qt")
+}],
+"loop": 0,
+"name": &"discard_ability",
+"speed": 24.0
 }, {
 "frames": [{
 "duration": 1.0,

@@ -1,0 +1,64 @@
+[gd_scene format=4 uid="uid://bssyf7ytj31nl"]
+
+[ext_resource type="Shader" uid="uid://45frkjs26xb6" path="res://Assets/Shaders/parallax_palette_swap.tres" id="1_fmmsx"]
+[ext_resource type="Texture2D" uid="uid://cggyrf8nahxjw" path="res://Assets/Palettes/Parallax/Stripe Parallax Grey.png" id="2_c3dre"]
+[ext_resource type="Texture2D" uid="uid://dop75w8wxe1jd" path="res://Assets/Parallax/Geometric Lattice Parallax.png" id="2_ojicq"]
+[ext_resource type="Texture2D" uid="uid://co7s4y8lu3qed" path="res://Assets/Palettes/Parallax/Stripe Parallax Default.png" id="3_n7phb"]
+[ext_resource type="Texture2D" uid="uid://wx4ixlctcksx" path="res://Assets/Palettes/Grid Border/Grid Border Grey.png" id="5_qrn0q"]
+[ext_resource type="Texture2D" uid="uid://branb17vwnfi3" path="res://Assets/Palettes/Grid Border/Grid Border.png" id="6_jp6fi"]
+[ext_resource type="TileSet" uid="uid://c8c1jfa2r57km" path="res://Assets/TileSets/Grid TileSet.tres" id="7_v7c2p"]
+[ext_resource type="PackedScene" uid="uid://bpgu2c005k26a" path="res://Scenes/player.tscn" id="8_c3dre"]
+
+[sub_resource type="Gradient" id="Gradient_p361o"]
+colors = PackedColorArray(0.17, 0.17, 0.17, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dlip7"]
+gradient = SubResource("Gradient_p361o")
+width = 1280
+height = 720
+fill = 1
+fill_from = Vector2(0.5256411, 0.4786325)
+fill_to = Vector2(0.7330097, 0.30636463)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qrkl1"]
+shader = ExtResource("1_fmmsx")
+shader_parameter/original_palette = ExtResource("3_n7phb")
+shader_parameter/new_palette = ExtResource("2_c3dre")
+shader_parameter/colors_count = 5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_le543"]
+shader = ExtResource("1_fmmsx")
+shader_parameter/original_palette = ExtResource("6_jp6fi")
+shader_parameter/new_palette = ExtResource("5_qrn0q")
+shader_parameter/colors_count = 6
+
+[node name="LevelRoot" type="Node2D" unique_id=1701076088]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1318790026]
+offset_left = -640.0
+offset_top = -352.0
+offset_right = 640.0
+offset_bottom = 368.0
+texture = SubResource("GradientTexture2D_dlip7")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=2048799819]
+modulate = Color(1, 1, 1, 0.7019608)
+scale = Vector2(2, 2)
+repeat_size = Vector2(252, 224)
+autoscroll = Vector2(2.5, 5)
+repeat_times = 6
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=697943543]
+material = SubResource("ShaderMaterial_qrkl1")
+position = Vector2(0, -48)
+texture = ExtResource("2_ojicq")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1832659131]
+material = SubResource("ShaderMaterial_le543")
+tile_map_data = PackedByteArray("AAD9////AQAKAAYAAAD+////AQAKAAYAAAD+/wAAAQAKAAYAAAD9/wAAAQAKAAYAAAD8/wAAAQAKAAYAAAD8////AQAKAAYAAAD+/wEAAQAKAAYAAAD9/wEAAQAKAAYAAAD8/wEAAQAKAAYAAAD//wAAAQAKAAYAAAD//wEAAQAKAAYAAAD/////AQAKAAYAAAD//wIAAQAKAAYAAAD+/wIAAQAKAAYAAAABAAIAAQAKAAYAAAABAAAAAQAKAAYAAAACAAIAAQAKAAYAAAACAAMAAQABAAAAAAABAAMAAQABAAAAAAACAAEAAQAKAAYAAAADAAIAAQAKAAYAAAADAAMAAQABAAAAAAADAAEAAQAKAAYAAAAEAAIAAQAKAAYAAAAEAAMAAQABAAAAAAAEAAEAAQAKAAYAAAAFAAIAAQAKAAYAAAAFAAMAAQABAAAAAAAFAAEAAQAKAAYAAAAGAAEAAQAAAAEAAAAGAAIAAQAAAAEAAAAEAAAAAQAKAAYAAAAFAAAAAQAKAAYAAAAGAAAAAQAAAAEAAAAEAP//AQAKAAYAAAAFAP//AQAAAAIAAAAGAP//AQAFAAAAAAADAAAAAQAKAAYAAAADAP//AQAKAAYAAAACAAAAAQAKAAYAAAACAP//AQAKAAYAAAABAP//AQAKAAYAAAD9/wIAAQAKAAYAAAD8/wIAAQAKAAYAAAD7/wIAAQAKAAYAAAD7/wEAAQAKAAYAAAD7/wAAAQAKAAYAAAD6/wIAAQAKAAYAAAD6/wEAAQAKAAYAAAD6/wAAAQABAAYAAAD8/wMAAQABAAAAAAD7/wMAAQABAAAAAAD6/wMAAQABAAAAAAD5/wMAAQABAAAAAAD5/wIAAQAKAAYAAAD5/wEAAQAKAAYAAAD4/wIAAQACAAEAAAD4/wEAAQACAAEAAAD4/wAAAQACAAEAAAD5/wAAAQAKAAYAAAD//wMAAQABAAAAAAD+/wMAAQABAAAAAAD9/wMAAQABAAAAAAD4/wMAAQAEAAEAAAAGAAMAAQAFAAEAAAD7////AQAFAAYAAAD7//7/AQAKAAYAAAD8//7/AQAKAAYAAAD9//7/AQAKAAYAAAD+//7/AQAKAAYAAAD///7/AQAKAAYAAAAAAP7/AQAHAAMAAAAAAP//AQABAAUAAAAAAAAAAQABAAUAAAAAAAEAAQAMAAQAAAABAAEAAQAFAAYAAAAAAAIAAQABAAUAAAAAAAMAAQAIAAEAAAD6////AQANAAAAAAD7//3/AQABAAIAAAD8//3/AQABAAIAAAD9//3/AQABAAIAAAD+//3/AQABAAIAAAD///3/AQABAAIAAAAAAP3/AQAFAAAAAAD6//7/AQAKAAYAAAD6//3/AQABAAIAAAD5////AQAKAAYAAAD5//7/AQAKAAYAAAD5//3/AQABAAIAAAD4////AQACAAEAAAD4//7/AQACAAEAAAD4//3/AQAEAAAAAAABAP7/AQABAAIAAAACAP7/AQABAAIAAAADAP7/AQABAAIAAAAEAP7/AQABAAIAAAAFAP7/AQAFAAAAAAABAP3/AQABAAEAAAACAP3/AQABAAEAAAADAP3/AQABAAEAAAAEAP3/AQABAAEAAAAFAP3/AQABAAEAAAAGAP3/AQABAAEAAAAGAP7/AQABAAEAAAAHAP3/AQABAAEAAAAHAP7/AQABAAEAAAAHAP//AQABAAEAAAAHAAAAAQABAAEAAAAHAAEAAQABAAEAAAAHAAIAAQABAAEAAAAHAAMAAQABAAEAAAAHAAQAAQABAAEAAAAGAAQAAQABAAEAAAAFAAQAAQABAAEAAAAEAAQAAQABAAEAAAADAAQAAQABAAEAAAACAAQAAQABAAEAAAABAAQAAQABAAEAAAAAAAQAAQABAAEAAAD//wQAAQABAAEAAAD+/wQAAQABAAEAAAD9/wQAAQABAAEAAAD8/wQAAQABAAEAAAD7/wQAAQABAAEAAAD6/wQAAQABAAEAAAD5/wQAAQABAAEAAAD4/wQAAQABAAEAAAD3//3/AQABAAEAAAD3//7/AQABAAEAAAD3////AQABAAEAAAD3/wAAAQABAAEAAAD3/wEAAQABAAEAAAD3/wIAAQABAAEAAAD3/wMAAQABAAEAAAD3/wQAAQABAAEAAAD3//z/AQABAAEAAAD4//z/AQABAAEAAAD5//z/AQABAAEAAAD6//z/AQABAAEAAAD7//z/AQABAAEAAAD8//z/AQABAAEAAAD9//z/AQABAAEAAAD+//z/AQABAAEAAAD///z/AQABAAEAAAAAAPz/AQABAAEAAAABAPz/AQABAAEAAAACAPz/AQABAAEAAAADAPz/AQABAAEAAAAEAPz/AQABAAEAAAAFAPz/AQABAAEAAAAGAPz/AQABAAEAAAAHAPz/AQABAAEAAAA=")
+tile_set = ExtResource("7_v7c2p")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=954941772]
+
+[node name="Player" parent="." unique_id=989477948 instance=ExtResource("8_c3dre")]
+position = Vector2(-48, 16)

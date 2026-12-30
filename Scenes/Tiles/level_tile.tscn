@@ -1,11 +1,11 @@
-[gd_scene format=3 uid="uid://c43ldjcnqqoc1"]
+[gd_scene format=4 uid="uid://c43ldjcnqqoc1"]
 
 [ext_resource type="Script" uid="uid://dmgbxkgo3l4dx" path="res://Scripts/Tiles/level_tile.gd" id="1_2vicj"]
-[ext_resource type="SpriteFrames" uid="uid://oxcp1uy8l1p5" path="res://Assets/Animations/Tiles/Level Tile.tres" id="1_7b3x8"]
 [ext_resource type="Shader" uid="uid://45frkjs26xb6" path="res://Assets/Shaders/parallax_palette_swap.tres" id="1_rs7i6"]
 [ext_resource type="Texture2D" uid="uid://qg3eweuqd7hw" path="res://Assets/Palettes/Level Tile/Default Level Tile.png" id="2_cqr4v"]
 [ext_resource type="Script" uid="uid://c1ltcr5y8u2wf" path="res://Scripts/UI/level_label.gd" id="3_1xdxm"]
 [ext_resource type="AudioStream" uid="uid://c3161r4wxnoct" path="res://Assets/Audio/SFX/Digital Click.mp3" id="6_5yeah"]
+[ext_resource type="Script" uid="uid://bu28k6y27g8uo" path="res://Scripts/Tiles/action_tutorial_label.gd" id="6_rfihq"]
 [ext_resource type="Script" uid="uid://dhu4mdqo2mj88" path="res://Scripts/Mechanics/sfx_control.gd" id="7_rfihq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wt4xe"]
@@ -13,6 +13,97 @@ shader = ExtResource("1_rs7i6")
 shader_parameter/original_palette = ExtResource("2_cqr4v")
 shader_parameter/new_palette = ExtResource("2_cqr4v")
 shader_parameter/colors_count = 8
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_5yeah"]
+_data = PackedByteArray("AAADAAUAAAABAAAAYAAAAGAAAAACAwAAUklGRvoCAABXRUJQVlA4TO0CAAAvX8AXED+gqG0jphDG/TZ/lEdDUdtGTCGM+23+KE9R20ZMIYz7bf4ob/4DAAD/X2a6OyRJEhFA1wHYupGkvUd6GgZcix7iWoOE+9kMge2lsL9Hkv7c6P8xEpnk3ldF9H8C0r/xP9+Hp4fdh4N3G45+vndPo4t1b4OP2Lt1R9vzPv6EqIQIi48QS2DFEji+RY4lsB9LgFqofQtQi2lIQxrRtxr4+haBtxpAtgBiBLn4dqmBXaT6dlkDXVfXZbbXV/vs0O4LSff7NNL+9XHhTfpppMOHxWX4ffqf4N39mJ/vztOnizlvnbuz827OT9sDLja8dT6etv05IeKzMIA5hCFkHwGL+IgjxNU35WpGxYMrFh+uWHxMWHx8LD7ioxVyUK5HC6wtsraloIepQYDa7ENqUNhTaAlBXl1MS15LINfJh4yuSshYfciUq2eXlV22y8rm2qVO2TxmWH1GWD17NSPggFgAxTxmiBPWwGeXWAjFntN3iIi91rCn4+uryDj11PmguDi/T5/Ue31MeBNv+lfwHkzpHkzp57v7lNLF3LeULua+pfRu7lPaQlvs4zUQ8UmEWFzYWsOn0NHaT8VBrbUGxYeIrqO1tmTH0VpbcnVhaws6qLXWgEfUGgCweagBAJfR0RaAXGlwtCUjVtexZMR1RK0BIttURsAiZlYG1IBFztmxZJFKc4/akquZGeXRklcsjqMBE5az5hEbYbHz6ACemi/X6XdfsQkK6VwGeQUIEECAIELL6+V19i25eqAQ5BpAPs88WjIhk869fcqVkM0z5V1WhTJYgXepZ525YxPbLtXOCoOVEc9zrgPKlRBVofTWamZGqrn2aFWdgW2ws51Vdc61t5sZ4lnnbL0dAQDryCqpqgJbz8xIVRV4YIKIYg6bvqpCrp6zqs65jkxEzLVOAJnNQaA6A5tjPNhXRK6eHQEA6xNsF6nmMUFEsWeMRyYiNlD3E4a3lMT9fUqb+q9pU/81xTfxp7SJP/0BAQA=")
+size_override = Vector2(96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfihq"]
+atlas = SubResource("PortableCompressedTexture2D_5yeah")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjugy"]
+atlas = SubResource("PortableCompressedTexture2D_5yeah")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmk53"]
+atlas = SubResource("PortableCompressedTexture2D_5yeah")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p208t"]
+atlas = SubResource("PortableCompressedTexture2D_5yeah")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t72cg"]
+atlas = SubResource("PortableCompressedTexture2D_5yeah")
+region = Rect2(32, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8h428"]
+atlas = SubResource("PortableCompressedTexture2D_5yeah")
+region = Rect2(64, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clh45"]
+atlas = SubResource("PortableCompressedTexture2D_5yeah")
+region = Rect2(0, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n0he6"]
+atlas = SubResource("PortableCompressedTexture2D_5yeah")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46000"]
+atlas = SubResource("PortableCompressedTexture2D_5yeah")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_11jmt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfihq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjugy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmk53")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p208t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t72cg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8h428")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clh45")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n0he6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46000")
+}],
+"loop": 0,
+"name": &"activate",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfihq")
+}],
+"loop": 0,
+"name": &"tile_off",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_46000")
+}],
+"loop": 0,
+"name": &"tile_on",
+"speed": 0.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h7ncb"]
 size = Vector2(12, 12)
@@ -27,11 +118,11 @@ script = ExtResource("1_2vicj")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=353772773]
 texture_filter = 1
 use_parent_material = true
-sprite_frames = ExtResource("1_7b3x8")
+sprite_frames = SubResource("SpriteFrames_11jmt")
 animation = &"tile_on"
 autoplay = "tile_off"
 metadata/_aseprite_wizard_interface_config_ = {
-"layer_section": false,
+"layer_section": true,
 "pending_changes": {}
 }
 metadata/_aseprite_wizard_config_ = {
@@ -40,16 +131,17 @@ metadata/_aseprite_wizard_config_ = {
 "o_ex_p": "",
 "o_folder": "",
 "o_name": "",
-"only_visible": false,
+"only_visible": true,
 "scale": "1.0",
 "should_round_fps": true,
 "slice": "",
 "source": "C:/Users/jacks/Documents/Aseprite/Grid Shift Zero/Revamped Tile Animations/Level Tile.aseprite",
 "source_uid": -1
 }
-metadata/_aseprite_wizard_source_file_hash_ = "0bc7f13d8fba5b831a21017de75a9c0b"
+metadata/_aseprite_wizard_source_file_hash_ = "23c2f8e35b09de3248350c5d08ed5ba3"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1796210634]
+visible = false
 shape = SubResource("RectangleShape2D_h7ncb")
 
 [node name="AnimationTriggerZone" type="Area2D" parent="." unique_id=1076014291]
@@ -61,6 +153,28 @@ shape = SubResource("RectangleShape2D_g4v7s")
 [node name="LevelLabel" type="Label" parent="." unique_id=901830880]
 visible = false
 offset_left = -29.0
+offset_top = 16.0
+offset_right = 87.0
+offset_bottom = 30.0
+scale = Vector2(0.5, 0.5)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/line_spacing = 3
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+theme_override_font_sizes/font_size = 16
+text = "Level [ ]"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_1xdxm")
+
+[node name="TutorialLabel" type="Label" parent="." unique_id=1240214015]
+process_mode = 3
+visible = false
+offset_left = -29.0
 offset_top = -24.0
 offset_right = 87.0
 offset_bottom = -10.0
@@ -69,11 +183,15 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_constants/line_spacing = 3
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
 theme_override_font_sizes/font_size = 16
-text = "Level [ ]"
+text = "Level Tile"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("3_1xdxm")
+script = ExtResource("6_rfihq")
+tile_type = 1
 
 [node name="InteractSFX" type="AudioStreamPlayer" parent="." unique_id=1337826159]
 stream = ExtResource("6_5yeah")

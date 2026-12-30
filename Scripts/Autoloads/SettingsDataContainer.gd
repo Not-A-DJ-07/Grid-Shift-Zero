@@ -44,7 +44,9 @@ func create_keybinds_dictionary() -> Dictionary:
 		keybind_resource.INTERACT : keybind_resource.interact_key,
 		keybind_resource.INTERACT_AUX : keybind_resource.interact_aux_key,
 		keybind_resource.ABILITY : keybind_resource.ability_key,
-		keybind_resource.ABILITY_AUX : keybind_resource.ability_aux_key
+		keybind_resource.ABILITY_AUX : keybind_resource.ability_aux_key,
+		keybind_resource.DISCARD_ABILITY: keybind_resource.discard_ability_key,
+		keybind_resource.DISCARD_ABILITY_AUX : keybind_resource.discard_ability_aux_key
 	}
 	return keybinds_container_dict
 
@@ -108,6 +110,10 @@ func get_keybind(action: String):
 				return keybind_resource.DEFAULT_ABILITY_KEY
 			keybind_resource.ABILITY_AUX:
 				return keybind_resource.DEFAULT_ABILITY_AUX_KEY
+			keybind_resource.DISCARD_ABILITY:
+				return keybind_resource.DEFAULT_DISCARD_ABILITY_KEY
+			keybind_resource.DISCARD_ABILITY_AUX:
+				return keybind_resource.DEFAULT_DISCARD_ABILITY_AUX_KEY
 	else:
 		match action:
 			keybind_resource.MOVE_UP:
@@ -134,6 +140,10 @@ func get_keybind(action: String):
 				return keybind_resource.ability_key
 			keybind_resource.ABILITY_AUX:
 				return keybind_resource.ability_aux_key
+			keybind_resource.DISCARD_ABILITY:
+				return keybind_resource.discard_ability_key
+			keybind_resource.DISCARD_ABILITY_AUX:
+				return keybind_resource.discard_ability_aux_key
 
 
 
@@ -181,6 +191,10 @@ func set_keybind(action: String, event) -> void:
 			keybind_resource.ability_key = event
 		keybind_resource.ABILITY_AUX:
 			keybind_resource.ability_aux_key = event
+		keybind_resource.DISCARD_ABILITY:
+			keybind_resource.discard_ability_key = event
+		keybind_resource.DISCARD_ABILITY_AUX:
+			keybind_resource.discard_ability_aux_key = event
 
 
 
@@ -197,6 +211,8 @@ func on_keybinds_loaded(data: Dictionary) -> void:
 	var loaded_interact_aux = InputEventKey.new()
 	var loaded_ability = InputEventKey.new()
 	var loaded_ability_aux = InputEventKey.new()
+	var loaded_discard_ability = InputEventKey.new()
+	var loaded_discard_ability_aux = InputEventKey.new()
 	
 	# Note: data.____ may need to be capitalized
 	loaded_move_up.set_physical_keycode(int(data.move_up))
@@ -211,6 +227,8 @@ func on_keybinds_loaded(data: Dictionary) -> void:
 	loaded_interact_aux.set_physical_keycode(int(data.interact_aux))
 	loaded_ability.set_physical_keycode(int(data.ability))
 	loaded_ability_aux.set_physical_keycode(int(data.ability_aux))
+	loaded_discard_ability.set_physical_keycode(int(data.discard_ability))
+	loaded_discard_ability_aux.set_physical_keycode(int(data.discard_ability_aux))
 	
 	keybind_resource.move_up_key = loaded_move_up
 	keybind_resource.move_up_aux_key = loaded_move_up_aux
@@ -224,6 +242,8 @@ func on_keybinds_loaded(data: Dictionary) -> void:
 	keybind_resource.interact_aux_key = loaded_interact_aux
 	keybind_resource.ability_key = loaded_ability
 	keybind_resource.ability_aux_key = loaded_ability_aux
+	keybind_resource.discard_ability_key = loaded_discard_ability
+	keybind_resource.discard_ability_aux_key = loaded_discard_ability_aux
 	
 
 

@@ -45,6 +45,8 @@ func _set_action_name() -> void:
 			label.text = "Interact"
 		"ability":
 			label.text = "Activate Ability"
+		"discard_ability":
+			label.text = "Discard Ability"
 
 
 func _set_text_for_key(button: int):

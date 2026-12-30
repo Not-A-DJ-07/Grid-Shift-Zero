@@ -86,7 +86,7 @@ func _load_level(level_uid: String, first_load: bool) -> void:
 	EventBus.emit_on_level_selected(false) # disable position smoothing
 	
 	ability_hud._reset()
-	player.ability_component._reset_ability()
+	
 	ability_hud.visible = true
 	trigger_hud_label.visible = true
 	module_hud_label.visible = true
@@ -95,7 +95,9 @@ func _load_level(level_uid: String, first_load: bool) -> void:
 	EventBus.emit_on_level_selected(true) # Re-enable position smoothing
 	
 	current_level_root.name = "LevelRoot"
-	player.movement.can_move = true
+	if player:
+		player.ability_component._reset_ability()
+		player.movement.can_move = true
 	GameData.can_pause = true
 	SaveLoad.save_game()
 
@@ -120,7 +122,7 @@ func _setup_level(level_root: Node) -> void:
 	# Connect Player
 	player = level_root.get_node_or_null("Player")
 	if player:
-		player.do_something_HUD.connect(_use_ability_player)
+		player.HUD_use_ability.connect(_use_ability_HUD)
 		player.ability_component.move_HUD.connect(_move_anim_HUD)
 	
 	# Connect Goal Tile(s)
@@ -163,13 +165,12 @@ func _setup_level(level_root: Node) -> void:
 ## [b]Called when the current level is complete.[/b][br][br] Increases [member level], disables 
 ## [b]Player[/b] [img width=32]res://Assets/Icons/Player Icon.png[/img] movement, 
 ## and calls [method _load_level]
-func _on_level_complete(level_uid: String) -> void:
+func _on_level_complete(_level_uid: String) -> void:
 	player.movement.can_move = false
 	GameData.can_pause = false
 	result_screen.visible = true
+	result_screen.animation_player.play("results_screen")
 	
-	if !SaveLoad.save_data["completed_levels"].has(level_uid) and level_uid != FilePaths.LEVEL_PATHS.level_select:
-		SaveLoad.save_data.completed_levels.append(level_uid)
 
 ## A function triggered by [signal DashTile.get_dash] and [signal DestroyTile.get_destroy].
 func _on_get_ability(ability_index: int, tile_id: AnimatedSprite2D, col_shape: CollisionShape2D) -> void:
@@ -177,7 +178,7 @@ func _on_get_ability(ability_index: int, tile_id: AnimatedSprite2D, col_shape: C
 	ability_hud._HUD_get_ability(ability_index)
 
 
-func _use_ability_player() -> void:
+func _use_ability_HUD() -> void:
 	ability_hud._HUD_use_ability()
 
 func _move_anim_HUD(abilities: Array):

@@ -73,30 +73,12 @@ func _get_ability(ability_index: int, tile_id: AnimatedSprite2D, col_shape: Coll
 
 #region
 
-## Calls respective ability functions when called. Currently supports:[br]
-## | - [b]Dash[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img]  
-## when [member GameData.abilities][lb] [rb] is between 0 and 7. Calls [method Player._on_dash].
-func _on_activate_ability() -> void:
+
+func shift_abilities() -> void:
 	if SettingsContainer.tutorial_set:
 		await tutorial_label.set_tween(1.0, 0.0, 0.1)
 		tutorial_label.visible = false
-	# Pseudo-disable ability key
-	use_ability_key = false
-	ability_count -= 1
 	
-	# Run Ability Functions
-	if abilities[0] in range(0,7):
-		animation_component._set_sprite_frames()
-		_on_dash(abilities[0])
-	
-	if abilities[0] == 7:
-		animation_component._set_sprite_frames()
-		_on_destroy()
-	
-	# Leaving room for any future abilities
-	
-	
-	# External Factors
 	tile_slots[0].play("tile_enable")
 	#temp_col_store = collisions[0]
 	move_HUD.emit(abilities)
@@ -115,6 +97,40 @@ func _on_activate_ability() -> void:
 			tile_slots[i] = null
 			abilities[i] = null
 			collisions[i] = null
+	
+
+
+
+## Calls respective ability functions when called. Currently supports:[br]
+## | - [b]Dash[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img]  
+## when [member GameData.abilities][lb] [rb] is between 0 and 7. Calls [method Player._on_dash].
+func _on_activate_ability() -> void:
+	ability_count -= 1
+	
+	# Pseudo-disable ability key
+	use_ability_key = false
+	
+	
+	# Run Ability Functions
+	if abilities[0] in range(0,7):
+		animation_component._set_sprite_frames()
+		_on_dash(abilities[0])
+	
+	if abilities[0] == 7:
+		animation_component._set_sprite_frames()
+		_on_destroy()
+	
+	# Leaving room for any future abilities
+	
+	shift_abilities()
+
+
+func _on_discard_ability() -> void:
+	ability_count -= 1
+	shift_abilities()
+	
+	await animation_component._discard()
+	_reset_player(true)
 
 
 ## Controls the functionality of using a [b]Dash[/b] [img width=32]res://Assets/Icons/Dash Tile Icon.png[/img].[br][br]
@@ -254,7 +270,7 @@ func _on_destroy() -> void:
 	countdown.wait_time = 5.0
 	countdown.autostart = true
 	if countdown.timeout:
-		_reset_player()
+		_reset_player(false)
 		destroy_indicators.queue_free()
 	destroy_active = false
 
@@ -287,12 +303,12 @@ func _on_movement_component_force_destroy_update() -> void:
 
 #endregion
 
-func _use_ability() -> void:
-	_reset_player()
+#func _use_ability() -> void:
+#	_reset_player(false)
 
 
 ## Resets ability-related nodes, variables, and animations.
-func _reset_player():
+func _reset_player(discarding: bool):
 	ability_active = false
 	# Re-enable used ability's tile & delete the ID
 	col_shape_storage[0].disabled = false
@@ -314,7 +330,8 @@ func _reset_player():
 		player.dr_left.enabled = false
 		player.dr_right.enabled = false
 	
-	await animation_component._reset()
+	if !discarding:
+		await animation_component._reset()
 
 ## Resets the variables used for managing 
 ## [b]Ability HUD[/b] [img width=93]res://Assets/Icons/Ability HUD Icon.png[/img] and

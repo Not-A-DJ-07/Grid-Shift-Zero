@@ -6,6 +6,7 @@ extends Area2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animation_trigger_zone: Area2D = $AnimationTriggerZone
 @onready var level_label: Label = $LevelLabel
+@onready var tutorial_label: Label = $TutorialLabel
 @onready var player: Player = $"../../Player"
 
 
@@ -85,12 +86,18 @@ func _input(_event: InputEvent) -> void:
 
 func on_body_entered(body: Node2D) -> void:
 	if body is Player:
+		if SettingsContainer.tutorial_set == true:
+			tutorial_label.visible = true
+			tutorial_label.set_tween(0.0, 1.0, 0.25)
 		level_label.visible = true
 		level_label.set_tween(0.0, 1.0, 0.25)
 
 func on_body_exited(body: Node2D) -> void:
 	if body is Player:
+		if SettingsContainer.tutorial_set == true:
+			tutorial_label.set_tween(1.0, 0.0, 0.25)
 		await level_label.set_tween(1.0, 0.0, 0.25)
+		tutorial_label.visible = false
 		level_label.visible = false
 
 

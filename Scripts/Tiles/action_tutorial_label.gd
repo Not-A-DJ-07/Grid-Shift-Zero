@@ -25,6 +25,7 @@ func _validate_property(property: Dictionary) -> void:
 		property.usage &= ~PROPERTY_USAGE_EDITOR
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 	
 	if text_mode == Mode.KEY and not Engine.is_editor_hint(): # Tool mode check
@@ -36,6 +37,15 @@ func _ready() -> void:
 	elif text_mode == Mode.TILE:
 		tile_match()
 		text = tile_name + " Tile"
+	
+	SettingsSignalBus.on_tutorial_toggled.connect(settings_toggle)
+
+# 
+func settings_toggle(state: bool) -> void:
+	if !state:
+		set_tween(1, 0, 0.25)
+	else:
+		set_tween(0, 1, 0.25)
 
 
 func action_match():
