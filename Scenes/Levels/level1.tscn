@@ -23,7 +23,7 @@
 
 [sub_resource type="Gradient" id="Gradient_k384x"]
 offsets = PackedFloat32Array(0, 0.56329113)
-colors = PackedColorArray(0.1652516, 0.031900004, 0.29, 1, 0.05698331, 0.011000002, 0.1, 1)
+colors = PackedColorArray(0.23932989, 0.046200003, 0.42, 1, 0.051666643, 0, 0.1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_g4v7s"]
 gradient = SubResource("Gradient_k384x")

@@ -33,6 +33,42 @@ expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdv0r"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.5568628, 0.8784314, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rj3by"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.5568628, 0.8784314, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ubxu"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0.5568628, 0.8784314, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_44bn7"]
 content_margin_left = 4.0
 content_margin_top = 4.0
@@ -104,7 +140,7 @@ skew = Vector2(0.5, 0)
 border_color = Color(0.175, 0.175, 0.175, 1)
 corner_detail = 1
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rj3by"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1eyaq"]
 content_margin_left = 4.0
 content_margin_top = 4.0
 content_margin_right = 4.0
@@ -116,7 +152,7 @@ border_width_top = 2
 border_width_right = 2
 expand_margin_top = 2.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdv0r"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wbbf"]
 content_margin_left = 10.0
 content_margin_top = 4.0
 content_margin_right = 10.0
@@ -169,6 +205,9 @@ Button/colors/font_pressed_color = Color(0, 0.32941177, 0.5137255, 1)
 Button/constants/outline_size = 8
 Button/styles/disabled = SubResource("StyleBoxFlat_r2603")
 Button/styles/focus = SubResource("StyleBoxFlat_8dyqa")
+CheckButton/styles/focus = SubResource("StyleBoxFlat_kdv0r")
+CheckButton/styles/hover = SubResource("StyleBoxFlat_rj3by")
+CheckButton/styles/hover_pressed = SubResource("StyleBoxFlat_4ubxu")
 HSlider/constants/center_grabber = 1
 HSlider/icons/grabber = ExtResource("2_jcm6l")
 HSlider/icons/grabber_highlight = ExtResource("2_kdv0r")
@@ -183,8 +222,8 @@ TabContainer/constants/outline_size = 2
 TabContainer/constants/tab_separation = 4
 TabContainer/styles/panel = SubResource("StyleBoxTexture_kdv0r")
 TabContainer/styles/tab_disabled = SubResource("StyleBoxFlat_c1xjf")
-TabContainer/styles/tab_focus = SubResource("StyleBoxFlat_rj3by")
-TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_kdv0r")
+TabContainer/styles/tab_focus = SubResource("StyleBoxFlat_1eyaq")
+TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_0wbbf")
 TabContainer/styles/tab_selected = SubResource("StyleBoxFlat_awxp1")
 TabContainer/styles/tab_unselected = SubResource("StyleBoxFlat_jcm6l")
 VSeparator/styles/separator = SubResource("StyleBoxLine_kdv0r")

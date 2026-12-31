@@ -4,8 +4,8 @@ extends Control
 @onready var no: Button = $No
 
 
-func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("pause") and visible:
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("pause") or event.is_action_pressed("controller_cancel") and visible:
 		_on_no_pressed()
 
 

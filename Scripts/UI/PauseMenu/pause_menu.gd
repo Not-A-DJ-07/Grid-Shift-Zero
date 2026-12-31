@@ -25,7 +25,7 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if Input.is_action_just_pressed("pause") and GameData.can_pause and quit_dialog.visible == false:
+	if event.is_action_pressed("pause") and GameData.can_pause and !quit_dialog.visible:
 		if get_tree().paused:
 			visible = false
 			get_tree().paused = false
@@ -38,6 +38,12 @@ func _input(event: InputEvent) -> void:
 			await animation_player.animation_finished
 	
 	if visible:
+		if event.is_action_pressed("controller_cancel") and visible and !quit_dialog.visible:
+			print("Controller Cancel")
+			visible = false
+			get_tree().paused = false
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+		
 		if event is InputEventMouseMotion and not event.relative.is_zero_approx():
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			#v_box_container.grab_focus()

@@ -20,10 +20,9 @@ func _ready() -> void:
 	
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("pause"):
-		if get_tree().paused and pause.visible:
+		if get_tree().paused and pause.visible and !pause.quit_dialog.visible:
 			#volume_db = -12.0
 			on_volume_change(-12.0)
 		else:
